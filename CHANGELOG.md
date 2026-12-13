@@ -8,6 +8,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+
+## [0.21.0] - 2026-12-13
+
+### Added
+- Add illustrated device libraries and cleaner wiring guides (https://github.com/nordstad/PinViz/pull/407)
+
+### Changed
+- chore(deps-dev): bump platformdirs from 4.11.13 to 4.12.2 (https://github.com/nordstad/PinViz/pull/352)
+- chore(deps-dev): bump hypothesis from 6.168.1 to 6.168.5 (https://github.com/nordstad/PinViz/pull/361)
+- chore(deps-dev): update uv-build requirement from <0.13.0,>=0.8.20 to >=0.8.20,<0.14.0 (https://github.com/nordstad/PinViz/pull/360)
+- chore(deps-dev): bump ruff from 0.16.9 to 0.17.0 (https://github.com/nordstad/PinViz/pull/359)
+- chore(deps-dev): bump zensical from 0.0.65 to 0.0.69 (https://github.com/nordstad/PinViz/pull/358)
+- chore(deps-dev): bump platformdirs from 4.12.2 to 4.12.4 (https://github.com/nordstad/PinViz/pull/357)
+- chore(deps-dev): bump mkdocstrings from 1.0.6 to 1.0.7 (https://github.com/nordstad/PinViz/pull/366)
+- chore(deps): bump pydantic from 2.13.5 to 2.14.1 (https://github.com/nordstad/PinViz/pull/365)
+- chore(deps): bump mcp from 2.2.0 to 2.3.0 (https://github.com/nordstad/PinViz/pull/364)
+- chore(deps): bump pydantic-settings from 2.15.0 to 2.16.0 (https://github.com/nordstad/PinViz/pull/363)
+- chore(deps): bump typer from 0.27.2 to 0.27.3 (https://github.com/nordstad/PinViz/pull/362)
+- chore(deps): bump certifi from 2025.11.12 to 2026.10.19 (https://github.com/nordstad/PinViz/pull/367)
+- chore(deps): bump opentelemetry-api from 1.44.0 to 1.45.1 (https://github.com/nordstad/PinViz/pull/368)
+- chore(deps-dev): bump mkdocstrings from 1.0.7 to 1.0.8 (https://github.com/nordstad/PinViz/pull/373)
+- chore(deps-dev): bump mkdocstrings-python from 2.0.9 to 2.0.10 (https://github.com/nordstad/PinViz/pull/372)
+- chore(deps-dev): bump platformdirs from 4.12.4 to 4.13.5 (https://github.com/nordstad/PinViz/pull/371)
+- chore(deps-dev): bump hypothesis from 6.168.5 to 6.170.8 (https://github.com/nordstad/PinViz/pull/370)
+- chore(deps): bump pydantic-settings from 2.16.0 to 2.16.1 (https://github.com/nordstad/PinViz/pull/369)
+- chore(deps-dev): bump pytest from 9.1.1 to 9.2.0 (https://github.com/nordstad/PinViz/pull/378)
+- chore(deps-dev): bump platformdirs from 4.13.5 to 4.14.0 (https://github.com/nordstad/PinViz/pull/377)
+- chore(deps-dev): bump pytest-asyncio from 1.4.0 to 1.4.1 (https://github.com/nordstad/PinViz/pull/376)
+- chore(deps): bump pydantic-settings from 2.16.1 to 2.16.2 (https://github.com/nordstad/PinViz/pull/375)
+- chore(deps-dev): bump mypy from 2.3.1 to 2.4.1 (https://github.com/nordstad/PinViz/pull/374)
+- chore(deps-dev): bump pytest-asyncio from 1.4.1 to 1.4.1.post1 (https://github.com/nordstad/PinViz/pull/383)
+- chore(deps-dev): bump hypothesis from 6.170.8 to 6.170.14 (https://github.com/nordstad/PinViz/pull/382)
+- chore(deps): bump pydantic from 2.14.1 to 2.14.3 (https://github.com/nordstad/PinViz/pull/381)
+- chore(deps-dev): bump zensical from 0.0.69 to 0.1.0 (https://github.com/nordstad/PinViz/pull/380)
+- chore(deps-dev): bump ruff from 0.17.0 to 0.17.4 (https://github.com/nordstad/PinViz/pull/379)
+- chore(deps): bump opentelemetry-api from 1.45.1 to 1.45.2 (https://github.com/nordstad/PinViz/pull/385)
+- chore(deps): bump soupsieve from 2.9 to 4.0 (https://github.com/nordstad/PinViz/pull/384)
+- chore(deps-dev): bump zensical from 0.1.0 to 0.1.1 (https://github.com/nordstad/PinViz/pull/390)
+- chore(deps-dev): bump hypothesis from 6.170.14 to 6.170.15 (https://github.com/nordstad/PinViz/pull/389)
+- chore(deps-dev): bump platformdirs from 4.14.0 to 4.14.5 (https://github.com/nordstad/PinViz/pull/388)
+- chore(deps-dev): bump ruff from 0.17.4 to 0.17.5 (https://github.com/nordstad/PinViz/pull/387)
+- chore(deps-dev): bump mkdocstrings-python from 2.0.10 to 2.0.11 (https://github.com/nordstad/PinViz/pull/386)
+- chore(deps-dev): bump zensical from 0.1.1 to 0.1.2 (https://github.com/nordstad/PinViz/pull/395)
+- chore(deps-dev): bump platformdirs from 4.14.5 to 4.14.7 (https://github.com/nordstad/PinViz/pull/394)
+- chore(deps-dev): bump ruff from 0.17.5 to 0.17.6 (https://github.com/nordstad/PinViz/pull/393)
+- chore(deps-dev): bump hypothesis from 6.170.15 to 6.170.16 (https://github.com/nordstad/PinViz/pull/392)
+- chore(deps): bump typer from 0.27.3 to 0.29.2 (https://github.com/nordstad/PinViz/pull/391)
+- docs: clarify security vulnerability reporting (https://github.com/nordstad/PinViz/pull/396)
+- chore(deps): bump pydantic-settings from 2.16.2 to 2.16.3 (https://github.com/nordstad/PinViz/pull/401)
+- chore(deps-dev): bump zensical from 0.1.2 to 0.1.3 (https://github.com/nordstad/PinViz/pull/400)
+- chore(deps-dev): bump pytest-asyncio from 1.4.1.post1 to 1.5.0 (https://github.com/nordstad/PinViz/pull/399)
+- chore(deps): bump drawsvg from 2.4.2 to 2.5.1 (https://github.com/nordstad/PinViz/pull/398)
+- chore(deps-dev): bump platformdirs from 4.14.7 to 4.14.8 (https://github.com/nordstad/PinViz/pull/397)
+- chore(deps-dev): bump hypothesis from 6.170.16 to 6.170.28 (https://github.com/nordstad/PinViz/pull/406)
+- chore(deps): bump pyyaml from 6.0.3 to 6.0.4 (https://github.com/nordstad/PinViz/pull/405)
+- chore(deps-dev): bump zensical from 0.1.3 to 0.1.5 (https://github.com/nordstad/PinViz/pull/404)
+- chore(deps): bump typer from 0.29.2 to 0.29.3 (https://github.com/nordstad/PinViz/pull/403)
+- chore(deps): bump pydantic from 2.14.3 to 2.14.4 (https://github.com/nordstad/PinViz/pull/402)
+
 ## [0.20.0] - 2026-10-02
 
 ### Changed
