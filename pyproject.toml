@@ -116,3 +116,6 @@ docs = [
     "mkdocstrings-python>=1.8.0",
     "pygments>=2,<2.22",
 ]
+visual = [
+    "playwright>=1.66.0",
+]

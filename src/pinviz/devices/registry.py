@@ -103,7 +103,11 @@ class DeviceRegistry:
                 i2c_addr_str = config.get("i2c_address")
                 if i2c_addr_str:
                     # Handle hex strings like "0x3C"
-                    i2c_address = int(i2c_addr_str, 16 if i2c_addr_str.startswith("0x") else 10)
+                    i2c_address = (
+                        i2c_addr_str
+                        if isinstance(i2c_addr_str, int)
+                        else int(i2c_addr_str, 16 if i2c_addr_str.startswith("0x") else 10)
+                    )
 
                 # Store template metadata
                 template = DeviceTemplate(

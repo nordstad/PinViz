@@ -235,6 +235,7 @@ class CustomDeviceSchema(BaseModel):
     """
 
     name: Annotated[str, Field(min_length=1, max_length=100, description="Device name")]
+    appearance: Literal["generic", "illustrated"] | None = None
     pins: Annotated[list[DevicePinSchema], Field(min_length=1, description="List of device pins")]
     width: Annotated[float, Field(gt=0, description="Device width")] = 80.0
     height: Annotated[float, Field(gt=0, description="Device height")] = 40.0
@@ -289,6 +290,7 @@ class PredefinedDeviceSchema(BaseModel):
     color: Annotated[str, Field(max_length=50)] | None = None  # for led
     pull_up: bool | None = None  # for button
     breadboard: BreadboardPlacementSchema | None = None
+    appearance: Literal["generic", "illustrated"] | None = None
 
     model_config = ConfigDict(extra="forbid")
 
@@ -298,9 +300,22 @@ class PredefinedDeviceSchema(BaseModel):
         """Validate that device type is in registry."""
         type_lower = v.lower()
         if type_lower not in VALID_DEVICE_TYPES:
-            valid_types = ", ".join(sorted(VALID_DEVICE_TYPES))
-            raise ValueError(f"Invalid device type '{v}'. Must be one of: {valid_types}")
+            from .devices import get_registry
+
+            if get_registry().get(type_lower) is None:
+                valid_types = ", ".join(sorted(VALID_DEVICE_TYPES))
+                raise ValueError(f"Invalid device type '{v}'. Must be one of: {valid_types}")
         return type_lower
+
+
+class PackageDeviceSchema(BaseModel):
+    """A portable library ID or JSON file, shared with the MCP authoring tools."""
+
+    model_config = ConfigDict(extra="forbid")
+    package: Annotated[str, Field(min_length=1)]
+    name: Annotated[str, Field(min_length=1, max_length=100)] | None = None
+    appearance: Literal["generic", "illustrated"] | None = None
+    breadboard: BreadboardPlacementSchema | None = None
 
 
 class DeviceSchema(BaseModel):
@@ -314,7 +329,9 @@ class DeviceSchema(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     @classmethod
-    def validate_device(cls, data: dict[str, Any]) -> PredefinedDeviceSchema | CustomDeviceSchema:
+    def validate_device(
+        cls, data: dict[str, Any]
+    ) -> PredefinedDeviceSchema | CustomDeviceSchema | PackageDeviceSchema:
         """Validate device configuration based on fields present.
 
         Args:
@@ -326,6 +343,9 @@ class DeviceSchema(BaseModel):
         Raises:
             ValidationError: If device configuration is invalid
         """
+        if "package" in data:
+            return PackageDeviceSchema(**data)
+
         has_type = "type" in data
         has_pins = "pins" in data
         has_name = "name" in data
@@ -684,6 +704,7 @@ class DiagramConfigSchema(BaseModel):
     show_board_name: bool = True
     theme: Annotated[str, Field(description="Theme: light or dark")] = "light"
     layout: Literal["schematic", "breadboard"] = "schematic"
+    appearance: Literal["generic", "illustrated"] = "generic"
 
     model_config = ConfigDict(extra="forbid")
 
@@ -727,7 +748,8 @@ class DiagramConfigSchema(BaseModel):
                 pass
 
         # Check connections (only if we have explicit device names)
-        if device_names:
+        unnamed_package = any("package" in d and not d.get("name") for d in self.devices)
+        if device_names and not unnamed_package:
             for i, connection in enumerate(self.connections):
                 # Get target device name based on format (legacy or new)
                 target_device = connection.to.device if connection.to else connection.device

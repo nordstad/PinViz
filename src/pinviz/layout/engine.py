@@ -149,11 +149,12 @@ class LayoutEngine:
 
         # Validate layout and log warnings
         validation_issues = self.validate_layout(diagram, canvas_width, canvas_height)
+        if validation_issues:
+            raise ValueError("Invalid diagram layout: " + "; ".join(validation_issues))
         wire_clearance_issues = self._validate_wire_clearance(
             diagram, routed_wires, board_margin_top
         )
-        all_issues = validation_issues + wire_clearance_issues
-        for issue in all_issues:
+        for issue in wire_clearance_issues:
             log.warning("layout_validation_issue", issue=issue)
 
         # Return immutable layout result

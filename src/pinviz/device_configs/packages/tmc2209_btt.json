@@ -1,0 +1,89 @@
+{
+  "format_version": 1,
+  "id": "tmc2209_btt",
+  "name": "TMC2209 illustrated",
+  "category": "actuators",
+  "description": "BIGTREETECH stepstick, top view. Pin mapping follows PinViz's existing TMC2209 definition; artwork simplifies surface components.",
+  "manufacturer": "BIGTREETECH",
+  "variant": "TMC2209 V1.2/V1.3 pinout-card orientation, EN top left",
+  "datasheet_url": "https://github.com/bigtreetech/BIGTREETECH-TMC2209-V1.2",
+  "references": ["https://github.com/bigtreetech/BIGTREETECH-TMC2209-V1.2"],
+  "attribution": "Original simplified PinViz vector artwork; pinout and seating adapted from the existing PinViz TMC2209 definition.",
+  "license": "MIT",
+  "electrical_confirmed": true,
+  "voltage": "3.3V logic; external motor supply on VM",
+  "protocols": ["GPIO"],
+  "color": "#A72F35",
+  "pins": [
+    {"name": "EN", "role": "GPIO", "confirmed": true},
+    {"name": "MS1", "role": "3V3", "confirmed": true},
+    {"name": "MS2", "role": "3V3", "confirmed": true},
+    {"name": "PDN", "role": "GPIO", "confirmed": true},
+    {"name": "PDN_ALT", "role": "GPIO", "confirmed": true},
+    {"name": "CLK", "role": "GPIO", "confirmed": true},
+    {"name": "STEP", "role": "GPIO", "confirmed": true},
+    {"name": "DIR", "role": "GPIO", "confirmed": true},
+    {"name": "VM", "role": "EXT_POWER", "confirmed": true},
+    {"name": "VMGND", "role": "GND", "confirmed": true},
+    {"name": "A2", "role": "GPIO", "confirmed": true},
+    {"name": "A1", "role": "GPIO", "confirmed": true},
+    {"name": "B1", "role": "GPIO", "confirmed": true},
+    {"name": "B2", "role": "GPIO", "confirmed": true},
+    {"name": "VDD", "role": "3V3", "confirmed": true},
+    {"name": "IOGND", "role": "GND", "confirmed": true}
+  ],
+  "illustration": {
+    "width": 140,
+    "height": 160,
+    "elements": [
+      {"kind": "rect", "x": 1, "y": 1, "width": 138, "height": 158, "radius": 5, "fill": "#A72F35"},
+      {"kind": "rect", "x": 3, "y": 3, "width": 14, "height": 154, "radius": 2, "fill": "#252525"},
+      {"kind": "rect", "x": 123, "y": 3, "width": 14, "height": 154, "radius": 2, "fill": "#252525"},
+      {"kind": "rect", "x": 46, "y": 50, "width": 48, "height": 48, "radius": 2, "fill": "#24262A"},
+      {"kind": "circle", "x": 52, "y": 56, "radius": 2, "fill": "#777777"},
+      {"kind": "text", "x": 70, "y": 78, "text": "TMC2209", "size": 7},
+      {"kind": "rect", "x": 51, "y": 110, "width": 14, "height": 8, "fill": "#BFB7A0"},
+      {"kind": "rect", "x": 75, "y": 110, "width": 14, "height": 8, "fill": "#BFB7A0"},
+      {"kind": "rect", "x": 51, "y": 34, "width": 12, "height": 6, "fill": "#BFB7A0"},
+      {"kind": "rect", "x": 77, "y": 34, "width": 12, "height": 6, "fill": "#BFB7A0"},
+      {"kind": "text", "x": 70, "y": 138, "text": "STEPPER", "size": 8}
+    ],
+    "anchors": {
+      "EN": {"x": 10, "y": 10}, "MS1": {"x": 10, "y": 30},
+      "MS2": {"x": 10, "y": 50}, "PDN": {"x": 10, "y": 70},
+      "PDN_ALT": {"x": 10, "y": 90}, "CLK": {"x": 10, "y": 110},
+      "STEP": {"x": 10, "y": 130}, "DIR": {"x": 10, "y": 150},
+      "VM": {"x": 130, "y": 10}, "VMGND": {"x": 130, "y": 30},
+      "A2": {"x": 130, "y": 50}, "A1": {"x": 130, "y": 70},
+      "B1": {"x": 130, "y": 90}, "B2": {"x": 130, "y": 110},
+      "VDD": {"x": 130, "y": 130}, "IOGND": {"x": 130, "y": 150}
+    },
+    "label_positions": {
+      "EN": {"x": 29, "y": 12}, "MS1": {"x": 29, "y": 32},
+      "MS2": {"x": 29, "y": 52}, "PDN": {"x": 29, "y": 72},
+      "PDN_ALT": {"x": 36, "y": 92}, "CLK": {"x": 29, "y": 112},
+      "STEP": {"x": 29, "y": 132}, "DIR": {"x": 29, "y": 152},
+      "VM": {"x": 110, "y": 12}, "VMGND": {"x": 105, "y": 32},
+      "A2": {"x": 110, "y": 52}, "A1": {"x": 110, "y": 72},
+      "B1": {"x": 110, "y": 92}, "B2": {"x": 110, "y": 112},
+      "VDD": {"x": 110, "y": 132}, "IOGND": {"x": 105, "y": 152}
+    }
+  },
+  "footprint": {
+    "confirmed": true,
+    "body_x": -0.5,
+    "body_y": -0.5,
+    "body_width": 7,
+    "body_height": 8,
+    "pins": {
+      "EN": {"column": "b", "row": 0}, "MS1": {"column": "b", "row": 1},
+      "MS2": {"column": "b", "row": 2}, "PDN": {"column": "b", "row": 3},
+      "PDN_ALT": {"column": "b", "row": 4}, "CLK": {"column": "b", "row": 5},
+      "STEP": {"column": "b", "row": 6}, "DIR": {"column": "b", "row": 7},
+      "VM": {"column": "f", "row": 0}, "VMGND": {"column": "f", "row": 1},
+      "A2": {"column": "f", "row": 2}, "A1": {"column": "f", "row": 3},
+      "B1": {"column": "f", "row": 4}, "B2": {"column": "f", "row": 5},
+      "VDD": {"column": "f", "row": 6}, "IOGND": {"column": "f", "row": 7}
+    }
+  }
+}

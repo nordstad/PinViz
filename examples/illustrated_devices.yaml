@@ -1,0 +1,21 @@
+title: "Mixed device appearances"
+board: raspberry_pi_5
+appearance: illustrated
+devices:
+  - package: tmc2209_btt
+    name: Illustrated driver
+  - package: tmc2209_btt
+    name: Generic driver
+    appearance: generic
+  - type: led
+    name: Status LED
+    color: Green
+connections:
+  - {board_pin: 36, device: Illustrated driver, device_pin: STEP}
+  - {board_pin: 37, device: Generic driver, device_pin: STEP}
+  - board_pin: 16
+    device: Status LED
+    device_pin: "+"
+    components:
+      - {type: resistor, value: "330Ω"}
+  - {board_pin: 6, device: Status LED, device_pin: "-"}

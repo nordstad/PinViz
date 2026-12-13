@@ -817,34 +817,34 @@
 <text x="261.3" y="135.5" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">39</text>
 <circle cx="276.0" cy="134.0" r="4.5" fill="#FF0000" stroke="#333" stroke-width="0.5" opacity="0.95" />
 <text x="273.3" y="135.5" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">40</text>
-<path d="M 252.00,46.50 C 276.30,61.70 372.00,66.50 440.00,66.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 252.00,46.50 C 276.30,61.70 372.00,66.50 440.00,66.50" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 252.00,46.50 C 276.30,61.70 372.00,90.50 440.00,90.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 252.00,46.50 C 276.30,61.70 372.00,90.50 440.00,90.50" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="252.0" cy="46.5" r="4.0" fill="white" />
 <circle cx="252.0" cy="46.5" r="3.0" fill="#000000" />
-<path d="M 276.00,46.50 Q 290.70,31.30 370.98,56.18" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 276.00,46.50 Q 290.70,31.30 370.98,56.18" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<g transform="translate(370.98022254302225, 56.183906618501354) rotate(17.22150730009014)">
+<path d="M 276.00,46.50 Q 290.70,31.30 367.27,77.64" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 276.00,46.50 Q 290.70,31.30 367.27,77.64" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<g transform="translate(367.27052905703545, 77.63788474300299) rotate(31.18090246403927)">
 <rect x="-10.0" y="-3.0" width="20.0" height="6.0" fill="white" stroke="#FF0000" stroke-width="2" />
 <path d="M-18.0,0 L-10.0,0" stroke="#FF0000" stroke-width="2" />
 <path d="M10.0,0 L18.0,0" stroke="#FF0000" stroke-width="2" />
 <text x="0" y="-8.0" font-size="10" text-anchor="middle" font-family="Arial, sans-serif" fill="#333" font-weight="bold">220Ω</text>
 </g>
-<path d="M 370.98,56.18 C 372.00,56.50 440.00,56.50 457.00,56.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 370.98,56.18 C 372.00,56.50 440.00,56.50 457.00,56.50" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 367.27,77.64 C 372.00,80.50 440.00,80.50 457.00,80.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 367.27,77.64 C 372.00,80.50 440.00,80.50 457.00,80.50" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="276.0" cy="46.5" r="4.0" fill="white" />
 <circle cx="276.0" cy="46.5" r="3.0" fill="#FF0000" />
-<text x="475.0" y="41.5" font-size="12.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333">LED</text>
-<rect x="450.0" y="46.5" width="50.0" height="40.0" rx="5" ry="5" fill="#E74C3C" stroke="#333" stroke-width="2" opacity="0.9" />
-<path d="M 440.00,66.50 L 457.00,66.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,66.50 L 457.00,66.50" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 440.00,56.50 L 457.00,56.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,56.50 L 457.00,56.50" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<circle cx="455.0" cy="56.5" r="4.0" fill="white" opacity="0.8" />
-<circle cx="455.0" cy="56.5" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="51.5" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="59.0" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF">+</text>
-<circle cx="455.0" cy="66.5" r="4.0" fill="white" opacity="0.8" />
-<circle cx="455.0" cy="66.5" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="61.5" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="69.0" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF">-</text>
+<text x="475.0" y="65.5" font-size="12.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333" data-pinviz-role="device-title" data-device="LED">LED</text>
+<rect x="450.0" y="70.5" width="50.0" height="40.0" rx="5" ry="5" fill="#E74C3C" stroke="#333" stroke-width="2" opacity="0.9" data-pinviz-role="device-body" data-device="LED" />
+<path d="M 440.00,90.50 L 457.00,90.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,90.50 L 457.00,90.50" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 440.00,80.50 L 457.00,80.50" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,80.50 L 457.00,80.50" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<circle cx="455.0" cy="80.5" r="4.0" fill="white" opacity="0.8" />
+<circle cx="455.0" cy="80.5" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
+<rect x="461.0" y="75.5" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
+<text x="465.0" y="83.0" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED">+</text>
+<circle cx="455.0" cy="90.5" r="4.0" fill="white" opacity="0.8" />
+<circle cx="455.0" cy="90.5" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
+<rect x="461.0" y="85.5" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
+<text x="465.0" y="93.0" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED">-</text>
 </svg>

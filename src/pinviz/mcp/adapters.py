@@ -31,6 +31,12 @@ class McpDeviceAdapter:
 
     def adapt(self, device_data: Mapping[str, Any]) -> Device:
         """Adapt a single MCP device record."""
+        if "package" in device_data:
+            from ..device_library import DeviceLibrary
+
+            package = DeviceLibrary().load(str(device_data["package"]))
+            device = package.to_device(str(device_data.get("appearance", "generic")))
+            return replace(device, name=str(device_data.get("name") or device.name))
         device_id = device_data.get("id")
         device_name = str(device_data["name"])
 

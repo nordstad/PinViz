@@ -11,6 +11,7 @@ from .theme import Theme
 
 if TYPE_CHECKING:
     from .board_renderer import BoardLayout
+    from .device_package import DevicePackage, Illustration
 
 
 class PinRole(StrEnum):
@@ -361,6 +362,8 @@ class Device:
     category: str | None = None
     i2c_address: int | None = None
     placement: BreadboardPlacement | None = None  # Only used by the breadboard layout
+    illustration: Illustration | None = None
+    device_package: DevicePackage | None = None
 
     def get_pin_by_name(self, name: str) -> DevicePin | None:
         """

@@ -57,6 +57,7 @@ class ConfigLoader:
         *,
         emit_validation_output: bool = True,
         board_selection_strategy: BoardSelectionStrategy | None = None,
+        base_dir: str | Path | None = None,
     ) -> None:
         """Initialize config loader behavior.
 
@@ -67,6 +68,7 @@ class ConfigLoader:
         """
         self.emit_validation_output = emit_validation_output
         self._board_selection_strategy = board_selection_strategy or AliasBoardSelectionStrategy()
+        self._base_dir = Path(base_dir).resolve() if base_dir else Path.cwd()
 
     def load_from_file(self, config_path: str | Path) -> Diagram:
         """
@@ -125,7 +127,12 @@ class ConfigLoader:
                 )
             )
 
-        return self.load_from_dict(config)
+        previous = self._base_dir
+        self._base_dir = path.resolve().parent
+        try:
+            return self.load_from_dict(config)
+        finally:
+            self._base_dir = previous
 
     def load_from_dict(self, config: dict[str, Any]) -> Diagram:
         """
@@ -203,7 +210,12 @@ class ConfigLoader:
 
         log.debug("loading_devices", device_count=len(device_configs))
         for dev_config in device_configs:
-            device = self._load_device(dev_config)
+            device = self._load_device(
+                {
+                    **dev_config,
+                    "appearance": dev_config.get("appearance") or validated_config.appearance,
+                }
+            )
             diagram_devices.append(device)
             log.debug(
                 "device_loaded",
@@ -361,6 +373,19 @@ class ConfigLoader:
         device_type = config.get("type", "").lower()
         device_name = config.get("name")
 
+        if "package" in config:
+            from dataclasses import replace
+
+            from .device_library import DeviceLibrary
+
+            package = DeviceLibrary(self._base_dir).load(config["package"], base_dir=self._base_dir)
+            device = package.to_device(config.get("appearance", "generic"))
+            return replace(
+                device,
+                name=device_name or device.name,
+                placement=self._placement(config) if "breadboard" in config else None,
+            )
+
         # Custom device (no type specified, but has pins)
         if not device_type and device_name and "pins" in config:
             return self._load_custom_device(config)
@@ -390,7 +415,9 @@ class ConfigLoader:
                     kwargs["pull_up"] = config.get("pull_up", True)
 
                 # Create device from template
-                device = registry.create(device_type, **kwargs)
+                device = registry.create(
+                    device_type, appearance=config.get("appearance", "generic"), **kwargs
+                )
 
                 # Set type_id to enable registry lookups (e.g., for I2C address validation)
                 device.type_id = device_type

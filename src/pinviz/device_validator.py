@@ -201,7 +201,31 @@ class DeviceConfigValidator:
 
             # Validate against schema
             try:
-                validated_config = validate_device_config(config_data)
+                if "format_version" in config_data:
+                    from .device_package import DevicePackage
+
+                    validated_config = DevicePackage.model_validate(config_data)
+                    readiness = validated_config.readiness()
+                    if not readiness["schematic_ready"]:
+                        raise ValueError(f"Built-in device is an unresolved draft: {readiness}")
+                    if validated_config.illustration and not readiness["illustrated_ready"]:
+                        raise ValueError(f"Built-in illustration is incomplete: {readiness}")
+                    if validated_config.footprint and not readiness["breadboard_ready"]:
+                        raise ValueError(f"Built-in footprint is incomplete: {readiness}")
+                    if not (
+                        validated_config.references
+                        and validated_config.license
+                        and validated_config.attribution
+                    ):
+                        raise ValueError(
+                            "Built-in packages require references, license, attribution"
+                        )
+                    if validated_config.illustration and not validated_config.variant:
+                        raise ValueError("Illustrated packages require an explicit variant")
+                    if validated_config.id != file_path.stem:
+                        raise ValueError("Package ID must match its filename")
+                else:
+                    validated_config = validate_device_config(config_data)
 
                 # Track device ID for duplicate checking
                 device_id = validated_config.id

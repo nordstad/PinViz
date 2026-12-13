@@ -4,7 +4,7 @@
 <defs>
 </defs>
 <rect x="0" y="0" width="570.0" height="477.46" fill="white" />
-<text x="285.0" y="25" font-size="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333">BH1750 Light Sensor Wiring</text>
+<text x="285.0" y="25" font-size="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333" data-pinviz-role="diagram-title">BH1750 Light Sensor Wiring</text>
 <g transform="translate(40.0, 130.0)">
 <g>
 <g id="g477">
@@ -1018,50 +1018,50 @@
 <text x="224.4" y="375.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">39</text>
 <circle cx="239.1" cy="374.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
 <text x="236.4" y="375.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">40</text>
-<path d="M 227.10,158.20 C 243.40,143.94 372.00,201.20 440.00,201.20" stroke="#2C2C2C" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 227.10,158.20 C 243.40,143.94 372.00,201.20 440.00,201.20" stroke="#00FF00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 227.10,158.20 C 248.83,141.17 364.29,293.73 440.00,293.73" stroke="#2C2C2C" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 227.10,158.20 C 248.83,141.17 364.29,293.73 440.00,293.73" stroke="#00FF00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="227.1" cy="158.2" r="4.0" fill="white" />
 <circle cx="227.1" cy="158.2" r="3.0" fill="#00FF00" />
-<path d="M 227.10,170.20 C 248.20,215.01 372.00,191.20 440.00,191.20" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 227.10,170.20 C 248.20,215.01 372.00,191.20 440.00,191.20" stroke="#0000FF" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 227.10,170.20 C 255.23,219.94 367.62,283.73 440.00,283.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 227.10,170.20 C 255.23,219.94 367.62,283.73 440.00,283.73" stroke="#0000FF" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="227.1" cy="170.2" r="4.0" fill="white" />
 <circle cx="227.1" cy="170.2" r="3.0" fill="#0000FF" />
-<path d="M 227.10,146.20 C 241.00,101.13 372.00,171.20 440.00,171.20" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 227.10,146.20 C 241.00,101.13 372.00,171.20 440.00,171.20" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 227.10,146.20 C 245.63,96.16 367.04,263.73 440.00,263.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 227.10,146.20 C 245.63,96.16 367.04,263.73 440.00,263.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="227.1" cy="146.2" r="4.0" fill="white" />
 <circle cx="227.1" cy="146.2" r="3.0" fill="#FF8C00" />
-<path d="M 239.10,170.20 C 254.20,184.71 372.00,181.20 440.00,181.20" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 239.10,170.20 C 254.20,184.71 372.00,181.20 440.00,181.20" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 239.10,170.20 C 259.23,187.53 372.00,273.73 440.00,273.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 239.10,170.20 C 259.23,187.53 372.00,273.73 440.00,273.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="239.1" cy="170.2" r="4.0" fill="white" />
 <circle cx="239.1" cy="170.2" r="3.0" fill="#000000" />
-<text x="490.0" y="156.2" font-size="12.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333">BH1750</text>
-<rect x="450.0" y="161.2" width="80.0" height="60.0" rx="5" ry="5" fill="#50E3C2" stroke="#333" stroke-width="2" opacity="0.9" />
-<path d="M 440.00,201.20 L 457.00,201.20" stroke="#2C2C2C" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,201.20 L 457.00,201.20" stroke="#00FF00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 440.00,191.20 L 457.00,191.20" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,191.20 L 457.00,191.20" stroke="#0000FF" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 440.00,171.20 L 457.00,171.20" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,171.20 L 457.00,171.20" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 440.00,181.20 L 457.00,181.20" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,181.20 L 457.00,181.20" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<circle cx="455.0" cy="171.2" r="4.0" fill="white" opacity="0.8" />
-<circle cx="455.0" cy="171.2" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="166.2" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="173.7" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF">VCC</text>
-<circle cx="455.0" cy="181.2" r="4.0" fill="white" opacity="0.8" />
-<circle cx="455.0" cy="181.2" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="176.2" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="183.7" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF">GND</text>
-<circle cx="455.0" cy="191.2" r="4.0" fill="white" opacity="0.8" />
-<circle cx="455.0" cy="191.2" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="186.2" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="193.7" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF">SCL</text>
-<circle cx="455.0" cy="201.2" r="4.0" fill="white" opacity="0.8" />
-<circle cx="455.0" cy="201.2" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="196.2" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="203.7" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF">SDA</text>
-<circle cx="455.0" cy="211.2" r="4.0" fill="white" opacity="0.8" />
-<circle cx="455.0" cy="211.2" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="206.2" width="26.0" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="213.7" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF">ADDR</text>
+<text x="490.0" y="248.73000000000002" font-size="12.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333" data-pinviz-role="device-title" data-device="BH1750">BH1750</text>
+<rect x="450.0" y="253.73000000000002" width="80.0" height="60.0" rx="5" ry="5" fill="#50E3C2" stroke="#333" stroke-width="2" opacity="0.9" data-pinviz-role="device-body" data-device="BH1750" />
+<path d="M 440.00,293.73 L 457.00,293.73" stroke="#2C2C2C" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,293.73 L 457.00,293.73" stroke="#00FF00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 440.00,283.73 L 457.00,283.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,283.73 L 457.00,283.73" stroke="#0000FF" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 440.00,263.73 L 457.00,263.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,263.73 L 457.00,263.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 440.00,273.73 L 457.00,273.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,273.73 L 457.00,273.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<circle cx="455.0" cy="263.73" r="4.0" fill="white" opacity="0.8" />
+<circle cx="455.0" cy="263.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
+<rect x="461.0" y="258.73" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
+<text x="465.0" y="266.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="BH1750">VCC</text>
+<circle cx="455.0" cy="273.73" r="4.0" fill="white" opacity="0.8" />
+<circle cx="455.0" cy="273.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
+<rect x="461.0" y="268.73" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
+<text x="465.0" y="276.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="BH1750">GND</text>
+<circle cx="455.0" cy="283.73" r="4.0" fill="white" opacity="0.8" />
+<circle cx="455.0" cy="283.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
+<rect x="461.0" y="278.73" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
+<text x="465.0" y="286.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="BH1750">SCL</text>
+<circle cx="455.0" cy="293.73" r="4.0" fill="white" opacity="0.8" />
+<circle cx="455.0" cy="293.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
+<rect x="461.0" y="288.73" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
+<text x="465.0" y="296.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="BH1750">SDA</text>
+<circle cx="455.0" cy="303.73" r="4.0" fill="white" opacity="0.8" />
+<circle cx="455.0" cy="303.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
+<rect x="461.0" y="298.73" width="26.0" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
+<text x="465.0" y="306.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="BH1750">ADDR</text>
 </svg>

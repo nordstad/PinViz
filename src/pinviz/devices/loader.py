@@ -90,6 +90,13 @@ def load_device_from_config(config_name: str, **parameters) -> Device:
     except json.JSONDecodeError as e:
         raise ValueError(f"Invalid JSON in device configuration file {config_path}: {e}") from e
 
+    if "format_version" in config_dict:
+        from ..device_package import DevicePackage
+
+        return DevicePackage.model_validate(config_dict).to_device(
+            parameters.get("appearance", "generic")
+        )
+
     # Apply parameters if any are defined in the config
     device_name = config_dict.get("name", "Unknown Device")
     if "parameters" in config_dict:

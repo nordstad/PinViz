@@ -28,6 +28,10 @@ mcp = MCPServer("PinViz Diagram Generator")
 # Initialize device manager
 device_manager = DeviceManager()
 
+from .package_tools import register_package_tools  # noqa: E402
+
+register_package_tools(mcp)
+
 
 @mcp.tool()
 def list_devices(

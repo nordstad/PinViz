@@ -108,6 +108,24 @@ jobs:
             uv run "$file"
           done
 
+      - name: Install visual checks
+        run: |
+          uv sync --dev --group visual
+          uv run --group visual playwright install --with-deps chromium
+
+      - name: Check rendered diagram bounds and labels
+        env:
+          PINVIZ_VISUAL_TESTS: "1"
+          PINVIZ_VISUAL_OUTPUT: out/visual-check
+        run: uv run --group visual pytest tests/visual -q
+
+      - name: Upload full diagram previews
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: diagram-visual-checks
+          path: out/visual-check/
+
   test-mcp:
     name: Test MCP Server Functionality
     runs-on: ubuntu-latest

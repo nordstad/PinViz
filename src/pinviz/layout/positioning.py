@@ -1,7 +1,6 @@
 """Device positioning logic for multi-tier layouts."""
 
 from ..connection_graph import ConnectionGraph
-from ..constants import LAYOUT_ADJUSTMENTS
 from ..model import Device, Diagram, Point
 from .types import LayoutConfig
 
@@ -55,7 +54,8 @@ class DevicePositioner:
             devices_by_level[level].append(device)
 
         # Position devices within each tier
-        for level, devices_at_level in devices_by_level.items():
+        for level in sorted(devices_by_level):
+            devices_at_level = devices_by_level[level]
             tier_x = tier_positions[level]
 
             # Set X positions first
@@ -109,25 +109,6 @@ class DevicePositioner:
                 current_x += self.config.tier_spacing
 
         return tier_positions
-
-    def _is_horizontal_layout_board(self, diagram: Diagram) -> bool:
-        """
-        Detect if board has horizontal/dual-sided layout (like Pico, ESP32).
-
-        Horizontal layout boards have pins on top and bottom edges,
-        vs. vertical layout boards (Pi 4/5) with pins in columns on one side.
-
-        Returns:
-            True if board has horizontal layout (dual headers), False otherwise
-        """
-        # Check if any pin has a 'header' attribute (top/bottom)
-        # This indicates a dual-header horizontal layout board
-        if diagram.board.pins:
-            # Sample first few pins to check for header attribute
-            for pin in diagram.board.pins[:5]:
-                if hasattr(pin, "header") and pin.header in ("top", "bottom"):
-                    return True
-        return False
 
     def _get_board_vertical_range(self, diagram: Diagram) -> tuple[float, float]:
         """
@@ -192,60 +173,8 @@ class DevicePositioner:
             return (board_top + board_bottom) / 2
 
     def _calculate_min_device_y(self, diagram: Diagram) -> float:
-        """
-        Calculate minimum Y position for devices to avoid title overlap.
-
-        Works for all board types:
-        - Finds the topmost connected pin (min Y value)
-        - Ensures title + 50px clearance is maintained
-        - Returns the safe minimum Y for device positioning
-        """
-        if not diagram.show_title:
-            return self.board_margin_top
-
-        # Find the topmost pin that has connections
-        connected_pins = set()
-        for conn in diagram.connections:
-            if conn.board_pin is not None:
-                connected_pins.add(conn.board_pin)
-
-        if not connected_pins:
-            return self.board_margin_top
-
-        # Get Y positions of connected pins
-        min_pin_y = float("inf")
-        for pin_num in connected_pins:
-            pin = diagram.board.get_pin_by_number(pin_num)
-            if pin and pin.position:
-                pin_y = self.board_margin_top + pin.position.y
-                min_pin_y = min(min_pin_y, pin_y)
-
-        # Title clearance: title bottom + 50px margin
-        title_bottom = self.config.board_margin_top_base + self.config.title_height
-        min_y_with_clearance = title_bottom + self.config.title_margin
-
-        # Use the greater of: title clearance or topmost pin
-        return max(
-            min_y_with_clearance,
-            min_pin_y - LAYOUT_ADJUSTMENTS.DEVICE_ABOVE_PIN_ALLOWANCE,
-        )
-
-    def _position_with_target_y(
-        self,
-        device_targets: list[tuple[Device, float]],
-        min_y: float,
-        max_y: float,
-        min_spacing: float,
-    ) -> None:
-        """Position devices at their target Y with collision avoidance."""
-        current_y = min_y
-
-        for device, target_y in device_targets:
-            # Try to honor target, but don't go below current_y (avoid overlap)
-            adjusted_y = max(current_y, target_y)
-
-            device.position = Point(device.position.x, adjusted_y)
-            current_y = adjusted_y + device.height + min_spacing
+        """Reserve title clearance independently of which GPIO pins are connected."""
+        return self.board_margin_top
 
     def _position_evenly_distributed(
         self,
@@ -288,13 +217,13 @@ class DevicePositioner:
         diagram: Diagram,
     ) -> None:
         """
-        Position devices vertically based on their pin connections.
+        Order devices by their connections, then center a compact stack beside the board.
 
         Board-agnostic algorithm:
         1. Calculate target Y for each device (connection centroid)
         2. Sort devices by target Y
-        3. Determine constraints (min Y from title, max Y from board bottom)
-        4. Position devices respecting targets while maintaining spacing
+        3. Pack with consistent spacing, centered on the board where it fits
+        4. Grow downwards from the safe top margin for taller stacks
 
         Handles all board types correctly because it uses pin.position.y values.
         """
@@ -321,33 +250,9 @@ class DevicePositioner:
         total_min_spacing = num_gaps * min_spacing if num_gaps > 0 else 0
         total_height_needed = total_device_height + total_min_spacing
 
-        # Step 5: Calculate max_device_y based on board layout type
-        is_horizontal_layout = self._is_horizontal_layout_board(diagram)
-
-        if is_horizontal_layout:
-            # Horizontal layout boards (Pico, ESP32): Allow devices to extend beyond board
-            # These boards are typically shorter and have pins on top/bottom
-            max_device_y = (
-                min_device_y
-                + total_height_needed
-                + LAYOUT_ADJUSTMENTS.HORIZONTAL_BOARD_EXTRA_MARGIN
-            )
-        else:
-            # Vertical layout boards (Pi 4/5): Try to fit within board height
-            available_height_at_board = board_bottom - min_device_y
-            if total_height_needed <= available_height_at_board:
-                # Devices fit - use board bottom as constraint
-                max_device_y = board_bottom
-            else:
-                # Devices don't fit - allow extending beyond board
-                max_device_y = min_device_y + total_height_needed
-
-        available_height = max_device_y - min_device_y
-
-        # Step 6: Position devices
-        if total_height_needed <= available_height:
-            # Enough space - position at target Y with adjustments
-            self._position_with_target_y(device_targets, min_device_y, max_device_y, min_spacing)
-        else:
-            # Limited space - even distribution
-            self._position_evenly_distributed(device_targets, min_device_y, max_device_y)
+        # Pin centroids determine ordering, not the top of the entire stack.
+        # Otherwise a connection near GPIO 40 drags every device below the board.
+        stack_top = max(min_device_y, (board_top + board_bottom - total_height_needed) / 2)
+        self._position_evenly_distributed(
+            device_targets, stack_top, stack_top + total_height_needed
+        )

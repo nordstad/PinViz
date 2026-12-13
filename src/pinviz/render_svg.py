@@ -163,6 +163,7 @@ class SVGRenderer:
                     font_family="Arial, sans-serif",
                     font_weight="bold",
                     fill=color_scheme.text_primary,
+                    data_pinviz_role="diagram-title",
                 )
             )
 
