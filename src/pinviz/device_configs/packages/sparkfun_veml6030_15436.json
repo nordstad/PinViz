@@ -1,0 +1,307 @@
+{
+  "format_version": 1,
+  "id": "sparkfun_veml6030_15436",
+  "name": "SparkFun VEML6030",
+  "category": "sensors",
+  "manufacturer": "SparkFun",
+  "variant": "SEN-15436, Qwiic board, top view rotated clockwise",
+  "description": "Header-only connection model, using 3.3V supply and I2C. JST connectors are illustrated but not selectable ports. ADR jumper changes the default 0x48 address to 0x10. INT is the interrupt output.",
+  "datasheet_url": "https://learn.sparkfun.com/tutorials/qwiic-ambient-light-sensor-veml6030-hookup-guide/hardware-overview",
+  "references": [
+    "https://www.sparkfun.com/products/15436",
+    "https://learn.sparkfun.com/tutorials/qwiic-ambient-light-sensor-veml6030-hookup-guide/hardware-overview",
+    "https://github.com/sparkfun/Fritzing_Parts/blob/71b17bbea66f92123f0a39dcf6f8c9ae566e31d1/products/15436-sfe_qwiic_ambient_light_sensor_VEML6030.fzpz",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "https://github.com/sparkfun/Fritzing_Parts/blob/71b17bbea66f92123f0a39dcf6f8c9ae566e31d1/License.md"
+  ],
+  "attribution": "Adapted from SparkFun's Fritzing library at commit 71b17bbea66f92123f0a39dcf6f8c9ae566e31d1. Original part author: Ho Yun \"Bobby\" Chan @ SparkFun Electronics. PinViz changes: simplified vector shapes, removed logos and tiny details, rotated top view and added readable header labels. Adaptation distributed under CC-BY-SA-4.0: https://creativecommons.org/licenses/by-sa/4.0/ License basis: the source repository's hardware license; individual Fritzing assets do not contain a separate license declaration.",
+  "license": "CC-BY-SA-4.0",
+  "electrical_confirmed": true,
+  "voltage": "3.3V supply and logic in this I2C profile",
+  "protocols": [
+    "I2C"
+  ],
+  "i2c_address": 72,
+  "color": "#BB2634",
+  "pins": [
+    {
+      "name": "GND",
+      "role": "GND",
+      "confirmed": true
+    },
+    {
+      "name": "3V3",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "SDA",
+      "role": "I2C_SDA",
+      "confirmed": true
+    },
+    {
+      "name": "SCL",
+      "role": "I2C_SCL",
+      "confirmed": true
+    },
+    {
+      "name": "INT",
+      "role": "GPIO",
+      "confirmed": true
+    }
+  ],
+  "illustration": {
+    "width": 180.0,
+    "height": 180.0,
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 1.25,
+        "y": 1.25,
+        "width": 177.5,
+        "height": 177.5,
+        "radius": 7,
+        "fill": "#BB2634",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 18.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 18.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 18.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 18.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 162.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 162.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 162.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 162.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 67.5,
+        "y": 2.5,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 72.5,
+        "y": 7.5,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 101.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 92.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 83.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 67.5,
+        "y": 145.0,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 72.5,
+        "y": 150.0,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 101.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 92.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 83.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 80.0,
+        "y": 80.0,
+        "width": 20.0,
+        "height": 20.0,
+        "radius": 1,
+        "fill": "#BFA46A",
+        "stroke": "#222222"
+      }
+    ],
+    "anchors": {
+      "GND": {
+        "x": 9.0,
+        "y": 54.0
+      },
+      "3V3": {
+        "x": 9.0,
+        "y": 72.0
+      },
+      "SDA": {
+        "x": 9.0,
+        "y": 90.0
+      },
+      "SCL": {
+        "x": 9.0,
+        "y": 108.0
+      },
+      "INT": {
+        "x": 9.0,
+        "y": 126.0
+      }
+    },
+    "label_positions": {
+      "GND": {
+        "x": 29.0,
+        "y": 56.5
+      },
+      "3V3": {
+        "x": 29.0,
+        "y": 74.5
+      },
+      "SDA": {
+        "x": 29.0,
+        "y": 92.5
+      },
+      "SCL": {
+        "x": 29.0,
+        "y": 110.5
+      },
+      "INT": {
+        "x": 29.0,
+        "y": 128.5
+      }
+    }
+  }
+}

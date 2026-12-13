@@ -1,0 +1,320 @@
+{
+  "format_version": 1,
+  "id": "adafruit_tmp117_4821",
+  "name": "Adafruit TMP117",
+  "category": "sensors",
+  "manufacturer": "Adafruit",
+  "variant": "Product 4821, STEMMA QT breakout, top view rotated clockwise",
+  "description": "Header-only connection model, using 3.3V supply and I2C. JST connectors are illustrated but not selectable ports. INT is an active-low alert output.",
+  "datasheet_url": "https://learn.adafruit.com/adafruit-tmp117-high-accuracy-i2c-temperature-monitor/pinouts",
+  "references": [
+    "https://www.adafruit.com/product/4821",
+    "https://learn.adafruit.com/adafruit-tmp117-high-accuracy-i2c-temperature-monitor/pinouts",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit%20TMP117.fzpz",
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/LICENSE"
+  ],
+  "attribution": "Adapted from Adafruit's Fritzing library at commit 177b43989c4e827ac2f1cb4581ed4ea3efc07ac6. Original part author: bs. PinViz changes: simplified vector shapes, removed logos and tiny details, rotated top view and added readable header labels. Adaptation distributed under CC-BY-SA-3.0: https://creativecommons.org/licenses/by-sa/3.0/",
+  "license": "CC-BY-SA-3.0",
+  "electrical_confirmed": true,
+  "voltage": "3.3V supply and logic in this I2C profile",
+  "protocols": [
+    "I2C"
+  ],
+  "i2c_address": 72,
+  "color": "#24282B",
+  "pins": [
+    {
+      "name": "VIN",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "GND",
+      "role": "GND",
+      "confirmed": true
+    },
+    {
+      "name": "SCL",
+      "role": "I2C_SCL",
+      "confirmed": true
+    },
+    {
+      "name": "SDA",
+      "role": "I2C_SDA",
+      "confirmed": true
+    },
+    {
+      "name": "INT",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "ADDR",
+      "role": "GPIO",
+      "confirmed": true
+    }
+  ],
+  "illustration": {
+    "width": 126.0,
+    "height": 192.35,
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 1.25,
+        "y": 1.25,
+        "width": 123.5,
+        "height": 189.85,
+        "radius": 7,
+        "fill": "#24282B",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 23.95,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 23.95,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 23.95,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 23.95,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 167.95,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 167.95,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 167.95,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 167.95,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 40.5,
+        "y": 2.5,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 45.5,
+        "y": 7.5,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 65.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 56.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 47.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 40.5,
+        "y": 157.35,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 45.5,
+        "y": 162.35,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 182.35,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 65.75,
+        "y": 182.35,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 56.75,
+        "y": 182.35,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 47.75,
+        "y": 182.35,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 53.5,
+        "y": 87.5,
+        "width": 17.5,
+        "height": 17.5,
+        "radius": 1,
+        "fill": "#252525",
+        "stroke": "#222222"
+      }
+    ],
+    "anchors": {
+      "VIN": {
+        "x": 18.0,
+        "y": 50.94
+      },
+      "GND": {
+        "x": 18.0,
+        "y": 68.94
+      },
+      "SCL": {
+        "x": 18.0,
+        "y": 86.94
+      },
+      "SDA": {
+        "x": 18.0,
+        "y": 104.94
+      },
+      "INT": {
+        "x": 18.0,
+        "y": 122.94
+      },
+      "ADDR": {
+        "x": 18.0,
+        "y": 140.94
+      }
+    },
+    "label_positions": {
+      "VIN": {
+        "x": 38.0,
+        "y": 53.44
+      },
+      "GND": {
+        "x": 38.0,
+        "y": 71.44
+      },
+      "SCL": {
+        "x": 38.0,
+        "y": 89.44
+      },
+      "SDA": {
+        "x": 38.0,
+        "y": 107.44
+      },
+      "INT": {
+        "x": 38.0,
+        "y": 125.44
+      },
+      "ADDR": {
+        "x": 38.0,
+        "y": 143.44
+      }
+    }
+  }
+}

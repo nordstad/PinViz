@@ -75,7 +75,8 @@ def test_library_precedence_and_no_implicit_overwrite(library, package):
     assert library.load(package.id).name == "Personal"
     path = library.save(project_package)
     assert library.load(package.id).name == "Project"
-    assert library.catalog()["devices"][0]["scope"] == "project"
+    entry = next(item for item in library.catalog()["devices"] if item["id"] == package.id)
+    assert entry["scope"] == "project"
     with pytest.raises(FileExistsError):
         library.save(package)
     library.save(package, overwrite=True)

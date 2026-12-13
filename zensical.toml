@@ -24,6 +24,7 @@ nav = [
         {"Smart Pin Assignment" = "features/smart-pin-assignment.md"},
         {"Breadboard Layout" = "features/breadboard-layout.md"},
         {"Illustrated Devices & Libraries" = "features/illustrated-devices.md"},
+        {"Curated Device Catalog" = "guide/curated-device-library.md"},
         {"Examples" = [
              {"All examples" = "guide/examples.md"},
              {"Illustrated Devices & Wiring Guides" = "guide/examples-illustrated.md"},
