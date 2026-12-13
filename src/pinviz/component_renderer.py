@@ -196,8 +196,8 @@ class ComponentRenderer:
                     label_height,
                     rx=2,
                     ry=2,
-                    fill=self.color_scheme.pin_label_background,
-                    opacity=0.8,
+                    fill=self.color_scheme.canvas_background,
+                    opacity=0.9,
                 )
             )
 
@@ -210,7 +210,7 @@ class ComponentRenderer:
                     label_y + 2.5,
                     text_anchor=text_anchor,
                     font_family="Arial, sans-serif",
-                    fill=self.color_scheme.pin_label_text,
+                    fill=self.color_scheme.text_primary,
                     data_pinviz_role="pin-label",
                     data_device=device.name,
                 )

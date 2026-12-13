@@ -4,7 +4,7 @@
 <defs>
 </defs>
 <rect x="0" y="0" width="1005.54" height="814.0" fill="white" />
-<text x="502.77" y="25" font-size="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333">Illustrated and generic stepsticks</text>
+<text x="502.77" y="25" font-size="17" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333">Illustrated and generic stepsticks</text>
 <g transform="translate(40.0, 60.0) scale(1.4)">
 <g>
 <g id="g477">
@@ -1473,12 +1473,12 @@
 <text x="792.14" y="585.0" font-size="9.0" text-anchor="end" font-family="Arial, sans-serif" fill="#FFFFFF" stroke="#222222" stroke-width="0.3" paint-order="stroke" data-pinviz-role="pin-label" data-device="Generic driver">VDD</text>
 <circle cx="800.14" cy="604.0" r="3.6" fill="#E6C36A" stroke="#333333" />
 <text x="792.14" y="607.0" font-size="9.0" text-anchor="end" font-family="Arial, sans-serif" fill="#FFFFFF" stroke="#222222" stroke-width="0.3" paint-order="stroke" data-pinviz-role="pin-label" data-device="Generic driver">IOGND</text>
-<path d="M 318.7 368.3 C 348.7 368.3, 508.7 296.0, 538.7 296.0 L 538.7 296.0 L 646.1 296.0 Q 646.1 296.0 646.1 296.0 L 646.1 296.0" stroke="white" stroke-width="4.5" opacity="1.0" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M 318.7 368.3 C 348.7 368.3, 508.7 296.0, 538.7 296.0 L 538.7 296.0 L 646.1 296.0 Q 646.1 296.0 646.1 296.0 L 646.1 296.0" stroke="#808080" stroke-width="3.0" opacity="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 318.7 368.3 C 348.7 368.3, 508.7 296.0, 538.7 296.0 L 538.7 296.0 L 646.1 296.0 Q 646.1 296.0 646.1 296.0 L 646.1 296.0" stroke="white" stroke-width="3.5" opacity="1.0" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 318.7 368.3 C 348.7 368.3, 508.7 296.0, 538.7 296.0 L 538.7 296.0 L 646.1 296.0 Q 646.1 296.0 646.1 296.0 L 646.1 296.0" stroke="#808080" stroke-width="2.0" opacity="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="646.14" cy="296.0" r="4.0" fill="white" />
 <circle cx="646.14" cy="296.0" r="3.0" fill="#808080" />
-<path d="M 301.9 385.1 L 310.3 393.5 L 327.1 393.5 C 357.1 393.5, 508.7 582.0, 538.7 582.0 L 538.7 582.0 L 646.1 582.0 Q 646.1 582.0 646.1 582.0 L 646.1 582.0" stroke="white" stroke-width="4.5" opacity="1.0" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M 301.9 385.1 L 310.3 393.5 L 327.1 393.5 C 357.1 393.5, 508.7 582.0, 538.7 582.0 L 538.7 582.0 L 646.1 582.0 Q 646.1 582.0 646.1 582.0 L 646.1 582.0" stroke="#808080" stroke-width="3.0" opacity="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 301.9 385.1 L 310.3 393.5 L 327.1 393.5 C 357.1 393.5, 508.7 582.0, 538.7 582.0 L 538.7 582.0 L 646.1 582.0 Q 646.1 582.0 646.1 582.0 L 646.1 582.0" stroke="white" stroke-width="3.5" opacity="1.0" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 301.9 385.1 L 310.3 393.5 L 327.1 393.5 C 357.1 393.5, 508.7 582.0, 538.7 582.0 L 538.7 582.0 L 646.1 582.0 Q 646.1 582.0 646.1 582.0 L 646.1 582.0" stroke="#808080" stroke-width="2.0" opacity="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="646.14" cy="582.0" r="4.0" fill="white" />
 <circle cx="646.14" cy="582.0" r="3.0" fill="#808080" />
 <rect x="327.03999999999996" y="362.28" width="65.2" height="12.0" rx="2" ry="2" fill="#000000" opacity="0.8" />

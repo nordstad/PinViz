@@ -13,7 +13,7 @@ class RenderConstants:
     """
 
     # Font sizes
-    TITLE_FONT_SIZE: int = 20  # Main diagram title
+    TITLE_FONT_SIZE: int = 17  # Main diagram title
     BOARD_LABEL_FONT_SIZE: int = 14  # Board name label
     LEGEND_TITLE_FONT_SIZE: str = "12px"  # Legend title
     LEGEND_ENTRY_FONT_SIZE: str = "10px"  # Legend entries
@@ -28,8 +28,8 @@ class RenderConstants:
     PIN_MARKER_INNER_RADIUS: float = 3.0  # Inner radius for wire endpoint marker
 
     # Wire rendering
-    WIRE_MAIN_STROKE_WIDTH: float = 4.5  # Stroke width for main wire highlight
-    WIRE_CORE_STROKE_WIDTH: float = 3.0  # Stroke width for wire core
+    WIRE_MAIN_STROKE_WIDTH: float = 3.5  # Stroke width for main wire highlight
+    WIRE_CORE_STROKE_WIDTH: float = 2.0  # Stroke width for wire core
     WIRE_MAIN_OPACITY: float = 1.0  # Opacity for main wire
     WIRE_CORE_OPACITY: float = 0.8  # Opacity for wire core
 

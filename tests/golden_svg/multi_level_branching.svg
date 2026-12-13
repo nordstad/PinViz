@@ -4,7 +4,7 @@
 <defs>
 </defs>
 <rect x="0" y="0" width="820.0" height="477.46" fill="white" />
-<text x="410.0" y="25" font-size="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333" data-pinviz-role="diagram-title">Power Distribution Tree</text>
+<text x="410.0" y="25" font-size="17" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333" data-pinviz-role="diagram-title">Power Distribution Tree</text>
 <g transform="translate(40.0, 130.0)">
 <g>
 <g id="g477">
@@ -938,116 +938,116 @@
 </g>
 </g>
 <text x="142.70999999999998" y="457.46" font-size="14" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333">Raspberry Pi 5</text>
-<circle cx="227.1" cy="146.2" r="4.5" fill="#FFA500" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="225.75" y="147.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">1</text>
+<circle cx="227.1" cy="146.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="225.75" y="147.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">1</text>
 <circle cx="239.1" cy="146.2" r="4.5" fill="#FF0000" stroke="#333" stroke-width="0.5" opacity="0.95" />
 <text x="237.75" y="147.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">2</text>
-<circle cx="227.1" cy="158.2" r="4.5" fill="#FF00FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="225.75" y="159.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">3</text>
-<circle cx="239.1" cy="158.2" r="4.5" fill="#FF0000" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="237.75" y="159.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">4</text>
-<circle cx="227.1" cy="170.2" r="4.5" fill="#FF00FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="225.75" y="171.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">5</text>
+<circle cx="227.1" cy="158.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="225.75" y="159.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">3</text>
+<circle cx="239.1" cy="158.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="237.75" y="159.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">4</text>
+<circle cx="227.1" cy="170.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="225.75" y="171.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">5</text>
 <circle cx="239.1" cy="170.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
 <text x="237.75" y="171.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">6</text>
-<circle cx="227.1" cy="182.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="225.75" y="183.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">7</text>
-<circle cx="239.1" cy="182.2" r="4.5" fill="#0000FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="237.75" y="183.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">8</text>
-<circle cx="227.1" cy="194.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="225.75" y="195.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">9</text>
-<circle cx="239.1" cy="194.2" r="4.5" fill="#0000FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="195.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">10</text>
-<circle cx="227.1" cy="206.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="207.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">11</text>
-<circle cx="239.1" cy="206.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="207.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">12</text>
-<circle cx="227.1" cy="218.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="219.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">13</text>
-<circle cx="239.1" cy="218.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="219.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">14</text>
-<circle cx="227.1" cy="230.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="231.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">15</text>
-<circle cx="239.1" cy="230.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="231.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">16</text>
-<circle cx="227.1" cy="242.2" r="4.5" fill="#FFA500" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="243.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">17</text>
-<circle cx="239.1" cy="242.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="243.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">18</text>
-<circle cx="227.1" cy="254.2" r="4.5" fill="#0000FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="255.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">19</text>
-<circle cx="239.1" cy="254.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="255.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">20</text>
-<circle cx="227.1" cy="266.2" r="4.5" fill="#0000FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="267.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">21</text>
-<circle cx="239.1" cy="266.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="267.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">22</text>
-<circle cx="227.1" cy="278.2" r="4.5" fill="#0000FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="279.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">23</text>
-<circle cx="239.1" cy="278.2" r="4.5" fill="#0000FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="279.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">24</text>
-<circle cx="227.1" cy="290.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="291.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">25</text>
-<circle cx="239.1" cy="290.2" r="4.5" fill="#0000FF" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="291.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#FFFFFF">26</text>
-<circle cx="227.1" cy="302.2" r="4.5" fill="#FFFF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="303.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">27</text>
-<circle cx="239.1" cy="302.2" r="4.5" fill="#FFFF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="303.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">28</text>
-<circle cx="227.1" cy="314.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="315.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">29</text>
-<circle cx="239.1" cy="314.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="315.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">30</text>
-<circle cx="227.1" cy="326.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="327.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">31</text>
-<circle cx="239.1" cy="326.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="327.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">32</text>
-<circle cx="227.1" cy="338.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="339.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">33</text>
-<circle cx="239.1" cy="338.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="339.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">34</text>
-<circle cx="227.1" cy="350.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="351.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">35</text>
-<circle cx="239.1" cy="350.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="351.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">36</text>
-<circle cx="227.1" cy="362.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="363.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">37</text>
-<circle cx="239.1" cy="362.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="363.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">38</text>
-<circle cx="227.1" cy="374.2" r="4.5" fill="#D3D3D3" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="224.4" y="375.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">39</text>
-<circle cx="239.1" cy="374.2" r="4.5" fill="#00FF00" stroke="#333" stroke-width="0.5" opacity="0.95" />
-<text x="236.4" y="375.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#000000">40</text>
-<path d="M 239.10,170.20 C 259.23,186.40 370.25,287.23 440.00,287.23" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 239.10,170.20 C 259.23,186.40 370.25,287.23 440.00,287.23" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<circle cx="227.1" cy="182.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="225.75" y="183.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">7</text>
+<circle cx="239.1" cy="182.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="237.75" y="183.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">8</text>
+<circle cx="227.1" cy="194.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="225.75" y="195.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">9</text>
+<circle cx="239.1" cy="194.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="195.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">10</text>
+<circle cx="227.1" cy="206.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="207.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">11</text>
+<circle cx="239.1" cy="206.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="207.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">12</text>
+<circle cx="227.1" cy="218.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="219.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">13</text>
+<circle cx="239.1" cy="218.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="219.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">14</text>
+<circle cx="227.1" cy="230.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="231.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">15</text>
+<circle cx="239.1" cy="230.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="231.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">16</text>
+<circle cx="227.1" cy="242.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="243.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">17</text>
+<circle cx="239.1" cy="242.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="243.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">18</text>
+<circle cx="227.1" cy="254.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="255.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">19</text>
+<circle cx="239.1" cy="254.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="255.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">20</text>
+<circle cx="227.1" cy="266.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="267.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">21</text>
+<circle cx="239.1" cy="266.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="267.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">22</text>
+<circle cx="227.1" cy="278.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="279.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">23</text>
+<circle cx="239.1" cy="278.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="279.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">24</text>
+<circle cx="227.1" cy="290.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="291.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">25</text>
+<circle cx="239.1" cy="290.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="291.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">26</text>
+<circle cx="227.1" cy="302.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="303.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">27</text>
+<circle cx="239.1" cy="302.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="303.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">28</text>
+<circle cx="227.1" cy="314.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="315.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">29</text>
+<circle cx="239.1" cy="314.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="315.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">30</text>
+<circle cx="227.1" cy="326.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="327.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">31</text>
+<circle cx="239.1" cy="326.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="327.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">32</text>
+<circle cx="227.1" cy="338.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="339.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">33</text>
+<circle cx="239.1" cy="338.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="339.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">34</text>
+<circle cx="227.1" cy="350.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="351.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">35</text>
+<circle cx="239.1" cy="350.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="351.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">36</text>
+<circle cx="227.1" cy="362.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="363.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">37</text>
+<circle cx="239.1" cy="362.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="363.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">38</text>
+<circle cx="227.1" cy="374.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="224.4" y="375.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">39</text>
+<circle cx="239.1" cy="374.2" r="4.5" fill="#D6DDD8" stroke="#333" stroke-width="0.5" opacity="0.95" />
+<text x="236.4" y="375.7" font-size="4.5" font-family="Arial, sans-serif" font-weight="bold" fill="#526058">40</text>
+<path d="M 239.10,170.20 C 259.23,186.40 370.25,287.23 440.00,287.23" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 239.10,170.20 C 259.23,186.40 370.25,287.23 440.00,287.23" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="239.1" cy="170.2" r="4.0" fill="white" />
 <circle cx="239.1" cy="170.2" r="3.0" fill="#000000" />
-<path d="M 239.10,146.20 C 256.03,130.00 368.69,273.23 440.00,273.23" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 239.10,146.20 C 256.03,130.00 368.69,273.23 440.00,273.23" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 239.10,146.20 C 256.03,130.00 368.69,273.23 440.00,273.23" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 239.10,146.20 C 256.03,130.00 368.69,273.23 440.00,273.23" stroke="#FF0000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="239.1" cy="146.2" r="4.0" fill="white" />
 <circle cx="239.1" cy="146.2" r="3.0" fill="#FF0000" />
-<path d="M 455.00,287.23 C 417.57,379.69 638.71,343.73 720.00,343.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 455.00,287.23 C 417.57,379.69 638.71,343.73 720.00,343.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 455.00,287.23 C 417.57,379.69 638.71,343.73 720.00,343.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 455.00,287.23 C 417.57,379.69 638.71,343.73 720.00,343.73" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="455.0" cy="287.23" r="4.0" fill="white" />
 <circle cx="455.0" cy="287.23" r="3.0" fill="#000000" />
-<path d="M 455.00,287.23 C 419.73,330.62 640.49,283.73 720.00,283.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 455.00,287.23 C 419.73,330.62 640.49,283.73 720.00,283.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 455.00,287.23 C 419.73,330.62 640.49,283.73 720.00,283.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 455.00,287.23 C 419.73,330.62 640.49,283.73 720.00,283.73" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="455.0" cy="287.23" r="4.0" fill="white" />
 <circle cx="455.0" cy="287.23" r="3.0" fill="#000000" />
-<path d="M 455.00,287.23 C 398.37,294.27 638.25,223.73 720.00,223.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 455.00,287.23 C 398.37,294.27 638.25,223.73 720.00,223.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 455.00,287.23 C 398.37,294.27 638.25,223.73 720.00,223.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 455.00,287.23 C 398.37,294.27 638.25,223.73 720.00,223.73" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="455.0" cy="287.23" r="4.0" fill="white" />
 <circle cx="455.0" cy="287.23" r="3.0" fill="#000000" />
-<path d="M 527.00,280.23 C 584.90,276.86 652.00,333.73 720.00,333.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 527.00,280.23 C 584.90,276.86 652.00,333.73 720.00,333.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 527.00,280.23 C 584.90,276.86 652.00,333.73 720.00,333.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 527.00,280.23 C 584.90,276.86 652.00,333.73 720.00,333.73" stroke="#FF8C00" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="525.0" cy="280.23" r="4.0" fill="white" />
 <circle cx="525.0" cy="280.23" r="3.0" fill="#FF8C00" />
-<path d="M 527.00,280.23 C 623.50,263.96 652.00,273.73 720.00,273.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 527.00,280.23 C 623.50,263.96 652.00,273.73 720.00,273.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 527.00,280.23 C 623.50,263.96 652.00,273.73 720.00,273.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 527.00,280.23 C 623.50,263.96 652.00,273.73 720.00,273.73" stroke="#FF8C00" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="525.0" cy="280.23" r="4.0" fill="white" />
 <circle cx="525.0" cy="280.23" r="3.0" fill="#FF8C00" />
-<path d="M 527.00,280.23 C 584.90,228.32 652.00,213.73 720.00,213.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 527.00,280.23 C 584.90,228.32 652.00,213.73 720.00,213.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 527.00,280.23 C 584.90,228.32 652.00,213.73 720.00,213.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 527.00,280.23 C 584.90,228.32 652.00,213.73 720.00,213.73" stroke="#FF8C00" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="525.0" cy="280.23" r="4.0" fill="white" />
 <circle cx="525.0" cy="280.23" r="3.0" fill="#FF8C00" />
 <text x="490.0" y="258.23" font-size="12.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333" data-pinviz-role="device-title" data-device="Power Supply">Power Supply</text>
@@ -1058,56 +1058,56 @@
 <rect x="730.0" y="263.73" width="50.0" height="40.0" rx="5" ry="5" fill="#E74C3C" stroke="#333" stroke-width="2" opacity="0.9" data-pinviz-role="device-body" data-device="LED2" />
 <text x="755.0" y="318.73" font-size="12.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" fill="#333" data-pinviz-role="device-title" data-device="LED3">LED3</text>
 <rect x="730.0" y="323.73" width="50.0" height="40.0" rx="5" ry="5" fill="#E74C3C" stroke="#333" stroke-width="2" opacity="0.9" data-pinviz-role="device-body" data-device="LED3" />
-<path d="M 440.00,287.23 L 457.00,287.23" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,287.23 L 457.00,287.23" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 440.00,273.23 L 457.00,273.23" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 440.00,273.23 L 457.00,273.23" stroke="#FF0000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 720.00,343.73 L 737.00,343.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 720.00,343.73 L 737.00,343.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 720.00,283.73 L 737.00,283.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 720.00,283.73 L 737.00,283.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 720.00,223.73 L 737.00,223.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 720.00,223.73 L 737.00,223.73" stroke="#000000" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 720.00,333.73 L 737.00,333.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 720.00,333.73 L 737.00,333.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 720.00,273.73 L 737.00,273.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 720.00,273.73 L 737.00,273.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
-<path d="M 720.00,213.73 L 737.00,213.73" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
-<path d="M 720.00,213.73 L 737.00,213.73" stroke="#FF8C00" stroke-width="3.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 440.00,287.23 L 457.00,287.23" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,287.23 L 457.00,287.23" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 440.00,273.23 L 457.00,273.23" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 440.00,273.23 L 457.00,273.23" stroke="#FF0000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 720.00,343.73 L 737.00,343.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 720.00,343.73 L 737.00,343.73" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 720.00,283.73 L 737.00,283.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 720.00,283.73 L 737.00,283.73" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 720.00,223.73 L 737.00,223.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 720.00,223.73 L 737.00,223.73" stroke="#000000" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 720.00,333.73 L 737.00,333.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 720.00,333.73 L 737.00,333.73" stroke="#FF8C00" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 720.00,273.73 L 737.00,273.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 720.00,273.73 L 737.00,273.73" stroke="#FF8C00" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+<path d="M 720.00,213.73 L 737.00,213.73" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="1.0" />
+<path d="M 720.00,213.73 L 737.00,213.73" stroke="#FF8C00" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
 <circle cx="455.0" cy="273.23" r="4.0" fill="white" opacity="0.8" />
 <circle cx="455.0" cy="273.23" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="268.23" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="275.73" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="Power Supply">VIN</text>
+<rect x="461.0" y="268.23" width="21.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="465.0" y="275.73" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="Power Supply">VIN</text>
 <circle cx="455.0" cy="287.23" r="4.0" fill="white" opacity="0.8" />
 <circle cx="455.0" cy="287.23" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="461.0" y="282.23" width="21.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="465.0" y="289.73" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="Power Supply">GND</text>
+<rect x="461.0" y="282.23" width="21.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="465.0" y="289.73" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="Power Supply">GND</text>
 <circle cx="525.0" cy="280.23" r="4.0" fill="white" opacity="0.8" />
 <circle cx="525.0" cy="280.23" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="493.0" y="275.23" width="26.0" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="497.0" y="282.73" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="Power Supply">VOUT</text>
+<rect x="493.0" y="275.23" width="26.0" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="497.0" y="282.73" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="Power Supply">VOUT</text>
 <circle cx="735.0" cy="213.73000000000002" r="4.0" fill="white" opacity="0.8" />
 <circle cx="735.0" cy="213.73000000000002" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="741.0" y="208.73000000000002" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="745.0" y="216.23000000000002" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED1">+</text>
+<rect x="741.0" y="208.73000000000002" width="12.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="745.0" y="216.23000000000002" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="LED1">+</text>
 <circle cx="735.0" cy="223.73000000000002" r="4.0" fill="white" opacity="0.8" />
 <circle cx="735.0" cy="223.73000000000002" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="741.0" y="218.73000000000002" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="745.0" y="226.23000000000002" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED1">-</text>
+<rect x="741.0" y="218.73000000000002" width="12.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="745.0" y="226.23000000000002" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="LED1">-</text>
 <circle cx="735.0" cy="273.73" r="4.0" fill="white" opacity="0.8" />
 <circle cx="735.0" cy="273.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="741.0" y="268.73" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="745.0" y="276.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED2">+</text>
+<rect x="741.0" y="268.73" width="12.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="745.0" y="276.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="LED2">+</text>
 <circle cx="735.0" cy="283.73" r="4.0" fill="white" opacity="0.8" />
 <circle cx="735.0" cy="283.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="741.0" y="278.73" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="745.0" y="286.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED2">-</text>
+<rect x="741.0" y="278.73" width="12.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="745.0" y="286.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="LED2">-</text>
 <circle cx="735.0" cy="333.73" r="4.0" fill="white" opacity="0.8" />
 <circle cx="735.0" cy="333.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="741.0" y="328.73" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="745.0" y="336.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED3">+</text>
+<rect x="741.0" y="328.73" width="12.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="745.0" y="336.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="LED3">+</text>
 <circle cx="735.0" cy="343.73" r="4.0" fill="white" opacity="0.8" />
 <circle cx="735.0" cy="343.73" r="3.0" fill="#FFD700" stroke="#333" stroke-width="1" opacity="1.0" />
-<rect x="741.0" y="338.73" width="12.5" height="10" rx="2" ry="2" fill="#000000" opacity="0.8" />
-<text x="745.0" y="346.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#FFFFFF" data-pinviz-role="pin-label" data-device="LED3">-</text>
+<rect x="741.0" y="338.73" width="12.5" height="10" rx="2" ry="2" fill="white" opacity="0.9" />
+<text x="745.0" y="346.23" font-size="7" text-anchor="start" font-family="Arial, sans-serif" fill="#333" data-pinviz-role="pin-label" data-device="LED3">-</text>
 </svg>

@@ -23,6 +23,28 @@ BME280 definition, and cannot be used for electrical wiring.
 
 These are rendering examples, not complete operating circuits.
 
+For a compact wiring-guide design study, run:
+
+```bash
+uv run python examples/clean_wiring_guide_python.py
+```
+
+This writes `out/visual-check/clean-wiring-guide.svg`: the same two-driver
+signal example with tighter spacing and a connection key derived from its
+electrical model. The key is specific to this example, not an automatic renderer
+feature. Schematic rendering subdues unused board pins and uses thinner wires
+and lighter generic-device label backgrounds.
+
+For four additional review compositions (single sensor, shared I²C sensors,
+Pico LED, and mixed drivers with a status LED), run:
+
+```bash
+uv run python examples/wiring_guide_review_python.py
+```
+
+Open `out/wiring-guide-review/index.html` to compare them. Each diagram links to
+its full SVG. Shared I²C pins intentionally connect to both sensors.
+
 ## Choose simple, detailed or mixed
 
 ```yaml

@@ -181,7 +181,14 @@ class SVGRenderer:
         # Draw GPIO pin numbers on the header
         x = self.layout_config.board_margin_left
         y = board_margin_top
-        self.draw_gpio_pin_numbers(dwg, diagram.board, x, y, color_scheme)
+        self.draw_gpio_pin_numbers(
+            dwg,
+            diagram.board,
+            x,
+            y,
+            color_scheme,
+            connected_pins={c.board_pin for c in diagram.connections if c.board_pin is not None},
+        )
 
         # Draw wires first so they appear behind devices
         # Sort wires for proper z-order to prevent overlapping/hiding
@@ -363,7 +370,14 @@ class SVGRenderer:
             )
 
     def draw_gpio_pin_numbers(
-        self, dwg: draw.Drawing, board: Board, x: float, y: float, color_scheme
+        self,
+        dwg: draw.Drawing,
+        board: Board,
+        x: float,
+        y: float,
+        color_scheme,
+        *,
+        connected_pins: set[int] | None = None,
     ) -> None:
         """
         Draw pin numbers on GPIO header with color-coded backgrounds.
@@ -416,6 +430,9 @@ class SVGRenderer:
             # Draw circle background for pin number
             # Use color based on pin role
             bg_color = role_colors.get(pin.role, "#FFFFFF")  # Default to white if role not found
+            inactive = connected_pins is not None and pin.number not in connected_pins
+            if inactive:
+                bg_color = "#D6DDD8"
 
             dwg.append(
                 draw.Circle(
@@ -445,6 +462,8 @@ class SVGRenderer:
                 font_val *= 0.72
             # Use appropriate text color based on background for readability
             text_color = "#FFFFFF" if bg_color in ["#0000FF", "#FF00FF"] else "#000000"
+            if inactive:
+                text_color = "#526058"
             # Adjust x for text centering (compensate for renderer quirks)
             text_x_offset = -(font_val * len(pin_text) * 0.3)
             dwg.append(

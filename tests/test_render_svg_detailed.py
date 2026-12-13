@@ -91,10 +91,10 @@ def test_render_with_diode_component(rpi5_board, temp_output_dir):
 def test_render_with_custom_wire_colors(rpi5_board, bh1750_device, temp_output_dir):
     """Test rendering with custom wire colors."""
     connections = [
-        Connection(1, "BH1750", "VCC", color="#FF0000"),
-        Connection(6, "BH1750", "GND", color="#000000"),
-        Connection(3, "BH1750", "SDA", color="#00FF00"),
-        Connection(5, "BH1750", "SCL", color="#0000FF"),
+        Connection(1, bh1750_device.name, "VCC", color="#FF0000"),
+        Connection(6, bh1750_device.name, "GND", color="#000000"),
+        Connection(3, bh1750_device.name, "SDA", color="#00FF00"),
+        Connection(5, bh1750_device.name, "SCL", color="#0000FF"),
     ]
 
     diagram = Diagram(
