@@ -23,6 +23,11 @@ BME280 definition, and cannot be used for electrical wiring.
 
 These are rendering examples, not complete operating circuits.
 
+![New wiring-guide design with illustrated and generic drivers and a status LED](../assets/illustrated-devices/04-mixed-devices.png)
+
+See the [new-design screenshot gallery](../guide/examples-illustrated.md) for
+four complete previews and the commands to reproduce them.
+
 For a compact wiring-guide design study, run:
 
 ```bash
@@ -123,6 +128,65 @@ and correction rounds.
 
 For several modules, provide individual photos or identify them in a group
 photo. Each distinct board gets its own package; repeated instances reuse it.
+
+### Walkthrough: add your own illustrated device
+
+1. **Identify the exact board.** Gather a clear top-view photo, readable pin
+   labels, a product link or datasheet, and the board variant. Add dimensions and
+   header pitch if you want breadboard placement.
+
+2. **Check for an existing package.** Run `uv run pinviz library list`, or ask
+   the assistant to use `list_device_packages`. Reuse the exact variant when
+   available; do not overwrite a different board with a similar name.
+
+3. **Create a draft.** In your MCP client, attach the photo and ask:
+
+   > Create an illustrated PinViz package for this exact board. Read the device
+   > package schema first. Keep uncertain pin roles unconfirmed, record missing
+   > information as questions, and show me a draft preview before saving.
+
+   The assistant uses `get_device_package_schema`, assembles the electrical
+   definition and vector artwork, then calls `validate_device_package` and
+   `preview_device_package`. Photos are interpreted by the assistant; the MCP
+   server renders structured data.
+
+4. **Review and resolve questions.** Compare pin order, labels, orientation,
+   mounting holes and connector positions with the actual board. Supply the
+   missing evidence. Set `electrical_confirmed` and each pin's `confirmed`
+   only after checking the pinout; add an artwork anchor for every pin.
+   `illustrated_ready` must be true before using the illustration in a diagram.
+
+5. **Save for reuse.** Ask the assistant to call `save_device_package` with
+   `scope: project` or `scope: user`. For a JSON file authored manually:
+
+   ```bash
+   uv run pinviz library validate ./my_sensor.json
+   uv run pinviz library preview ./my_sensor.json -o out/my_sensor.svg
+   uv run pinviz library add ./my_sensor.json
+   ```
+
+   Project scope saves the package under `.pinviz/devices/`. User scope shares
+   it across projects on your machine. Use a unique package `id`, such as
+   `my_sensor_v1`, rather than the display name.
+
+6. **Wire and inspect it.** Reference that ID with `package: my_sensor_v1` and
+   `appearance: illustrated` in your diagram, using its exact pin names.
+   Render with `pinviz render`, or MCP `render_package_diagram`. Run
+   `check_diagram_visuals` on both the device preview and the assembled diagram,
+   then inspect the full PNGs. See [visual quality checks](#visual-quality-checks)
+   for browser setup.
+
+7. **Optionally contribute it.** Add references, license, attribution and the
+   exact variant, then run `uv run pinviz library export my_sensor_v1 -o
+   out/contributions`. Follow [Contribute a device](#contribute-a-device) to
+   submit the definition and preview. Local use does not require a merged PR.
+
+**Without an AI assistant:** use `examples/device_packages/sensor_draft.json`
+as an incomplete structural example and
+`src/pinviz/device_configs/packages/tmc2209_btt.json` as a completed example.
+Get the authoritative field definitions with `uv run pinviz library schema`.
+Replace the example's identity, electrical data and geometry with your device's
+data; copying confirmation flags does not verify a new board.
 
 ### Incomplete images
 

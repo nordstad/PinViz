@@ -1,11 +1,20 @@
 # Examples
 
+<!-- Zensical cards require HTML, padded lists and fenced examples. -->
+<!-- markdownlint-disable MD030 MD033 MD046 -->
+
 Start with a diagram that resembles your project, then open its full example for
 the YAML configuration and command to generate it.
 
 ## Diagram gallery
 
 <div class="grid cards" markdown>
+
+-   [![New wiring-guide design with mixed illustrated and generic devices](../assets/illustrated-devices/04-mixed-devices.png){ loading=lazy }](examples-illustrated.md)
+
+    ### [Illustrated devices and wiring guides](examples-illustrated.md)
+
+    New design · four screenshots · reproducible examples · authoring guide
 
 -   [![BH1750 light sensor wiring diagram](https://raw.githubusercontent.com/nordstad/PinViz/main/images/bh1750.svg){ loading=lazy }](examples-raspberry-pi.md#bh1750-light-sensor)
 
@@ -87,7 +96,7 @@ the YAML configuration and command to generate it.
 
     Drivers, relays, motors, and device-to-device power chains.
 
--   ### [Breadboard layout](../features/breadboard-layout.md)
+-   ### [Breadboard examples](../features/breadboard-layout.md)
 
     A physical TMC2209 stepstick layout on a solderless breadboard.
 
@@ -111,13 +120,19 @@ the YAML configuration and command to generate it.
     ### ESP32 weather station
 
     <p align="center">
-      <img src="https://raw.githubusercontent.com/nordstad/PinViz/main/scripts/demos/output/esp32_demo.gif" alt="PinViz generating an ESP32 weather station diagram" width="800" loading="lazy">
+      <img
+        src="https://raw.githubusercontent.com/nordstad/PinViz/main/scripts/demos/output/esp32_demo.gif"
+        alt="PinViz generating an ESP32 weather station diagram"
+        width="800" loading="lazy">
     </p>
 
     ### Custom device creation
 
     <p align="center">
-      <img src="https://raw.githubusercontent.com/nordstad/PinViz/main/scripts/demos/output/custom_device_demo.gif" alt="PinViz creating a custom device diagram" width="800" loading="lazy">
+      <img
+        src="https://raw.githubusercontent.com/nordstad/PinViz/main/scripts/demos/output/custom_device_demo.gif"
+        alt="PinViz creating a custom device diagram"
+        width="800" loading="lazy">
     </p>
 
 ## Try a built-in example
@@ -151,4 +166,5 @@ Have a useful diagram to share? Submit a pull request to the
 - [YAML configuration guide](yaml-config.md) — all config options
 - [CLI usage](cli.md) — all commands and flags
 - [Validation](../validation.md) — catch wiring errors
-- [Multi-level connections](../multi-level-connections.md) — device-to-device wiring guide
+- [Multi-level connections](../multi-level-connections.md) —
+  device-to-device wiring guide
