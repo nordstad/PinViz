@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "id": "sensor_draft",
+  "name": "Sensor illustration study",
+  "variant": "Unidentified breakout; visual reference only",
+  "description": "Example of an incomplete photo-derived draft. Not a verified BME280 module.",
+  "pins": [
+    {"name": "P1"},
+    {"name": "P2"},
+    {"name": "P3"},
+    {"name": "P4"}
+  ],
+  "illustration": {
+    "width": 150,
+    "height": 100,
+    "elements": [
+      {"kind": "rect", "x": 1, "y": 1, "width": 148, "height": 98, "radius": 10, "fill": "#292C32"},
+      {"kind": "circle", "x": 15, "y": 15, "radius": 10, "fill": "#D8BD74"},
+      {"kind": "circle", "x": 15, "y": 15, "radius": 6, "fill": "#FFFFFF"},
+      {"kind": "circle", "x": 135, "y": 15, "radius": 10, "fill": "#D8BD74"},
+      {"kind": "circle", "x": 135, "y": 15, "radius": 6, "fill": "#FFFFFF"},
+      {"kind": "rect", "x": 62, "y": 30, "width": 28, "height": 24, "radius": 2, "fill": "#BFC3C6"},
+      {"kind": "circle", "x": 76, "y": 37, "radius": 2, "fill": "#555555"},
+      {"kind": "rect", "x": 30, "y": 38, "width": 18, "height": 14, "fill": "#111111"},
+      {"kind": "rect", "x": 103, "y": 35, "width": 12, "height": 7, "fill": "#CBB994"},
+      {"kind": "rect", "x": 103, "y": 49, "width": 12, "height": 7, "fill": "#CBB994"}
+    ],
+    "anchors": {
+      "P1": {"x": 30, "y": 85},
+      "P2": {"x": 60, "y": 85},
+      "P3": {"x": 90, "y": 85},
+      "P4": {"x": 120, "y": 85}
+    }
+  },
+  "questions": [
+    {"area": "electrical", "question": "Provide the exact product link or a close-up of the four pin labels."},
+    {"area": "footprint", "question": "Confirm header pitch and board dimensions before breadboard placement."}
+  ]
+}

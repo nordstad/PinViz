@@ -20,7 +20,7 @@ import pytest
 
 from pinviz import boards
 from pinviz.config_loader import ConfigLoader
-from pinviz.layout import LayoutEngine
+from pinviz.layout import LayoutConfig, LayoutEngine
 from pinviz.model import Connection, Device, DevicePin, Diagram, PinRole, Point
 from pinviz.render_svg import SVGRenderer
 
@@ -525,8 +525,8 @@ class TestStressTests:
             connections=connections[:200],  # Ensure exactly 200 connections
         )
 
-        # Should complete without errors
-        engine = LayoutEngine()
+        # A stress diagram needs a larger canvas, not silent clipping at 3000px.
+        engine = LayoutEngine(LayoutConfig(max_canvas_height=5000.0))
         result = engine.layout_diagram(diagram)
         canvas_width = result.canvas_width
         canvas_height = result.canvas_height

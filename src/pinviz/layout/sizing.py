@@ -1,12 +1,8 @@
 """Canvas size calculation for diagrams."""
 
-import logging
-
 from ..constants import TABLE_LAYOUT
 from ..model import Diagram
 from .types import LayoutConfig, RoutedWire
-
-logger = logging.getLogger(__name__)
 
 
 class CanvasSizer:
@@ -93,34 +89,17 @@ class CanvasSizer:
                 # Ensure canvas is tall enough for the table
                 canvas_height = max(canvas_height, table_bottom + self.config.canvas_padding)
 
-        # Apply min/max bounds
-        original_width = canvas_width
-        original_height = canvas_height
-
-        canvas_width = max(
-            self.config.min_canvas_width, min(canvas_width, self.config.max_canvas_width)
-        )
-        canvas_height = max(
-            self.config.min_canvas_height, min(canvas_height, self.config.max_canvas_height)
-        )
-
-        # Log warnings if clamped
+        # A hard limit must reject the render, not silently crop visible content.
         if (
-            canvas_width == self.config.max_canvas_width
-            and original_width > self.config.max_canvas_width
+            canvas_width > self.config.max_canvas_width
+            or canvas_height > self.config.max_canvas_height
         ):
-            logger.warning(
-                f"Canvas width clamped to {canvas_width}px (requested: {original_width:.0f}px). "
-                "Diagram may be too wide. Consider reducing device count or tier spacing."
+            raise ValueError(
+                f"Diagram needs a {canvas_width:.0f} × {canvas_height:.0f} canvas, exceeding "
+                f"the {self.config.max_canvas_width:.0f} × {self.config.max_canvas_height:.0f} "
+                "limit. Increase the layout limits or split the diagram; refusing to crop."
             )
-
-        if (
-            canvas_height == self.config.max_canvas_height
-            and original_height > self.config.max_canvas_height
-        ):
-            logger.warning(
-                f"Canvas height clamped to {canvas_height}px (requested: {original_height:.0f}px). "
-                "Diagram may be too tall. Consider reducing device count or vertical spacing."
-            )
+        canvas_width = max(self.config.min_canvas_width, canvas_width)
+        canvas_height = max(self.config.min_canvas_height, canvas_height)
 
         return canvas_width, canvas_height

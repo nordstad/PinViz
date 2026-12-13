@@ -30,6 +30,13 @@ htmlcov/
 # Claude Code local settings (user-specific, not shared)
 .claude/settings.local.json
 
+# Local OpenCode test setup (shared skills remain versioned)
+/.opencode/opencode.json
+/.opencode/opencode.jsonc
+
+# Browser-check session artifacts
+/.playwright-cli/
+
 # Generated outputs (temporary/local builds only)
 # Note: images/ is NOT ignored - example diagrams should be committed
 out/

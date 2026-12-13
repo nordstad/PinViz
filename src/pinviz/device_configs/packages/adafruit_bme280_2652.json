@@ -1,0 +1,325 @@
+{
+  "format_version": 1,
+  "id": "adafruit_bme280_2652",
+  "name": "Adafruit BME280",
+  "category": "sensors",
+  "manufacturer": "Adafruit",
+  "variant": "Product 2652, STEMMA QT breakout, top view rotated clockwise",
+  "description": "Header-only connection model, using 3.3V supply and I2C. JST connectors are illustrated but not selectable ports. I2C mode: SCK is SCL, SDI is SDA; leave CS and SDO at their default levels. SDO changes the address. 3Vo is a regulator OUTPUT, not the supply input; connect board power to VIN.",
+  "datasheet_url": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+  "references": [
+    "https://www.adafruit.com/product/2652",
+    "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit%20BME280.fzpz",
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/LICENSE"
+  ],
+  "attribution": "Adapted from Adafruit's Fritzing library at commit 177b43989c4e827ac2f1cb4581ed4ea3efc07ac6. Original part author: kattni. PinViz changes: simplified vector shapes, removed logos and tiny details, rotated top view and added readable header labels. Adaptation distributed under CC-BY-SA-3.0: https://creativecommons.org/licenses/by-sa/3.0/",
+  "license": "CC-BY-SA-3.0",
+  "electrical_confirmed": true,
+  "voltage": "3.3V supply and logic in this I2C profile",
+  "protocols": [
+    "I2C"
+  ],
+  "i2c_address": 119,
+  "color": "#24282B",
+  "pins": [
+    {
+      "name": "VIN",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "3Vo",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "GND",
+      "role": "GND",
+      "confirmed": true
+    },
+    {
+      "name": "SCK",
+      "role": "I2C_SCL",
+      "confirmed": true
+    },
+    {
+      "name": "SDO",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "SDI",
+      "role": "I2C_SDA",
+      "confirmed": true
+    },
+    {
+      "name": "CS",
+      "role": "GPIO",
+      "confirmed": true
+    }
+  ],
+  "illustration": {
+    "width": 126.0,
+    "height": 194.55,
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 1.25,
+        "y": 1.25,
+        "width": 123.5,
+        "height": 192.05,
+        "radius": 7,
+        "fill": "#24282B",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 25.23,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 25.23,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 169.22,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 169.22,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 25.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 169.55,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 40.5,
+        "y": 2.5,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 45.5,
+        "y": 7.5,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 65.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 56.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 47.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 40.5,
+        "y": 159.55,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 45.5,
+        "y": 164.55,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 184.55,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 65.75,
+        "y": 184.55,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 56.75,
+        "y": 184.55,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 47.75,
+        "y": 184.55,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 56.0,
+        "y": 87.5,
+        "width": 15.0,
+        "height": 20.0,
+        "radius": 1,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 63.5,
+        "y": 97.5,
+        "radius": 1.8,
+        "fill": "#1B1E20",
+        "stroke": "#222222"
+      }
+    ],
+    "anchors": {
+      "VIN": {
+        "x": 18.0,
+        "y": 43.22
+      },
+      "3Vo": {
+        "x": 18.0,
+        "y": 61.22
+      },
+      "GND": {
+        "x": 18.0,
+        "y": 79.22
+      },
+      "SCK": {
+        "x": 18.0,
+        "y": 97.22
+      },
+      "SDO": {
+        "x": 18.0,
+        "y": 115.22
+      },
+      "SDI": {
+        "x": 18.0,
+        "y": 133.22
+      },
+      "CS": {
+        "x": 18.0,
+        "y": 151.22
+      }
+    },
+    "label_positions": {
+      "VIN": {
+        "x": 38.0,
+        "y": 45.72
+      },
+      "3Vo": {
+        "x": 38.0,
+        "y": 63.72
+      },
+      "GND": {
+        "x": 38.0,
+        "y": 81.72
+      },
+      "SCK": {
+        "x": 38.0,
+        "y": 99.72
+      },
+      "SDO": {
+        "x": 38.0,
+        "y": 117.72
+      },
+      "SDI": {
+        "x": 38.0,
+        "y": 135.72
+      },
+      "CS": {
+        "x": 38.0,
+        "y": 153.72
+      }
+    }
+  }
+}

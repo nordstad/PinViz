@@ -1,0 +1,13 @@
+title: "Illustrated and generic stepsticks"
+board: raspberry_pi_5
+layout: breadboard
+appearance: illustrated
+devices:
+  - package: tmc2209_btt
+    name: Illustrated driver
+  - package: tmc2209_btt
+    name: Generic driver
+    appearance: generic
+connections:
+  - {board_pin: 36, device: Illustrated driver, device_pin: STEP}
+  - {board_pin: 37, device: Generic driver, device_pin: STEP}

@@ -1,0 +1,328 @@
+{
+  "format_version": 1,
+  "id": "sparkfun_bme280_15440",
+  "name": "SparkFun BME280",
+  "category": "sensors",
+  "manufacturer": "SparkFun",
+  "variant": "SEN-15440, Qwiic board, top view rotated clockwise",
+  "description": "Header-only connection model, using 3.3V supply and I2C. JST connectors are illustrated but not selectable ports. I2C mode: SCK is SCL, SDI is SDA; leave CS and SDO at their default levels. SDO changes the address. Selectable aliases are SCL (SCK), SDA (SDI), and ADR (SDO).",
+  "datasheet_url": "https://learn.sparkfun.com/tutorials/qwiic-atmospheric-sensor-bme280-hookup-guide/hardware-overview",
+  "references": [
+    "https://www.sparkfun.com/products/15440",
+    "https://learn.sparkfun.com/tutorials/qwiic-atmospheric-sensor-bme280-hookup-guide/hardware-overview",
+    "https://github.com/sparkfun/Fritzing_Parts/blob/71b17bbea66f92123f0a39dcf6f8c9ae566e31d1/products/15440_sfe_qwiic_atmospheric_sensor_BME280_pressure_humidity_temperature.fzpz",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "https://github.com/sparkfun/Fritzing_Parts/blob/71b17bbea66f92123f0a39dcf6f8c9ae566e31d1/License.md"
+  ],
+  "attribution": "Adapted from SparkFun's Fritzing library at commit 71b17bbea66f92123f0a39dcf6f8c9ae566e31d1. Original part author: Ho Yun \"Bobby\" Chan. PinViz changes: simplified vector shapes, removed logos and tiny details, rotated top view and added readable header labels. Adaptation distributed under CC-BY-SA-4.0: https://creativecommons.org/licenses/by-sa/4.0/ License basis: the source repository's hardware license; individual Fritzing assets do not contain a separate license declaration.",
+  "license": "CC-BY-SA-4.0",
+  "electrical_confirmed": true,
+  "voltage": "3.3V supply and logic in this I2C profile",
+  "protocols": [
+    "I2C"
+  ],
+  "i2c_address": 119,
+  "color": "#BB2634",
+  "pins": [
+    {
+      "name": "GND",
+      "role": "GND",
+      "confirmed": true
+    },
+    {
+      "name": "3V3",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "SDA",
+      "role": "I2C_SDA",
+      "confirmed": true
+    },
+    {
+      "name": "SCL",
+      "role": "I2C_SCL",
+      "confirmed": true
+    },
+    {
+      "name": "CS",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "ADR",
+      "role": "GPIO",
+      "confirmed": true
+    }
+  ],
+  "illustration": {
+    "width": 180.0,
+    "height": 180.0,
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 1.25,
+        "y": 1.25,
+        "width": 177.5,
+        "height": 177.5,
+        "radius": 7,
+        "fill": "#BB2634",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 18.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 18.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 18.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 18.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 162.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 162.0,
+        "y": 162.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 162.0,
+        "radius": 11.25,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 162.0,
+        "radius": 8.75,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 67.5,
+        "y": 2.5,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 72.5,
+        "y": 7.5,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 101.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 92.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 83.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 67.5,
+        "y": 145.0,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 72.5,
+        "y": 150.0,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 101.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 92.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 83.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 170.0,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 80.75,
+        "y": 80.25,
+        "width": 18.25,
+        "height": 19.5,
+        "radius": 1,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 89.88,
+        "y": 90.0,
+        "radius": 2.19,
+        "fill": "#1B1E20",
+        "stroke": "#222222"
+      }
+    ],
+    "anchors": {
+      "GND": {
+        "x": 9.0,
+        "y": 45.0
+      },
+      "3V3": {
+        "x": 9.0,
+        "y": 63.0
+      },
+      "SDA": {
+        "x": 9.0,
+        "y": 81.0
+      },
+      "SCL": {
+        "x": 9.0,
+        "y": 99.0
+      },
+      "CS": {
+        "x": 9.0,
+        "y": 117.0
+      },
+      "ADR": {
+        "x": 9.0,
+        "y": 135.0
+      }
+    },
+    "label_positions": {
+      "GND": {
+        "x": 29.0,
+        "y": 47.5
+      },
+      "3V3": {
+        "x": 29.0,
+        "y": 65.5
+      },
+      "SDA": {
+        "x": 29.0,
+        "y": 83.5
+      },
+      "SCL": {
+        "x": 29.0,
+        "y": 101.5
+      },
+      "CS": {
+        "x": 29.0,
+        "y": 119.5
+      },
+      "ADR": {
+        "x": 29.0,
+        "y": 137.5
+      }
+    }
+  }
+}

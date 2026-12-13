@@ -1,0 +1,191 @@
+{
+  "format_version": 1,
+  "id": "adafruit_tcs34725_1334",
+  "name": "Adafruit TCS34725",
+  "category": "sensors",
+  "manufacturer": "Adafruit",
+  "variant": "Product 1334, blue header-only breakout, top view rotated clockwise",
+  "description": "Header-only connection model, using 3.3V supply and I2C. No JST connectors on this header-only variant. Blue header-only breakout, not the Flora board. Pull LED low to disable illumination; INT is the interrupt output. 3Vo is a regulator OUTPUT, not the supply input; connect board power to VIN.",
+  "datasheet_url": "https://learn.adafruit.com/adafruit-color-sensors/assembly-and-wiring",
+  "references": [
+    "https://www.adafruit.com/product/1334",
+    "https://learn.adafruit.com/adafruit-color-sensors/assembly-and-wiring",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit%20TCS34725%20RGB%20Color%20Sensor.fzpz",
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/LICENSE"
+  ],
+  "attribution": "Adapted from Adafruit's Fritzing library at commit 177b43989c4e827ac2f1cb4581ed4ea3efc07ac6. Original part author: Adafruit. PinViz changes: simplified vector shapes, removed logos and tiny details, rotated top view and added readable header labels. Adaptation distributed under CC-BY-SA-3.0: https://creativecommons.org/licenses/by-sa/3.0/",
+  "license": "CC-BY-SA-3.0",
+  "electrical_confirmed": true,
+  "voltage": "3.3V supply and logic in this I2C profile",
+  "protocols": [
+    "I2C"
+  ],
+  "i2c_address": 41,
+  "color": "#1557A0",
+  "pins": [
+    {
+      "name": "LED",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "INT",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "SDA",
+      "role": "I2C_SDA",
+      "confirmed": true
+    },
+    {
+      "name": "SCL",
+      "role": "I2C_SCL",
+      "confirmed": true
+    },
+    {
+      "name": "3Vo",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "GND",
+      "role": "GND",
+      "confirmed": true
+    },
+    {
+      "name": "VIN",
+      "role": "3V3",
+      "confirmed": true
+    }
+  ],
+  "illustration": {
+    "width": 144.0,
+    "height": 144.0,
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 1.25,
+        "y": 1.25,
+        "width": 141.5,
+        "height": 141.5,
+        "radius": 7,
+        "fill": "#1557A0",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 126.0,
+        "y": 18.0,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 126.0,
+        "y": 18.0,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 126.0,
+        "y": 126.0,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 126.0,
+        "y": 126.0,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 62.25,
+        "y": 67.0,
+        "width": 17.0,
+        "height": 14.25,
+        "radius": 1,
+        "fill": "#BFA46A",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 63.0,
+        "y": 44.25,
+        "width": 19.25,
+        "height": 14.25,
+        "radius": 1,
+        "fill": "#EFE9B0",
+        "stroke": "#222222"
+      }
+    ],
+    "anchors": {
+      "LED": {
+        "x": 10.8,
+        "y": 18.0
+      },
+      "INT": {
+        "x": 10.8,
+        "y": 36.0
+      },
+      "SDA": {
+        "x": 10.8,
+        "y": 54.0
+      },
+      "SCL": {
+        "x": 10.8,
+        "y": 72.0
+      },
+      "3Vo": {
+        "x": 10.8,
+        "y": 90.0
+      },
+      "GND": {
+        "x": 10.8,
+        "y": 108.0
+      },
+      "VIN": {
+        "x": 10.8,
+        "y": 126.0
+      }
+    },
+    "label_positions": {
+      "LED": {
+        "x": 30.8,
+        "y": 20.5
+      },
+      "INT": {
+        "x": 30.8,
+        "y": 38.5
+      },
+      "SDA": {
+        "x": 30.8,
+        "y": 56.5
+      },
+      "SCL": {
+        "x": 30.8,
+        "y": 74.5
+      },
+      "3Vo": {
+        "x": 30.8,
+        "y": 92.5
+      },
+      "GND": {
+        "x": 30.8,
+        "y": 110.5
+      },
+      "VIN": {
+        "x": 30.8,
+        "y": 128.5
+      }
+    }
+  }
+}

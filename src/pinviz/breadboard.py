@@ -30,6 +30,7 @@ Layout rules, chosen so that different modules' wires never cross:
 
 from __future__ import annotations
 
+import math
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -139,6 +140,11 @@ class Geometry:
 
 def stepstick_seat(device: Device, pin_name: str) -> tuple[str, int]:
     """Return ``(column, row offset)`` of a stepstick pin from the module's first row."""
+    if device.device_package and device.device_package.footprint:
+        seat = device.device_package.footprint.pins.get(pin_name)
+        if seat is None:
+            raise ValueError(f"{device.name} has no footprint seat for {pin_name}")
+        return seat.column, seat.row
     if pin_name in STEPSTICK_LEFT:
         return "b", STEPSTICK_LEFT.index(pin_name)
     if pin_name in STEPSTICK_RIGHT:
@@ -147,6 +153,14 @@ def stepstick_seat(device: Device, pin_name: str) -> tuple[str, int]:
 
 
 def _role(device: Device) -> str:
+    if device.device_package:
+        ready = device.device_package.readiness()
+        if not ready["breadboard_ready"]:
+            raise ValueError(
+                f"{device.name}: breadboard footprint is not ready: "
+                f"{ready['blockers']['electrical'] + ready['blockers']['footprint']}"
+            )
+        return "module"
     if device.placement and device.placement.role:
         return device.placement.role
     role = DEFAULT_ROLES.get(device.type_id or "")
@@ -226,20 +240,23 @@ class BreadboardRenderer:
         self.devices = {device.name: device for device in diagram.devices}
         self.modules = [device for device in diagram.devices if _role(device) == "module"]
         for module in self.modules:
-            if module.type_id not in MODULE_TYPES:
+            if module.type_id not in MODULE_TYPES and not module.device_package:
                 raise ValueError(
                     f"Breadboard layout can only seat {', '.join(sorted(MODULE_TYPES))} "
                     f"as a module, not {module.name}"
                 )
         self.module_row: dict[str, int] = {}
-        for index, module in enumerate(self.modules):
+        next_row = FIRST_MODULE_ROW
+        for module in self.modules:
             row = module.placement.row if module.placement else None
-            self.module_row[module.name] = (
-                row if row is not None else FIRST_MODULE_ROW + index * MODULE_ROWS
-            )
+            self.module_row[module.name] = row if row is not None else next_row
+            next_row = self.module_row[module.name] + self._module_span(module) + 4
         self._check_module_rows()
-        last = max(self.module_row.values(), default=FIRST_MODULE_ROW)
-        rows = last + MODULE_ROWS + 2
+        last = max(
+            (self.module_row[m.name] + self._module_span(m) for m in self.modules),
+            default=FIRST_MODULE_ROW + MODULE_SPAN,
+        )
+        rows = last + 6
         board = diagram.board
         pins = {pin.number: pin.position for pin in board.pins}
         self.pin_pitch = (pins[3].y - pins[1].y) * PI_SCALE
@@ -300,11 +317,19 @@ class BreadboardRenderer:
             if self.module_row[module.name] < MIN_MODULE_ROW:
                 raise ValueError(f"{module.name}: breadboard row must be at least {MIN_MODULE_ROW}")
         for upper, lower in zip(ordered, ordered[1:], strict=False):
-            if self.module_row[lower.name] - self.module_row[upper.name] < MODULE_SPAN:
+            span = self._module_span(upper)
+            if self.module_row[lower.name] - self.module_row[upper.name] < span:
                 raise ValueError(
                     f"{upper.name} and {lower.name} overlap on the breadboard; "
-                    f"their rows must be at least {MODULE_SPAN} apart"
+                    f"their rows must be at least {span} apart"
                 )
+
+    @staticmethod
+    def _module_span(module: Device) -> int:
+        if module.device_package and module.device_package.footprint:
+            fp = module.device_package.footprint
+            return math.ceil(fp.body_y + fp.body_height + 1)
+        return MODULE_SPAN
 
     # Parts -----------------------------------------------------------------
 
@@ -460,6 +485,9 @@ class BreadboardRenderer:
             )
 
     def _draw_module(self, module: Device) -> None:
+        if module.device_package:
+            self._draw_package_module(module)
+            return
         geo, c, p = self.geo, self.canvas, self.geo.pitch
         top = self.module_row[module.name]
         x0, x1 = geo.x["b"] - 0.5 * p, geo.x["f"] + 0.5 * p
@@ -738,6 +766,74 @@ class BreadboardRenderer:
         )
         self.canvas.append(draw.Circle(x, y, RENDER_CONSTANTS.PIN_MARKER_INNER_RADIUS, fill=color))
 
+    def _draw_package_module(self, module: Device) -> None:
+        from .illustration import draw_illustration
+
+        fp = module.device_package.footprint
+        geo, p = self.geo, self.geo.pitch
+        x = geo.x["b"] + fp.body_x * p
+        y = geo.y(self.module_row[module.name]) + fp.body_y * p
+        if module.illustration:
+            draw_illustration(
+                self.canvas,
+                module.illustration,
+                x,
+                y,
+                fp.body_width * p / module.illustration.width,
+                device_name=module.name,
+            )
+        else:
+            self.canvas.append(
+                draw.Rectangle(
+                    x,
+                    y,
+                    fp.body_width * p,
+                    fp.body_height * p,
+                    rx=4,
+                    fill=module.color,
+                    stroke="#222222",
+                    data_pinviz_role="device-body",
+                    data_device=module.name,
+                )
+            )
+        self.canvas.append(
+            draw.Text(
+                module.name,
+                NAME_FONT_SIZE,
+                x + fp.body_width * p / 2,
+                y - 10,
+                text_anchor="middle",
+                font_family=FONT,
+                fill=self.fg,
+                data_pinviz_role="device-title",
+                data_device=module.name,
+            )
+        )
+        for pin in module.pins:
+            px, py, _row = self._module_pin_xy(module, pin.name)
+            self.canvas.append(draw.Circle(px, py, 3.6, fill="#E6C36A", stroke="#333333"))
+            label = (
+                module.illustration.label_positions.get(pin.name) if module.illustration else None
+            )
+            scale = fp.body_width * p / module.illustration.width if module.illustration else 1
+            right_side = fp.pins[pin.name].column >= "f"
+            self.canvas.append(
+                draw.Text(
+                    pin.name,
+                    LABEL_FONT_SIZE,
+                    x + label.x * scale if label else px + (-8 if right_side else 8),
+                    y + label.y * scale if label else py + 3,
+                    text_anchor="middle" if label else ("end" if right_side else "start"),
+                    font_family=FONT,
+                    fill="#FFFFFF",
+                    stroke="#222222",
+                    stroke_width=0.3,
+                    paint_order="stroke",
+                    data_pinviz_role="pin-label",
+                    data_device=module.name,
+                )
+            )
+
     def _module_pin_xy(self, module: Device, pin: str) -> tuple[float, float, int]:
         column, offset = stepstick_seat(module, pin)
         row = self.module_row[module.name] + offset
@@ -780,6 +876,9 @@ class BreadboardRenderer:
             color = self._wire_color(connection)
             if kind == "board":
                 px, py = self._header_xy(int(source_pin))
+                if target.device_package:
+                    self._draw_package_feed(target, target_pin, px, py, color)
+                    continue
                 if _role(target) == "module":
                     _x, _y, row = self._module_pin_xy(target, target_pin)
                     land = (
@@ -794,6 +893,13 @@ class BreadboardRenderer:
                     raise ValueError(
                         f"Breadboard layout cannot wire board pin {source_pin} to {target.name}"
                     )
+                continue
+            if _role(source) == _role(target) == "module":
+                sx, sy, _ = self._module_pin_xy(source, source_pin)
+                tx, ty, _ = self._module_pin_xy(target, target_pin)
+                self._wire(_rounded([(sx, sy), (sx, ty), (tx, ty)]), color)
+                self._dot(sx, sy, color)
+                self._dot(tx, ty, color)
                 continue
             pair = {_role(source): (source, source_pin), _role(target): (target, target_pin)}
             if "module" in pair and "rail" in pair:
@@ -967,6 +1073,13 @@ class BreadboardRenderer:
         geo, p = self.geo, self.geo.pitch
         top = self.module_row[module.name]
         _x, y, _row = self._module_pin_xy(module, pin)
+        if module.device_package:
+            if rail not in RAIL_PINS:
+                raise ValueError(f"Unknown breadboard rail {rail}")
+            self._wire(_rounded([(geo.x[rail], y), (_x, y)]), color)
+            self._dot(geo.x[rail], y, color)
+            self._dot(_x, y, color)
+            return
         if pin in ("MS1", "MS2"):
             if rail != "+3V3":
                 raise ValueError(f"{module.name}.{pin} should tie to the +3V3 rail")
@@ -1014,6 +1127,30 @@ class BreadboardRenderer:
         self._dot(*points[-1], color)
 
     # Colors ----------------------------------------------------------------
+
+    def _draw_package_feed(
+        self, module: Device, pin: str, px: float, py: float, color: str
+    ) -> None:
+        """Land on a free hole of the correct strip, including right-side headers."""
+        column, _ = stepstick_seat(module, pin)
+        _x, end_y, _row = self._module_pin_xy(module, pin)
+        right = column >= "f"
+        end_x = self.geo.x["j" if right else "a"]
+        fp = module.device_package.footprint
+        land = (
+            self.geo.y(self.module_row[module.name] + fp.body_y + fp.body_height + 1)
+            if right
+            else end_y
+        )
+        lead, sx, sy = self._fan_start(px, py, land)
+        path = (
+            f"{lead} C {sx + 30:.1f} {sy:.1f}, "
+            f"{self.x_ribbon_end - 30:.1f} {land:.1f}, "
+            f"{self.x_ribbon_end:.1f} {land:.1f}"
+        )
+        tail = _rounded([(self.x_ribbon_end, land), (end_x, land), (end_x, end_y)])
+        self._wire(path + " " + tail.replace("M", "L", 1), color)
+        self._dot(end_x, end_y, color)
 
     def _wire_color(self, connection: Connection) -> str:
         if connection.color:

@@ -64,8 +64,16 @@ class ComponentRenderer:
                 font_family="Arial, sans-serif",
                 font_weight="bold",
                 fill=self.color_scheme.text_primary,
+                data_pinviz_role="device-title",
+                data_device=device.name,
             )
         )
+
+        if device.illustration:
+            from .illustration import draw_illustration
+
+            draw_illustration(dwg, device.illustration, x, y, device_name=device.name)
+            return
 
         # Device box
         dwg.append(
@@ -80,6 +88,8 @@ class ComponentRenderer:
                 stroke=self.color_scheme.device_stroke,
                 stroke_width=2,
                 opacity=0.9,
+                data_pinviz_role="device-body",
+                data_device=device.name,
             )
         )
 
@@ -92,6 +102,30 @@ class ComponentRenderer:
         for pin in device.pins:
             pin_x = x + pin.position.x
             pin_y = y + pin.position.y
+
+            if device.illustration:
+                # Artwork labels use explicit positions to support top/bottom headers.
+                label = device.illustration.label_positions.get(pin.name)
+                dwg.append(
+                    draw.Circle(pin_x, pin_y, 3, fill="#E6C36A", stroke="#333333", stroke_width=1)
+                )
+                dwg.append(
+                    draw.Text(
+                        pin.name,
+                        7,
+                        x + label.x if label else pin_x,
+                        y + label.y if label else pin_y - 6,
+                        text_anchor="middle",
+                        font_family="Arial, sans-serif",
+                        fill="#FFFFFF",
+                        stroke="#222222",
+                        stroke_width=0.3,
+                        paint_order="stroke",
+                        data_pinviz_role="pin-label",
+                        data_device=device.name,
+                    )
+                )
+                continue
 
             # Pin circle - small and visible with white halo for connection visibility
             # Draw white halo first for better wire connection visibility
@@ -162,8 +196,8 @@ class ComponentRenderer:
                     label_height,
                     rx=2,
                     ry=2,
-                    fill=self.color_scheme.pin_label_background,
-                    opacity=0.8,
+                    fill=self.color_scheme.canvas_background,
+                    opacity=0.9,
                 )
             )
 
@@ -176,7 +210,9 @@ class ComponentRenderer:
                     label_y + 2.5,
                     text_anchor=text_anchor,
                     font_family="Arial, sans-serif",
-                    fill=self.color_scheme.pin_label_text,
+                    fill=self.color_scheme.text_primary,
+                    data_pinviz_role="pin-label",
+                    data_device=device.name,
                 )
             )
 

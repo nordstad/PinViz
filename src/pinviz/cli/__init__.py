@@ -69,7 +69,7 @@ def main_callback(
 
 
 # Register commands (import after app callback is defined)
-from .commands import device, example, render, validate  # noqa: E402
+from .commands import device, example, library, render, validate  # noqa: E402
 from .commands import list as list_cmd  # noqa: E402
 
 app.command(name="render")(render.render_command)
@@ -78,6 +78,7 @@ app.command(name="validate-devices")(validate.validate_devices_command)
 app.command(name="example")(example.example_command)
 app.command(name="list")(list_cmd.list_command)
 app.command(name="add-device")(device.add_device_command)
+app.add_typer(library.app, name="library")
 
 
 def main() -> int:

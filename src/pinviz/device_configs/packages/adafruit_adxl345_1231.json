@@ -1,0 +1,372 @@
+{
+  "format_version": 1,
+  "id": "adafruit_adxl345_1231",
+  "name": "Adafruit ADXL345",
+  "category": "sensors",
+  "manufacturer": "Adafruit",
+  "variant": "Product 1231, STEMMA QT breakout, top view rotated clockwise",
+  "description": "Header-only connection model, using 3.3V supply and I2C. JST connectors are illustrated but not selectable ports. I2C mode only: CS defaults high; SDO defaults low for 0x53. SDO high selects 0x1D. Top-header ground is named GND2. 3Vo is a regulator OUTPUT, not the supply input; connect board power to VIN.",
+  "datasheet_url": "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts",
+  "references": [
+    "https://www.adafruit.com/product/1231",
+    "https://learn.adafruit.com/adxl345-digital-accelerometer/pinouts",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/parts/Adafruit%20ADXL345%20STEMMA%20QT.fzpz",
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "https://github.com/adafruit/Fritzing-Library/blob/177b43989c4e827ac2f1cb4581ed4ea3efc07ac6/LICENSE"
+  ],
+  "attribution": "Adapted from Adafruit's Fritzing library at commit 177b43989c4e827ac2f1cb4581ed4ea3efc07ac6. Original part author: kattni. PinViz changes: simplified vector shapes, removed logos and tiny details, rotated top view and added readable header labels. Adaptation distributed under CC-BY-SA-3.0: https://creativecommons.org/licenses/by-sa/3.0/",
+  "license": "CC-BY-SA-3.0",
+  "electrical_confirmed": true,
+  "voltage": "3.3V supply and logic in this I2C profile",
+  "protocols": [
+    "I2C"
+  ],
+  "i2c_address": 83,
+  "color": "#24282B",
+  "pins": [
+    {
+      "name": "VIN",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "3Vo",
+      "role": "3V3",
+      "confirmed": true
+    },
+    {
+      "name": "GND",
+      "role": "GND",
+      "confirmed": true
+    },
+    {
+      "name": "SCL",
+      "role": "I2C_SCL",
+      "confirmed": true
+    },
+    {
+      "name": "SDA",
+      "role": "I2C_SDA",
+      "confirmed": true
+    },
+    {
+      "name": "INT1",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "GND2",
+      "role": "GND",
+      "confirmed": true
+    },
+    {
+      "name": "INT2",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "SDO",
+      "role": "GPIO",
+      "confirmed": true
+    },
+    {
+      "name": "CS",
+      "role": "GPIO",
+      "confirmed": true
+    }
+  ],
+  "illustration": {
+    "width": 126.0,
+    "height": 192.52,
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 1.25,
+        "y": 1.25,
+        "width": 123.5,
+        "height": 190.02,
+        "radius": 7,
+        "fill": "#24282B",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 24.1,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 24.1,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 24.1,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 24.1,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 168.1,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 108.0,
+        "y": 168.1,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 168.1,
+        "radius": 12.0,
+        "fill": "#D6BC75",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "circle",
+        "x": 18.0,
+        "y": 168.1,
+        "radius": 8.25,
+        "fill": "#FFFFFF",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 40.5,
+        "y": 2.5,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 45.5,
+        "y": 7.5,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 65.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 56.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 47.75,
+        "y": 27.5,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 40.5,
+        "y": 157.52,
+        "width": 45.0,
+        "height": 32.5,
+        "radius": 1,
+        "fill": "#141719",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 45.5,
+        "y": 162.52,
+        "width": 35.0,
+        "height": 20.0,
+        "radius": 0,
+        "fill": "#080909",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 74.75,
+        "y": 182.52,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 65.75,
+        "y": 182.52,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 56.75,
+        "y": 182.52,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 47.75,
+        "y": 182.52,
+        "width": 1.75,
+        "height": 7.5,
+        "radius": 0,
+        "fill": "#BFC3C6",
+        "stroke": "#222222"
+      },
+      {
+        "kind": "rect",
+        "x": 50.5,
+        "y": 78.5,
+        "width": 21.25,
+        "height": 35.5,
+        "radius": 1,
+        "fill": "#333333",
+        "stroke": "#222222"
+      }
+    ],
+    "anchors": {
+      "VIN": {
+        "x": 18.0,
+        "y": 51.1
+      },
+      "3Vo": {
+        "x": 18.0,
+        "y": 69.1
+      },
+      "GND": {
+        "x": 18.0,
+        "y": 87.1
+      },
+      "SCL": {
+        "x": 18.0,
+        "y": 105.1
+      },
+      "SDA": {
+        "x": 18.0,
+        "y": 123.1
+      },
+      "INT1": {
+        "x": 18.0,
+        "y": 141.1
+      },
+      "GND2": {
+        "x": 108.0,
+        "y": 69.1
+      },
+      "INT2": {
+        "x": 108.0,
+        "y": 87.1
+      },
+      "SDO": {
+        "x": 108.0,
+        "y": 105.1
+      },
+      "CS": {
+        "x": 108.0,
+        "y": 123.1
+      }
+    },
+    "label_positions": {
+      "VIN": {
+        "x": 38.0,
+        "y": 53.6
+      },
+      "3Vo": {
+        "x": 38.0,
+        "y": 71.6
+      },
+      "GND": {
+        "x": 38.0,
+        "y": 89.6
+      },
+      "SCL": {
+        "x": 38.0,
+        "y": 107.6
+      },
+      "SDA": {
+        "x": 38.0,
+        "y": 125.6
+      },
+      "INT1": {
+        "x": 38.0,
+        "y": 143.6
+      },
+      "GND2": {
+        "x": 88.0,
+        "y": 71.6
+      },
+      "INT2": {
+        "x": 88.0,
+        "y": 89.6
+      },
+      "SDO": {
+        "x": 88.0,
+        "y": 107.6
+      },
+      "CS": {
+        "x": 88.0,
+        "y": 125.6
+      }
+    }
+  }
+}

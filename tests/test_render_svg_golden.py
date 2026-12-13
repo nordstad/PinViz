@@ -13,6 +13,8 @@ GOLDEN_CASES = [
     ("examples/bh1750.yaml", "bh1750.svg"),
     ("examples/pico_minimal.yaml", "pico_minimal.svg"),
     ("examples/multi_level_branching.yaml", "multi_level_branching.svg"),
+    ("examples/illustrated_devices.yaml", "illustrated_devices.svg"),
+    ("examples/illustrated_breadboard.yaml", "illustrated_breadboard.svg"),
 ]
 
 
