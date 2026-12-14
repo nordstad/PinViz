@@ -91,6 +91,9 @@ The skill gives your assistant a reusable workflow for turning a module photo
 into an illustrated PinViz device. Install it separately from the MCP server:
 `uv tool install pinviz` does not install agent skills.
 
+The repository keeps the shared skill at
+`.agents/skills/illustrate-device/SKILL.md`.
+
 With Node.js 22.20 or later, run the [skills CLI](https://www.npmjs.com/package/skills)
 from the project where you want to use the skill:
 
