@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from pinviz import CableConnection, SVGRenderer, load_diagram
+from pinviz import CableConnection, SVGRenderer, boards, load_diagram
 from pinviz.config_loader import ConfigLoader
 from pinviz.layout import LayoutConfig, LayoutEngine
 from pinviz.model import ConnectorEdge
@@ -95,3 +95,44 @@ def test_invalid_cable_endpoints_are_rejected(board, layout, ports, error):
     }
     with pytest.raises(ValueError, match=error):
         ConfigLoader().load_from_dict(config)
+
+
+@pytest.mark.parametrize(("board_port", "device"), [(" ", "Camera"), ("usb3_1", " ")])
+def test_programmatic_cable_requires_nonblank_endpoints(board_port, device):
+    with pytest.raises(ValueError, match="requires a board port and a peripheral name"):
+        CableConnection(board_port, device)
+
+
+def test_programmatic_cable_rejects_socket_without_package():
+    with pytest.raises(ValueError, match="requires both package and device_port"):
+        CableConnection("usb3_1", "Camera", device_port="usb")
+
+
+@pytest.mark.parametrize("target", [{"package": "camera_package"}, {"device_port": "usb"}])
+def test_cable_config_requires_package_and_socket_together(target):
+    config = {"board": "rpi5", "cables": [{"board_port": "usb3_1", "device": "Camera", **target}]}
+    with pytest.raises(ValueError, match="requires both package and device_port"):
+        ConfigLoader().load_from_dict(config)
+
+
+def test_board_listing_falls_back_to_no_ports_for_malformed_config(monkeypatch, tmp_path):
+    monkeypatch.setattr(boards, "__file__", str(tmp_path / "boards.py"))
+    directory = tmp_path / "board_configs"
+    directory.mkdir()
+    (directory / "broken_board.json").write_text("{ invalid JSON")
+
+    assert boards.get_available_boards() == [
+        {"name": "broken_board", "display_name": "broken_board", "aliases": [], "ports": []}
+    ]
+
+
+def test_mixed_diagram_rejects_wrapped_specifications_that_exceed_canvas_limit(tmp_path):
+    diagram = load_diagram(EXAMPLES / "pi5_connectors.yaml")
+    diagram.devices[0].description = "A description long enough to wrap across several lines. " * 8
+    estimated_height = LayoutEngine().layout_diagram(diagram).canvas_height
+    renderer = SVGRenderer(LayoutConfig(max_canvas_height=estimated_height))
+    output = tmp_path / "workbench.svg"
+
+    with pytest.raises(ValueError, match="Diagram with specifications needs"):
+        renderer.render(diagram, output)
+    assert not output.exists()

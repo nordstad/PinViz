@@ -174,6 +174,28 @@ def test_connector_anchor_must_be_on_artwork_edge():
         DevicePackage.model_validate(data)
 
 
+def test_unknown_device_socket_reports_the_available_ids():
+    package = DeviceLibrary.read(ROOT / "examples/device_packages/usb_camera_demo.json")
+    with pytest.raises(ValueError, match="Unknown device port 'missing'.*Available ports: usb"):
+        package.cable_connector("missing")
+
+
+def test_unresolved_socket_is_previewable_but_cannot_be_wired_or_exported(tmp_path):
+    package = DeviceLibrary.read(ROOT / "examples/device_packages/usb_camera_demo.json")
+    data = package.model_dump(mode="json")
+    data["questions"] = [{"area": "connector", "question": "Confirm the USB socket position"}]
+    draft = DevicePackage.model_validate(data)
+    assert not draft.readiness()["cable_ready"]
+    preview = preview_package(draft, tmp_path / "camera.svg")
+    assert "Confirm the USB socket position" in preview.read_text()
+
+    with pytest.raises(ValueError, match="Resolve cable illustration questions"):
+        draft.cable_connector("usb")
+    with pytest.raises(ValueError, match="Resolve connector and artwork blockers"):
+        export_package(draft, tmp_path)
+    assert not (tmp_path / draft.id).exists()
+
+
 def test_cable_package_can_be_exported_without_gpio_pin_metadata(tmp_path):
     package = DeviceLibrary.read(ROOT / "examples/device_packages/usb_camera_demo.json")
     package.references = ["Local example artwork"]
