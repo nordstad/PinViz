@@ -113,6 +113,34 @@ in `claude_desktop_config.json`:
 
 Quit and reopen Claude Desktop for the changes to take effect.
 
+### Codex
+
+After installing PinViz, register it with the [Codex CLI][codex-mcp]:
+
+```bash
+codex mcp add pinviz -- pinviz-mcp
+codex mcp list
+```
+
+The CLI and IDE extension share the same user configuration. Start a new
+Codex session and use `/mcp` to check that PinViz is available.
+
+[codex-mcp]: https://developers.openai.com/codex/mcp
+
+### OpenCode
+
+After installing PinViz, register it with the [OpenCode v2 CLI][opencode-mcp]:
+
+```bash
+opencode mcp add pinviz --global -- pinviz-mcp
+opencode mcp list
+```
+
+Omit `--global` to configure PinViz only for the current project. Look for
+`pinviz` marked as connected in the list or under `/mcps` in OpenCode.
+
+[opencode-mcp]: https://opencode.ai/docs/mcp-servers
+
 ### GitHub Copilot (VS Code)
 
 After installing PinViz, add the following to your workspace's
@@ -138,6 +166,30 @@ For other MCP-compatible clients (e.g., Cline, Zed, custom implementations), ref
 - **Command:** `pinviz-mcp`
 - **Transport:** stdio (standard input/output)
 - **Protocol:** MCP 1.0
+
+## Set Up With a Coding Agent
+
+Paste this prompt into Codex or OpenCode if the agent has terminal access on
+the machine where the client runs:
+
+```text
+Set up the PinViz MCP server for this client. Check `uv tool list` first.
+If PinViz isn't installed as a uv tool, run `uv tool install pinviz`.
+Use `pinviz --version` to check the installed version.
+
+Check the client's existing MCP configuration. If PinViz isn't configured,
+register `pinviz-mcp` as a local stdio server named `pinviz`:
+- Codex: `codex mcp add pinviz -- pinviz-mcp`
+- OpenCode v2: `opencode mcp add pinviz --global -- pinviz-mcp`
+
+Preserve existing MCP entries and ask before replacing a PinViz entry.
+Verify registration with the client's `mcp list` command. If the PinViz
+tools are available in this session, call `list_devices` and report the
+result. Otherwise, tell me how to check the connection from the client.
+```
+
+The agent may need approval to install the package or write to your user
+configuration.
 
 ## Verifying the Installation
 

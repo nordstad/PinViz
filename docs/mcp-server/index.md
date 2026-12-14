@@ -60,9 +60,13 @@ In **Claude Code**, register the installed server:
 claude mcp add --transport stdio pinviz -- pinviz-mcp
 ```
 
-For **Claude Desktop** or other MCP clients, follow the
-[Installation Guide](installation.md) to configure the server. Once connected,
-ask your client: “Connect a BME280 sensor to my Raspberry Pi 5.”
+The [Installation Guide](installation.md) also covers
+[Claude Desktop](installation.md#claude-desktop), [Codex](installation.md#codex),
+[OpenCode](installation.md#opencode), and
+[GitHub Copilot](installation.md#github-copilot-vs-code). It includes a
+[copy-paste setup prompt](installation.md#set-up-with-a-coding-agent) for
+coding agents. Once connected, ask your client: “Connect a BME280 sensor to
+my Raspberry Pi 5.”
 
 ## Documentation
 
