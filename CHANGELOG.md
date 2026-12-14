@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+
+## [0.22.0] - 2026-12-14
+
+### Added
+- Add board cables and illustrated peripherals for Raspberry Pi 4 and 5 (https://github.com/nordstad/PinViz/pull/415)
+
+### Changed
+- chore(deps-dev): bump ruff from 0.17.6 to 0.17.7 (https://github.com/nordstad/PinViz/pull/412)
+- chore(deps): bump pydantic-settings from 2.16.3 to 2.16.4 (https://github.com/nordstad/PinViz/pull/411)
+- chore(deps-dev): bump platformdirs from 4.14.8 to 4.14.10 (https://github.com/nordstad/PinViz/pull/410)
+- chore(deps-dev): bump zensical from 0.1.5 to 0.1.6 (https://github.com/nordstad/PinViz/pull/409)
+- chore(deps): bump httpx from 0.28.1 to 0.29.0 (https://github.com/nordstad/PinViz/pull/408)
+- Clarify uv installation and MCP version checks (https://github.com/nordstad/PinViz/pull/413)
+- Document optional illustrate-device skill installation (https://github.com/nordstad/PinViz/pull/414)
+
 ## [0.21.0] - 2026-12-13
 
 ### Added
