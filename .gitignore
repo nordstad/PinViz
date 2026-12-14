@@ -33,6 +33,7 @@ htmlcov/
 # Local OpenCode test setup (shared skills remain versioned)
 /.opencode/opencode.json
 /.opencode/opencode.jsonc
+/skills-lock.json
 
 # Browser-check session artifacts
 /.playwright-cli/
