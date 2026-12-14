@@ -1,6 +1,7 @@
 # PinViz MCP Server Installation Guide
 
-This guide walks you through installing and configuring the PinViz MCP Server for use with MCP-compatible clients like Claude Desktop.
+Install the PinViz MCP server and connect it to Claude Code, Claude Desktop,
+Codex, OpenCode, GitHub Copilot, or another client that supports local stdio.
 
 ## Prerequisites
 
@@ -74,13 +75,21 @@ dependency installed with `uv add`, use `uv run --directory` with the
 absolute path to the checkout or project:
 
 ```bash
-uv run --directory /absolute/path/to/PinViz pinviz-mcp
+uv run --directory "/absolute/path/to/PinViz" pinviz-mcp
 ```
 
 ### Claude Code
 
 ```bash
 claude mcp add --transport stdio pinviz -- pinviz-mcp
+claude mcp list
+```
+
+For a source checkout, use this registration command instead:
+
+```bash
+claude mcp add --transport stdio pinviz -- \
+  uv run --directory "/absolute/path/to/PinViz" pinviz-mcp
 ```
 
 ### Claude Desktop
@@ -98,7 +107,8 @@ in `claude_desktop_config.json`:
 }
 ```
 
-**For source installation (development):**
+**For a source checkout**, use `uv` as the command and pass these arguments
+instead:
 
 ```json
 {
@@ -122,6 +132,12 @@ codex mcp add pinviz -- pinviz-mcp
 codex mcp list
 ```
 
+For a source checkout, use this registration command instead:
+
+```bash
+codex mcp add pinviz -- uv run --directory "/absolute/path/to/PinViz" pinviz-mcp
+```
+
 The CLI and IDE extension share the same user configuration. Start a new
 Codex session and use `/mcp` to check that PinViz is available.
 
@@ -139,6 +155,12 @@ opencode mcp list
 Omit `--global` to configure PinViz only for the current project. Look for
 `pinviz` marked as connected in the list or under `/mcps` in OpenCode.
 
+For a source checkout, run this from the workspace where you'll use PinViz:
+
+```bash
+opencode mcp add pinviz -- uv run --directory "/absolute/path/to/PinViz" pinviz-mcp
+```
+
 [opencode-mcp]: https://opencode.ai/docs/mcp-servers
 
 ### GitHub Copilot (VS Code)
@@ -151,26 +173,30 @@ After installing PinViz, add the following to your workspace's
   "mcpServers": {
     "pinviz": {
       "type": "stdio",
-      "command": "pinviz-mcp"
+      "command": "pinviz-mcp",
+      "tools": ["*"]
     }
   }
 }
 ```
 
+For a source checkout, set `"command": "uv"` and add
+`"args": ["run", "--directory", "/absolute/path/to/PinViz", "pinviz-mcp"]`
+to the `pinviz` entry.
+
 In Copilot Chat, ask: “Use PinViz to list available Raspberry Pi devices.”
 
 ### Other MCP Clients
 
-For other MCP-compatible clients (e.g., Cline, Zed, custom implementations), refer to their documentation for configuring MCP servers. The general pattern is:
-
-- **Command:** `pinviz-mcp`
-- **Transport:** stdio (standard input/output)
-- **Protocol:** MCP 1.0
+Configure a local stdio server named `pinviz` using your client's MCP settings.
+For an installed copy, use `pinviz-mcp` as the executable. For a source
+checkout, use `uv` as the executable with `run`, `--directory`, the absolute
+checkout path, and `pinviz-mcp` as separate arguments.
 
 ## Set Up With a Coding Agent
 
-Paste this prompt into Codex or OpenCode if the agent has terminal access on
-the machine where the client runs:
+Paste this prompt into Claude Code, Codex, OpenCode, or another coding agent
+with terminal access on the machine where the client runs:
 
 ```text
 Set up the PinViz MCP server for this client. Check `uv tool list` first.
@@ -179,6 +205,7 @@ Use `pinviz --version` to check the installed version.
 
 Check the client's existing MCP configuration. If PinViz isn't configured,
 register `pinviz-mcp` as a local stdio server named `pinviz`:
+- Claude Code: `claude mcp add --transport stdio pinviz -- pinviz-mcp`
 - Codex: `codex mcp add pinviz -- pinviz-mcp`
 - OpenCode v2: `opencode mcp add pinviz --global -- pinviz-mcp`
 

@@ -13,13 +13,19 @@
   <a href="https://pepy.tech/projects/pinviz"><img src="https://static.pepy.tech/personalized-badge/pinviz?period=total&units=international_system&left_color=black&right_color=green&left_text=downloads" alt="PyPI Downloads"></a>
 </p>
 
-Programmatically generate beautiful GPIO connection diagrams for Raspberry Pi and ESP32/ESP8266 boards in SVG format.
+PinViz renders SVG wiring diagrams for Raspberry Pi and ESP32/ESP8266
+projects from YAML, JSON, or Python.
 
-PinViz makes it easy to create clear, professional wiring diagrams for your microcontroller projects. Define your connections using simple YAML/JSON files or Python code, and automatically generate publication-ready SVG diagrams.
+## Start here
 
-## See It In Action
+- **[Render your first diagram](getting-started/quickstart.md)** — install
+  PinViz and open a finished SVG in your browser.
+- **[Use illustrated devices](features/illustrated-devices.md)** — render a
+  detailed device or make a reusable illustration from a photo.
+- **[Connect an AI assistant](mcp-server/installation.md)** — use PinViz from
+  Claude Code, Codex, OpenCode, or another MCP client.
 
-### Quick Demo - CLI Usage
+## See it in action
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nordstad/PinViz/main/scripts/demos/output/quick_demo.gif" alt="PinViz Quick Demo" width="800">
@@ -33,12 +39,15 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 - **Inline Components**: Add resistors, capacitors, and diodes directly on wires
 - **Color-Coded Wires**: Automatic color assignment based on pin function (I2C, SPI, power, ground, etc.)
 - **Built-in Templates**: Pre-configured boards (Raspberry Pi 4, 5, Pico, ESP32, ESP8266) and common devices (BH1750, IR LED rings, etc.)
+- **Board Cables**: USB, CSI, HDMI, and Ethernet alongside GPIO wiring on
+  Pi 4 and Pi 5 schematics
 - **Hardware Validation**: Catch wiring mistakes before building (pin conflicts, voltage mismatches, I2C address collisions)
-- **MCP Server**: Generate diagrams using natural language with Claude (via Model Context Protocol)
+- **MCP Server**: Generate diagrams and manage device packages from
+  compatible AI assistants
 - **Structured Logging**: Professional logging with contextual information using structlog
 - **SVG Output**: Scalable, high-quality vector graphics
 
-## Example Diagrams
+## Example diagrams
 
 Browse complete, runnable configurations by board, layout, and capability in the
 [diagram gallery](guide/examples.md).
@@ -67,77 +76,11 @@ Browse complete, runnable configurations by board, layout, and capability in the
 
 **[Browse all diagram examples →](guide/examples.md)**
 
-## Quick Start
+## Reference
 
-### Installation
-
-Using `uv` (recommended):
-
-```bash
-uv tool install pinviz
-```
-
-This installs both `pinviz` and `pinviz-mcp`. See the [installation guide](getting-started/installation.md)
-for how to verify and upgrade them.
-
-Using `pip`:
-
-```bash
-pip install pinviz
-```
-
-### Your First Diagram
-
-Create a configuration file `my-diagram.yaml`:
-
-```yaml
-title: "BH1750 Light Sensor Wiring"
-board: "raspberry_pi_5"
-
-devices:
-  - type: "bh1750"
-    name: "BH1750"
-
-connections:
-  - board_pin: 1     # 3V3
-    device: "BH1750"
-    device_pin: "VCC"
-
-  - board_pin: 6     # GND
-    device: "BH1750"
-    device_pin: "GND"
-
-  - board_pin: 5     # GPIO3 (I2C SCL)
-    device: "BH1750"
-    device_pin: "SCL"
-
-  - board_pin: 3     # GPIO2 (I2C SDA)
-    device: "BH1750"
-    device_pin: "SDA"
-```
-
-Generate the diagram:
-
-```bash
-pinviz render my-diagram.yaml -o output.svg
-```
-
-!!! note "What changed recently"
-    **v0.16.0** — ESP32/ESP8266 board support (ESP32 DevKit V1, NodeMCU, Wemos D1 Mini) and fully functional inline components (resistors, capacitors, diodes). Smart pin assignment (`board_pin_role`) for automatic GND/VCC distribution.
-
-    **v0.16.1** — Bug fix: `communication` device category now passes validation; duplicate `mcp3008.json` removed.
-
-    See the full [Changelog](changelog.md) for details.
-
-## Next Steps
-
-- [Installation Guide](getting-started/installation.md) - Detailed installation instructions
-- [Quick Start Tutorial](getting-started/quickstart.md) - Step-by-step guide
-- [CLI Usage](guide/cli.md) - Command-line interface reference
-- [Validation Guide](validation.md) - Hardware safety checks and error detection
-- [MCP Server](mcp-server/index.md) - Natural language diagram generation with Claude
-- [Python API](guide/python-api.md) - Programmatic usage
-- [API Reference](api/index.md) - Complete API documentation
+- [CLI reference](guide/cli.md) and [YAML configuration](guide/yaml-config.md)
+- [Python guide](guide/python-api.md) and [API reference](api/index.md)
+- [Validation guide](validation.md) and [release notes](changelog.md)
 
 ## License
 

@@ -10,11 +10,11 @@ the YAML configuration and command to generate it.
 
 <div class="grid cards" markdown>
 
--   [![New wiring-guide design with mixed illustrated and generic devices](../assets/illustrated-devices/04-mixed-devices.png){ loading=lazy }](examples-illustrated.md)
+-   [![Wiring guide with mixed illustrated and generic devices](../assets/illustrated-devices/04-mixed-devices.png){ loading=lazy }](examples-illustrated.md)
 
-    ### [Illustrated devices and wiring guides](examples-illustrated.md)
+    ### [Illustrated diagram examples](examples-illustrated.md)
 
-    New design · four screenshots · reproducible examples · authoring guide
+    Illustrated devices · board cables · source files and commands
 
 -   [![BH1750 light sensor wiring diagram](https://raw.githubusercontent.com/nordstad/PinViz/main/images/bh1750.svg){ loading=lazy }](examples-raspberry-pi.md#bh1750-light-sensor)
 
