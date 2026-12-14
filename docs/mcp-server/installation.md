@@ -191,6 +191,13 @@ result. Otherwise, tell me how to check the connection from the client.
 The agent may need approval to install the package or write to your user
 configuration.
 
+## Optional Skill for Device Illustration
+
+The MCP server can generate wiring diagrams without any agent skills.
+If you want your assistant to create reusable device illustrations from photos,
+follow the [illustrate-device skill installation](../features/illustrated-devices.md#install-the-optional-illustrate-device-skill).
+The `skills` CLI installs just that skill without a manual PinViz checkout.
+
 ## Verifying the Installation
 
 Use `pinviz --version` for the shared package version. `pinviz-mcp` does not

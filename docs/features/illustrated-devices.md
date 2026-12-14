@@ -82,26 +82,41 @@ Device packages and MCP tools are provider-independent. Use an image-capable
 Claude, OpenAI or other model through a client that supports MCP tools and image
 attachments. Photo interpretation happens in the assistant, not inside PinViz.
 
-Configure your client to launch the standard stdio MCP server:
+Follow the [MCP installation guide](../mcp-server/installation.md) to install
+PinViz and connect your client to `pinviz-mcp`.
+
+### Install the optional `illustrate-device` skill
+
+The skill gives your assistant a reusable workflow for turning a module photo
+into an illustrated PinViz device. Install it separately from the MCP server:
+`uv tool install pinviz` does not install agent skills.
+
+The repository keeps the shared skill at
+`.agents/skills/illustrate-device/SKILL.md`.
+
+With Node.js 22.20 or later, run the [skills CLI](https://www.npmjs.com/package/skills)
+from the project where you want to use the skill:
 
 ```bash
-uv run --directory /absolute/path/to/pinviz pinviz-mcp
+npx skills add nordstad/PinViz --skill illustrate-device
 ```
 
-The reusable authoring instructions are in
-`.opencode/skills/illustrate-device/SKILL.md`. They describe the same MCP workflow
-for every provider; load or copy them into your client's supported skill
-location, or provide them as task instructions.
+The installer fetches the PinViz repository for you. `--skill illustrate-device`
+selects just the illustration skill. Choose the clients you want when prompted.
+This is a project-local install; add `-g` to make the skill available across
+projects.
 
-Attach a clear module photo, ideally with a product link or pinout:
+In your client, attach a clear module photo, ideally with a product link or
+pinout, and ask:
 
 > Use illustrate-device to create a PinViz illustration of this module.
 > Match this board variant, preview it, and save it to this project's library.
 
-### Optional OpenCode local setup
+### OpenCode setup for a source checkout
 
-For OpenCode V2, create `.opencode/opencode.json` locally. This file is
-gitignored; it is not required by PinViz or other MCP clients.
+If you are working from a PinViz checkout in OpenCode v2, you can create
+`.opencode/opencode.json` locally to run the server from source. This file is
+gitignored.
 
 ```json
 {
@@ -118,8 +133,8 @@ gitignored; it is not required by PinViz or other MCP clients.
 }
 ```
 
-OpenCode discovers the shared skill automatically. Use `/reload` if necessary
-and `/mcps` to check the connection.
+OpenCode discovers the skill bundled with the checkout automatically. Use
+`/reload` if necessary and `/mcps` to check the connection.
 
 The model interprets the photo and assembles structured vector elements.
 PinViz generates the SVG deterministically; it has no image-generation service,
@@ -131,11 +146,14 @@ photo. Each distinct board gets its own package; repeated instances reuse it.
 
 ### Walkthrough: add your own illustrated device
 
+If you're running from a PinViz checkout, prefix the `pinviz` commands below
+with `uv run`.
+
 1. **Identify the exact board.** Gather a clear top-view photo, readable pin
    labels, a product link or datasheet, and the board variant. Add dimensions and
    header pitch if you want breadboard placement.
 
-2. **Check for an existing package.** Run `uv run pinviz library list`, or ask
+2. **Check for an existing package.** Run `pinviz library list`, or ask
    the assistant to use `list_device_packages`. Reuse the exact variant when
    available; do not overwrite a different board with a similar name.
 
@@ -160,9 +178,9 @@ photo. Each distinct board gets its own package; repeated instances reuse it.
    `scope: project` or `scope: user`. For a JSON file authored manually:
 
    ```bash
-   uv run pinviz library validate ./my_sensor.json
-   uv run pinviz library preview ./my_sensor.json -o out/my_sensor.svg
-   uv run pinviz library add ./my_sensor.json
+   pinviz library validate ./my_sensor.json
+   pinviz library preview ./my_sensor.json -o out/my_sensor.svg
+   pinviz library add ./my_sensor.json
    ```
 
    Project scope saves the package under `.pinviz/devices/`. User scope shares
@@ -177,9 +195,13 @@ photo. Each distinct board gets its own package; repeated instances reuse it.
    for browser setup.
 
 7. **Optionally contribute it.** Add references, license, attribution and the
-   exact variant, then run `uv run pinviz library export my_sensor_v1 -o
-   out/contributions`. Follow [Contribute a device](#contribute-a-device) to
-   submit the definition and preview. Local use does not require a merged PR.
+   exact variant, then export the package. Follow
+   [Contribute a device](#contribute-a-device) to submit the definition and
+   preview. Local use does not require a merged PR.
+
+   ```bash
+   pinviz library export my_sensor_v1 -o out/contributions
+   ```
 
 **Without an AI assistant:** use `examples/device_packages/sensor_draft.json`
 as an incomplete structural example and
