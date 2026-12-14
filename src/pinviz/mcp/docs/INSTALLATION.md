@@ -4,68 +4,73 @@ This guide walks you through installing and configuring the PinViz MCP Server fo
 
 ## Prerequisites
 
-- Python 3.10 or higher
+- Python 3.12 or higher
 - pip or uv package manager
 - An MCP-compatible client (e.g., Claude Desktop, Cline, etc.)
 
 ## Installation Methods
 
+The `pinviz` package provides both the `pinviz` CLI and the `pinviz-mcp` server.
+Check the shared package version with `pinviz --version`. `pinviz-mcp` does
+not support `--version` or `--help`; it starts the server and waits for a client.
+
 ### Method 1: Using pip (Recommended for most users)
 
 1. **Install PinViz with MCP server support:**
 
-```bash
-pip install pinviz
-```
+   ```bash
+   pip install pinviz
+   ```
 
 2. **Verify the installation:**
 
-```bash
-pinviz-mcp --help
-```
+   ```bash
+   pinviz --version
+   ```
 
-You should see the MCP server help message.
-
-### Method 2: Using uv (Recommended for developers)
+### Method 2: Using uv
 
 1. **Install uv if you haven't already:**
 
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
 
 2. **Install PinViz:**
 
-```bash
-uv pip install pinviz
-```
+   ```bash
+   uv tool install pinviz
+   ```
 
 3. **Verify the installation:**
 
-```bash
-uv run pinviz-mcp --help
-```
+   ```bash
+   uv tool list
+   pinviz --version
+   ```
+
+   `uv tool list` shows both executables under `pinviz`.
 
 ### Method 3: From source (For contributors)
 
 1. **Clone the repository:**
 
-```bash
-git clone https://github.com/nordstad/PinViz.git
-cd PinViz/pi-diagrammer
-```
+   ```bash
+   git clone https://github.com/nordstad/PinViz.git
+   cd PinViz
+   ```
 
 2. **Install dependencies:**
 
-```bash
-uv sync --dev
-```
+   ```bash
+   uv sync --dev
+   ```
 
-3. **Test the MCP server:**
+3. **Check the package version:**
 
-```bash
-uv run pinviz-mcp
-```
+   ```bash
+   uv run pinviz --version
+   ```
 
 ## Configuration for MCP Clients
 
@@ -79,36 +84,23 @@ Claude Desktop is Anthropic's desktop application that supports MCP servers.
 
 ```bash
 # macOS
-~/.config/claude/claude_desktop_config.json
+~/Library/Application\ Support/Claude/claude_desktop_config.json
 
 # Linux
-~/.config/claude/claude_desktop_config.json
+~/.config/Claude/claude_desktop_config.json
 ```
 
 2. **Edit the configuration file:**
 
 Add the following to your `claude_desktop_config.json`:
 
-**For pip installation:**
+**For a uv tool or pip installation on your PATH:**
 
 ```json
 {
   "mcpServers": {
     "pinviz": {
       "command": "pinviz-mcp"
-    }
-  }
-}
-```
-
-**For uv installation:**
-
-```json
-{
-  "mcpServers": {
-    "pinviz": {
-      "command": "uv",
-      "args": ["run", "pinviz-mcp"]
     }
   }
 }
@@ -121,7 +113,7 @@ Add the following to your `claude_desktop_config.json`:
   "mcpServers": {
     "pinviz": {
       "command": "uv",
-      "args": ["run", "--directory", "/absolute/path/to/PinViz/pi-diagrammer", "pinviz-mcp"]
+      "args": ["run", "--directory", "/absolute/path/to/PinViz", "pinviz-mcp"]
     }
   }
 }
@@ -143,7 +135,7 @@ Close and reopen Claude Desktop for the changes to take effect.
 
 Add the following to your `claude_desktop_config.json`:
 
-**For pip installation:**
+**For a uv tool or pip installation on your PATH:**
 
 ```json
 {
@@ -155,26 +147,13 @@ Add the following to your `claude_desktop_config.json`:
 }
 ```
 
-**For uv installation:**
-
-```json
-{
-  "mcpServers": {
-    "pinviz": {
-      "command": "uv",
-      "args": ["run", "pinviz-mcp"]
-    }
-  }
-}
-```
-
 3. **Restart Claude Desktop**
 
 ### Other MCP Clients
 
 For other MCP-compatible clients (e.g., Cline, custom implementations), refer to their documentation for configuring MCP servers. The general pattern is:
 
-- **Command:** `pinviz-mcp` (or `uv run pinviz-mcp`)
+- **Command:** `pinviz-mcp`
 - **Transport:** stdio (standard input/output)
 - **Protocol:** MCP 1.0
 
@@ -220,7 +199,9 @@ pip show pinviz | grep Location
 
 **For uv users:**
 
-Use the full `uv run` command in your MCP client config.
+Run `uv tool list` to confirm that `pinviz-mcp` is installed. If the MCP client
+cannot find it on PATH, use the absolute path to the executable from the
+directory shown by `uv tool dir --bin`.
 
 ### Issue: Claude Desktop doesn't show PinViz tools
 
@@ -239,7 +220,8 @@ tail -f ~/Library/Logs/Claude/mcp*.log
 ```
 
 Common issues:
-- Python version too old (need 3.10+)
+
+- Python version too old (need 3.12+)
 - Missing dependencies (run `pip install pinviz` again)
 - Incorrect path in config file
 
@@ -304,16 +286,16 @@ For Claude Desktop, add to your config:
 pip install --upgrade pinviz
 ```
 
-### uv installation:
+### uv installation
 
 ```bash
-uv pip install --upgrade pinviz
+uv tool upgrade pinviz
 ```
 
 ### Source installation:
 
 ```bash
-cd PinViz/pi-diagrammer
+cd PinViz
 git pull
 uv sync
 ```

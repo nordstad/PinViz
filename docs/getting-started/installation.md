@@ -4,15 +4,16 @@ PinViz requires Python 3.12 or later.
 
 ## Choose Your Install Method
 
-| Method | Best for | Run pinviz as | Upgrade command |
-| --- | --- | --- | --- |
-| `brew install pinviz` | macOS, managed by Homebrew | `pinviz ...` | `brew upgrade pinviz` |
-| `uv tool install pinviz` | CLI-only use, global access | `pinviz ...` | `uv tool upgrade pinviz` |
-| `pipx install pinviz` | CLI-only use, no uv | `pinviz ...` | `pipx upgrade pinviz` |
-| `uv add pinviz` | Using PinViz as a library in a project | `uv run pinviz ...` | `uv add pinviz@latest` |
-| `pip install pinviz` | Simple library use, existing venv | `pinviz ...` (if venv active) | `pip install --upgrade pinviz` |
+| Method | Best for | Upgrade command |
+| --- | --- | --- |
+| `brew install pinviz` | macOS | `brew upgrade pinviz` |
+| `uv tool install pinviz` | CLI and MCP server | `uv tool upgrade pinviz` |
+| `pipx install pinviz` | CLI and MCP server | `pipx upgrade pinviz` |
+| `uv add pinviz` | uv project | `uv add pinviz@latest` |
+| `pip install pinviz` | Active venv | `pip install --upgrade pinviz` |
 
-**Not sure?** Use `uv tool install pinviz` — it gives you a global `pinviz` command without affecting any project environment.
+**Not sure?** Use `uv tool install pinviz` to put both commands on your PATH
+without changing any project environment.
 
 ## Homebrew (macOS)
 
@@ -31,15 +32,21 @@ To upgrade:
 brew upgrade pinviz
 ```
 
-## For CLI Usage
+## Standalone CLI and MCP Server
 
-Install as a standalone tool with global access to the CLI using [uv](https://docs.astral.sh/uv/):
+Install as a standalone tool using [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv tool install pinviz
 ```
 
-After installation, `pinviz` will be available globally in your terminal.
+The `pinviz` package provides two executables: `pinviz` for the CLI and
+`pinviz-mcp` for the [MCP server](../mcp-server/installation.md). Install and
+upgrade them together using the package name `pinviz`:
+
+```bash
+uv tool upgrade pinviz
+```
 
 **Alternative:** You can also use `pipx` for isolated CLI tool installations:
 
@@ -60,20 +67,23 @@ pip install pinviz
 ```
 
 !!! note
-    If you install with `uv add`, the CLI tool will only be available via `uv run pinviz`. For direct CLI access, use `uv tool install` instead.
+    If you install with `uv add`, run `uv run pinviz` or `uv run pinviz-mcp`
+    from your project. For commands on your PATH, use `uv tool install` instead.
 
 ## Verify Installation
 
-Check that PinViz is installed correctly:
+Check the installed package version:
 
 ```bash
-pinviz --help
+pinviz --version
 ```
 
-You should see the command-line help output.
+For a uv tool install, `uv tool list` shows both executables under `pinviz`.
+`pinviz-mcp` does not support `--version` or `--help`; it starts the server
+and waits for an MCP client on standard input.
 
 !!! tip
-    If you installed with `uv add`, use `uv run pinviz --help` instead.
+    If you installed with `uv add`, use `uv run pinviz --version` instead.
 
 ## Development Installation
 

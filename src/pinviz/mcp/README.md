@@ -13,13 +13,17 @@ The PinViz MCP Server exposes a comprehensive database of Raspberry Pi compatibl
 
 ## Installation
 
-The MCP server is included with PinViz. Install the package:
+The `pinviz` package installs both `pinviz` and `pinviz-mcp`:
 
 ```bash
-pip install pinviz
+uv tool install pinviz
 ```
 
-Or if using `uv`:
+Upgrade both with `uv tool upgrade pinviz`. Use `pinviz --version` to check
+the package version and `uv tool list` to see the installed executables.
+
+To install into a Python environment instead, use `pip install pinviz`, or
+add it as a dependency to your uv project:
 
 ```bash
 uv add pinviz
@@ -27,17 +31,20 @@ uv add pinviz
 
 ## Running the Server
 
-Start the MCP server with stdio transport:
+An MCP client starts the server with stdio transport:
 
 ```bash
 pinviz-mcp
 ```
 
-Or with `uv`:
+For a project dependency, run this from the project directory:
 
 ```bash
 uv run pinviz-mcp
 ```
+
+`pinviz-mcp` waits for client requests on standard input and does not support
+`--version` or `--help`.
 
 ## Configuration for MCP Clients
 
@@ -55,14 +62,14 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-Or if using `uv`:
+For a project dependency or source checkout, use:
 
 ```json
 {
   "mcpServers": {
     "pinviz": {
       "command": "uv",
-      "args": ["run", "pinviz-mcp"]
+      "args": ["run", "--directory", "/absolute/path/to/PinViz", "pinviz-mcp"]
     }
   }
 }

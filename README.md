@@ -72,6 +72,9 @@ brew install pinviz
 uv tool install pinviz
 ```
 
+The `pinviz` package installs both `pinviz` (the CLI) and `pinviz-mcp` (the MCP
+server). There is no separate `pinviz-mcp` package to install.
+
 ```bash
 pip install pinviz
 ```
@@ -101,6 +104,12 @@ Or as a project dependency:
 ```bash
 uv lock --upgrade-package pinviz && uv sync
 ```
+
+Upgrading `pinviz` upgrades both commands. Check their shared package version
+with `pinviz --version` (or
+`uv run pinviz --version` for a project dependency). `pinviz-mcp` does not
+support `--version` or `--help`; it starts the server and waits for an MCP
+client on standard input.
 
 ## Supported Boards
 

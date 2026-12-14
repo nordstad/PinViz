@@ -4,130 +4,95 @@ This guide walks you through installing and configuring the PinViz MCP Server fo
 
 ## Prerequisites
 
-- Python 3.10 or higher
+- Python 3.12 or higher
 - pip or uv package manager
 - An MCP-compatible client (e.g., Claude Desktop, Cline, etc.)
 
 ## Installation Methods
 
-### Method 1: Quick Install with Claude Desktop CLI
+Install the `pinviz` package to get both `pinviz` (the CLI) and `pinviz-mcp`
+(the server). Pass `pinviz` to uv for both installation and
+[upgrades](#updating); `pinviz-mcp` is an executable in that package.
 
-The fastest way to get started with Claude Desktop:
-
-```bash
-# Using uv (recommended)
-uv tool install pinviz
-claude mcp add pinviz pinviz-mcp
-
-# OR using pip
-pip install pinviz
-claude mcp add pinviz pinviz-mcp
-
-# Restart Claude Desktop
-```
-
-The `claude mcp add` command automatically configures the MCP server in your Claude Desktop settings.
-
-### Method 2: Manual Installation
-
-#### Using uv (Recommended)
+### Using uv (Recommended)
 
 1. **Install uv** (if not already installed):
+
    ```bash
    curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
 
 2. **Install PinViz:**
+
    ```bash
    uv tool install pinviz
    ```
 
 3. **Verify the installation:**
+
    ```bash
-   pinviz-mcp --help
+   uv tool list
+   pinviz --version
    ```
 
-Then follow the [Claude Desktop manual configuration](#claude-desktop) steps below.
+   `uv tool list` should show `pinviz` and `pinviz-mcp` under the `pinviz`
+   package. `pinviz --version` reports the package version.
 
-#### Using pip
+### Using pip
 
-1. **Install PinViz:**
-   ```bash
-   pip install pinviz
-   ```
+```bash
+pip install pinviz
+pinviz --version
+```
 
-2. **Verify the installation:**
-   ```bash
-   pinviz-mcp --help
-   ```
-
-You should see the MCP server help message.
-
-Then follow the [Claude Desktop manual configuration](#claude-desktop) steps below.
-
-### Method 3: From source (For contributors)
+### From source (For contributors)
 
 1. **Clone the repository:**
 
-```bash
-git clone https://github.com/nordstad/PinViz.git
-cd PinViz/pi-diagrammer
-```
+   ```bash
+   git clone https://github.com/nordstad/PinViz.git
+   cd PinViz
+   ```
 
 2. **Install dependencies:**
 
-```bash
-uv sync --dev
-```
+   ```bash
+   uv sync --dev
+   ```
 
-3. **Test the MCP server:**
+3. **Check the package version:**
 
-```bash
-uv run pinviz-mcp
-```
+   ```bash
+   uv run pinviz --version
+   ```
 
 ## Configuration for MCP Clients
 
-### Claude Desktop
-
-Claude Desktop is Anthropic's desktop application that supports MCP servers.
-
-#### macOS/Linux
-
-1. **Locate the Claude Desktop config file:**
+With `uv tool install pinviz` or a `pip` install on your PATH, configure the
+client to launch `pinviz-mcp` directly. For a source checkout or a project
+dependency installed with `uv add`, use `uv run --directory` with the
+absolute path to the checkout or project:
 
 ```bash
-# macOS
-~/.config/claude/claude_desktop_config.json
-
-# Linux
-~/.config/claude/claude_desktop_config.json
+uv run --directory /absolute/path/to/PinViz pinviz-mcp
 ```
 
-2. **Edit the configuration file:**
+### Claude Code
 
-Add the following to your `claude_desktop_config.json`:
+```bash
+claude mcp add --transport stdio pinviz -- pinviz-mcp
+```
 
-**For pip installation:**
+### Claude Desktop
+
+Open **Settings → Developer → Edit Config** and add PinViz under `mcpServers`
+in `claude_desktop_config.json`:
 
 ```json
 {
   "mcpServers": {
     "pinviz": {
       "command": "pinviz-mcp"
-    }
-  }
-}
-```
-
-**For uv installation:**
-
-```json
-{
-  "mcpServers": {
-    "pinviz": {
-      "command": "uv",
-      "args": ["run", "pinviz-mcp"]
     }
   }
 }
@@ -140,158 +105,45 @@ Add the following to your `claude_desktop_config.json`:
   "mcpServers": {
     "pinviz": {
       "command": "uv",
-      "args": ["run", "--directory", "/absolute/path/to/PinViz/pi-diagrammer", "pinviz-mcp"]
+      "args": ["run", "--directory", "/absolute/path/to/PinViz", "pinviz-mcp"]
     }
   }
 }
 ```
 
-3. **Restart Claude Desktop**
-
-Close and reopen Claude Desktop for the changes to take effect.
-
-#### Windows
-
-1. **Locate the Claude Desktop config file:**
-
-```
-%APPDATA%\Claude\claude_desktop_config.json
-```
-
-2. **Edit the configuration file:**
-
-Add the following to your `claude_desktop_config.json`:
-
-**For pip installation:**
-
-```json
-{
-  "mcpServers": {
-    "pinviz": {
-      "command": "pinviz-mcp"
-    }
-  }
-}
-```
-
-**For uv installation:**
-
-```json
-{
-  "mcpServers": {
-    "pinviz": {
-      "command": "uv",
-      "args": ["run", "pinviz-mcp"]
-    }
-  }
-}
-```
-
-3. **Restart Claude Desktop**
+Quit and reopen Claude Desktop for the changes to take effect.
 
 ### GitHub Copilot (VS Code)
 
-GitHub Copilot supports MCP servers through VS Code's Multi-Provider Chat feature.
-
-#### Prerequisites
-
-- VS Code version 1.90 or later
-- GitHub Copilot extension installed and activated
-- Python 3.10+ installed and available in PATH
-
-#### Configuration
-
-1. **Install PinViz** (if not already installed):
-
-   ```bash
-   # Using uv (recommended)
-   uv tool install pinviz
-
-   # OR using pip
-   pip install pinviz
-   ```
-
-2. **Open VS Code Settings**:
-
-   - Press `Cmd+,` (macOS) or `Ctrl+,` (Windows/Linux)
-   - Search for "mcp"
-   - Or edit your `settings.json` directly: `Cmd+Shift+P` → "Preferences: Open User Settings (JSON)"
-
-3. **Add MCP Server Configuration**:
-
-   Add the following to your VS Code `settings.json`:
-
-**For pip installation:**
+After installing PinViz, add the following to your workspace's
+[`.mcp.json`](https://code.visualstudio.com/docs/agents/reference/mcp-configuration#_portable-configuration):
 
 ```json
 {
-  "github.copilot.chat.mcp.servers": {
+  "mcpServers": {
     "pinviz": {
+      "type": "stdio",
       "command": "pinviz-mcp"
     }
   }
 }
 ```
 
-**For uv installation:**
-
-```json
-{
-  "github.copilot.chat.mcp.servers": {
-    "pinviz": {
-      "command": "uv",
-      "args": ["run", "pinviz-mcp"]
-    }
-  }
-}
-```
-
-**For project-specific configuration (workspace settings):**
-
-Create `.vscode/settings.json` in your project root:
-
-```json
-{
-  "github.copilot.chat.mcp.servers": {
-    "pinviz": {
-      "command": "uv",
-      "args": ["run", "--directory", "${workspaceFolder}", "pinviz-mcp"]
-    }
-  }
-}
-```
-
-4. **Reload VS Code Window**:
-
-   - Press `Cmd+Shift+P` (macOS) or `Ctrl+Shift+P` (Windows/Linux)
-   - Type "Developer: Reload Window"
-   - Press Enter
-
-5. **Verify in Copilot Chat**:
-
-   Open Copilot Chat (click the chat icon in the sidebar) and try:
-   ```
-   @pinviz List available Raspberry Pi devices
-   ```
-
-#### Using PinViz with GitHub Copilot
-
-Once configured, you can interact with PinViz in VS Code's Copilot Chat:
-
-- **Generate diagrams**: `@pinviz Connect BME280 and LED to Raspberry Pi 5`
-- **Search devices**: `@pinviz What I2C sensors are available?`
-- **Get device info**: `@pinviz Show me the BME280 pinout`
-- **Device discovery**: `@pinviz Parse device specs from this URL: [datasheet URL]`
+In Copilot Chat, ask: “Use PinViz to list available Raspberry Pi devices.”
 
 ### Other MCP Clients
 
 For other MCP-compatible clients (e.g., Cline, Zed, custom implementations), refer to their documentation for configuring MCP servers. The general pattern is:
 
-- **Command:** `pinviz-mcp` (or `uv run pinviz-mcp`)
+- **Command:** `pinviz-mcp`
 - **Transport:** stdio (standard input/output)
 - **Protocol:** MCP 1.0
 
 ## Verifying the Installation
+
+Use `pinviz --version` for the shared package version. `pinviz-mcp` does not
+support `--version` or `--help`; it starts the stdio server and waits for
+requests. To verify the server itself, connect an MCP client and try a tool.
 
 ### Test 1: Check MCP Server Communication
 
@@ -333,7 +185,11 @@ pip show pinviz | grep Location
 
 **For uv users:**
 
-Use the full `uv run` command in your MCP client config.
+If you used `uv tool install pinviz`, check `uv tool list` for both executables.
+Run `uv tool update-shell` and reopen your terminal if uv's executable
+directory is missing from your PATH. If your MCP client cannot find
+`pinviz-mcp`, use its absolute path in the client config. Run
+`uv tool dir --bin` to find the directory (`pinviz-mcp.exe` on Windows).
 
 ### Issue: Claude Desktop doesn't show PinViz tools
 
@@ -352,7 +208,8 @@ tail -f ~/Library/Logs/Claude/mcp*.log
 ```
 
 Common issues:
-- Python version too old (need 3.10+)
+
+- Python version too old (need 3.12+)
 - Missing dependencies (run `pip install pinviz` again)
 - Incorrect path in config file
 
@@ -364,7 +221,8 @@ Common issues:
 pip install pinviz --upgrade
 ```
 
-Or with uv:
+For a uv tool install, use `uv tool upgrade pinviz --reinstall`. For a source
+checkout, run:
 
 ```bash
 uv sync
@@ -411,20 +269,20 @@ For Claude Desktop, add to your config:
 
 ## Updating
 
-To update PinViz to the latest version:
+Update the `pinviz` package to upgrade both executables:
 
 ```bash
 # Using uv (recommended)
-uv tool install --upgrade pinviz
+uv tool upgrade pinviz
 
 # OR using pip
 pip install --upgrade pinviz
 ```
 
-### From source installation:
+### From source
 
 ```bash
-cd PinViz/pi-diagrammer
+cd PinViz
 git pull
 uv sync
 ```
