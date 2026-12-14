@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "id": "usb_camera_demo",
+  "name": "USB Camera",
+  "variant": "Generic illustration for the cable example",
+  "description": "Example artwork, not a specific camera model.",
+  "illustration": {
+    "width": 100,
+    "height": 68,
+    "elements": [
+      {"kind": "rect", "x": 1, "y": 8, "width": 98, "height": 59, "radius": 4, "fill": "#246653"},
+      {"kind": "circle", "x": 10, "y": 19, "radius": 4, "fill": "#BFA05A"},
+      {"kind": "circle", "x": 90, "y": 19, "radius": 4, "fill": "#BFA05A"},
+      {"kind": "circle", "x": 10, "y": 56, "radius": 4, "fill": "#BFA05A"},
+      {"kind": "circle", "x": 90, "y": 56, "radius": 4, "fill": "#BFA05A"},
+      {"kind": "rect", "x": 40, "y": 0, "width": 20, "height": 14, "radius": 2, "fill": "#BDC4C6"},
+      {"kind": "circle", "x": 50, "y": 41, "radius": 21, "fill": "#202527"},
+      {"kind": "circle", "x": 50, "y": 41, "radius": 11, "fill": "#40576F"},
+      {"kind": "circle", "x": 46, "y": 38, "radius": 3, "fill": "#8DB4C3"}
+    ],
+    "connectors": {
+      "usb": {"kind": "usb", "edge": "top", "position": {"x": 50, "y": 0}}
+    }
+  }
+}

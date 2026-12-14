@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "id": "ds18b20z_so8",
+  "name": "DS18B20Z SO-8",
+  "category": "sensors",
+  "manufacturer": "Analog Devices",
+  "variant": "DS18B20Z+, 150 mil SO-8, top view, pin 1 upper left",
+  "description": "Bare 1-Wire sensor. Only active pins are selectable: VDD on pin 3, DQ on pin 4, and GND on pin 5. Use an external pull-up from DQ to VDD.",
+  "datasheet_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf",
+  "references": ["https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"],
+  "attribution": "Original PinViz vector illustration based on the Analog Devices package drawing.",
+  "license": "MIT",
+  "electrical_confirmed": true,
+  "voltage": "3.0–5.5 V external supply; use 3.3 V with Raspberry Pi GPIO",
+  "protocols": ["1-Wire"],
+  "pins": [
+    {"name": "VDD", "role": "3V3", "confirmed": true},
+    {"name": "DQ", "role": "GPIO", "confirmed": true},
+    {"name": "GND", "role": "GND", "confirmed": true}
+  ],
+  "illustration": {
+    "width": 108,
+    "height": 80,
+    "elements": [
+      {"kind": "rect", "x": 4, "y": 15, "width": 100, "height": 6, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 4, "y": 29, "width": 100, "height": 6, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 4, "y": 43, "width": 100, "height": 6, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 4, "y": 57, "width": 100, "height": 6, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 25, "y": 7, "width": 58, "height": 66, "radius": 4, "fill": "#252B2D"},
+      {"kind": "circle", "x": 33, "y": 16, "radius": 3, "fill": "#A1ACAF"},
+      {"kind": "text", "x": 54, "y": 38, "text": "DS18B20", "size": 8, "fill": "#E3E7E5"}
+    ],
+    "anchors": {"VDD": {"x": 4, "y": 46}, "DQ": {"x": 4, "y": 60}, "GND": {"x": 104, "y": 60}},
+    "label_positions": {"VDD": {"x": 35, "y": 49}, "DQ": {"x": 34, "y": 63}, "GND": {"x": 72, "y": 63}}
+  }
+}

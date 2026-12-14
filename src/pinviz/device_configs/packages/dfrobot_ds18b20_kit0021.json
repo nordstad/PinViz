@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "id": "dfrobot_ds18b20_kit0021",
+  "name": "DFRobot DS18B20 Probe Kit",
+  "category": "sensors",
+  "manufacturer": "DFRobot",
+  "variant": "KIT0021: DFR0198 waterproof probe with DFR0055 Pluggable Terminal V2 adapter",
+  "description": "Probe terminals from top to bottom: GND, VCC, DATA. The probe lead is shown shortened. Enable the adapter's pull-up jumper and use 3.3 V with Raspberry Pi GPIO.",
+  "datasheet_url": "https://wiki.dfrobot.com/kit0021/",
+  "references": [
+    "https://www.dfrobot.com/product-1354.html",
+    "https://wiki.dfrobot.com/kit0021/",
+    "https://wiki.dfrobot.com/dfr0055/"
+  ],
+  "attribution": "Original PinViz vector illustration based on DFRobot's KIT0021 product photos and DFR0055 documentation.",
+  "license": "MIT",
+  "electrical_confirmed": true,
+  "voltage": "3.0–5.5 V per KIT0021; use 3.3 V for a Raspberry Pi",
+  "protocols": ["1-Wire"],
+  "pins": [
+    {"name": "DATA", "role": "GPIO", "confirmed": true},
+    {"name": "VCC", "role": "3V3", "confirmed": true},
+    {"name": "GND", "role": "GND", "confirmed": true}
+  ],
+  "illustration": {
+    "width": 229,
+    "height": 98,
+    "elements": [
+      {"kind": "rect", "x": 106, "y": 28, "width": 20, "height": 3, "fill": "#313638"},
+      {"kind": "rect", "x": 106, "y": 46, "width": 20, "height": 3, "fill": "#C84A41"},
+      {"kind": "rect", "x": 106, "y": 64, "width": 20, "height": 3, "fill": "#D6AA2D"},
+      {"kind": "polygon", "points": [{"x": 122, "y": 26}, {"x": 134, "y": 42}, {"x": 134, "y": 53}, {"x": 122, "y": 70}], "fill": "#272B2D"},
+      {"kind": "rect", "x": 130, "y": 43, "width": 37, "height": 10, "radius": 4, "fill": "#2C3133"},
+      {"kind": "rect", "x": 157, "y": 40, "width": 16, "height": 16, "radius": 3, "fill": "#383E40"},
+      {"kind": "rect", "x": 170, "y": 41, "width": 55, "height": 14, "radius": 6, "fill": "#BAC4C6"},
+      {"kind": "rect", "x": 173, "y": 43, "width": 46, "height": 3, "radius": 1, "fill": "#E8EDEE", "stroke": "none"},
+      {"kind": "rect", "x": 10, "y": 13, "width": 105, "height": 72, "radius": 9, "fill": "#272C2E"},
+      {"kind": "circle", "x": 52, "y": 23, "radius": 7, "fill": "#DCC483"},
+      {"kind": "circle", "x": 52, "y": 23, "radius": 3, "fill": "#272C2E"},
+      {"kind": "circle", "x": 52, "y": 75, "radius": 7, "fill": "#DCC483"},
+      {"kind": "circle", "x": 52, "y": 75, "radius": 3, "fill": "#272C2E"},
+      {"kind": "rect", "x": 4, "y": 30, "width": 32, "height": 38, "radius": 3, "fill": "#E2DEBF"},
+      {"kind": "rect", "x": 79, "y": 21, "width": 33, "height": 54, "radius": 3, "fill": "#A6AAA3"},
+      {"kind": "rect", "x": 83, "y": 24, "width": 22, "height": 12, "radius": 2, "fill": "#CFD1C8"},
+      {"kind": "rect", "x": 83, "y": 42, "width": 22, "height": 12, "radius": 2, "fill": "#CFD1C8"},
+      {"kind": "rect", "x": 83, "y": 60, "width": 22, "height": 12, "radius": 2, "fill": "#CFD1C8"},
+      {"kind": "text", "x": 94, "y": 32.5, "text": "GND", "size": 7, "fill": "#272C2E"},
+      {"kind": "text", "x": 94, "y": 50.5, "text": "VCC", "size": 7, "fill": "#272C2E"},
+      {"kind": "text", "x": 94, "y": 68.5, "text": "DATA", "size": 7, "fill": "#272C2E"},
+      {"kind": "rect", "x": 49, "y": 37, "width": 21, "height": 13, "radius": 2, "fill": "#101316"},
+      {"kind": "text", "x": 69, "y": 76, "text": "V2", "size": 7, "fill": "#E0D3AB"}
+    ],
+    "anchors": {"DATA": {"x": 4, "y": 37}, "VCC": {"x": 4, "y": 49}, "GND": {"x": 4, "y": 61}},
+    "label_positions": {"DATA": {"x": 46, "y": 39}, "VCC": {"x": 46, "y": 51}, "GND": {"x": 46, "y": 63}}
+  }
+}

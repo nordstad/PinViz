@@ -60,6 +60,20 @@ devices:
     name: "DS18B20"
 ```
 
+For illustrated versions, use `appearance: illustrated` and select the
+physical variant with `package`:
+
+| Package ID | Physical variant |
+|------------|------------------|
+| `ds18b20_to92` | Bare DS18B20, three-lead TO-92 |
+| `ds18b20z_so8` | Bare DS18B20Z, SO-8 |
+| `ds18b20u_usop8` | Bare DS18B20U, µSOP-8 |
+| `dfrobot_ds18b20_kit0021` | Waterproof probe with DFR0055 terminal adapter |
+
+Use `VDD`, `DQ`, and `GND` for the bare packages, or `VCC`, `DATA`, and `GND`
+for the kit. The kit's illustration shows the adapter's controller connection
+and a shortened probe lead.
+
 ### LEDs
 
 **`led`** - Simple LED with anode/cathode pins
@@ -133,6 +147,50 @@ pinviz list
 | `show_title` | boolean | `true` | Display the diagram title |
 | `show_board_name` | boolean | `true` | Display the board name |
 | `layout` | string | `"schematic"` | `"schematic"` or `"breadboard"` (experimental, see [Breadboard Layout](../features/breadboard-layout.md)) |
+| `cables` | list | `[]` | Optional board cables for schematic diagrams |
+
+### Board Cables
+
+On the Raspberry Pi 4 and 5, use `cables` to show USB, CSI, HDMI, or Ethernet
+peripherals alongside your regular GPIO `devices` and `connections`:
+
+```yaml
+board: rpi5
+cables:
+  - {board_port: usb3_1, device: InnoMaker USB UVC Camera}
+  - {board_port: cam_disp0, device: CSI Camera Module}
+  - {board_port: hdmi0, device: Monitor}
+  - {board_port: ethernet, device: Network Switch}
+```
+
+| Port family | Pi 4 port IDs | Pi 5 port IDs |
+|-------------|---------------|---------------|
+| USB 3 | `usb3_1`, `usb3_2` | `usb3_1`, `usb3_2` |
+| USB 2 | `usb2_1`, `usb2_2` | `usb2_1`, `usb2_2` |
+| CSI | `csi` | `cam_disp0`, `cam_disp1` |
+| Micro-HDMI | `hdmi0`, `hdmi1` | `hdmi0`, `hdmi1` |
+| Ethernet | `ethernet` | `ethernet` |
+
+Run `pinviz list` to see which boards have cable ports and which `board_port`
+values they accept. In `pinviz list --json`, each board has a `ports` array.
+
+Use each port at most once. `device` is the peripheral label; it doesn't need
+an entry under `devices`. A single USB plug is centered on its housing. When
+both stacked sockets are used, the plugs are shown side by side.
+
+To attach a cable to artwork, add `package` and `device_port` to the cable
+entry. See [Illustrate a cable peripheral](../features/illustrated-devices.md#illustrate-a-cable-peripheral).
+
+For a complete diagram that also includes GPIO sensors:
+
+```bash
+uv run pinviz render examples/pi5_connectors.yaml -o pi5-connectors.svg
+uv run pinviz render examples/pi4_connectors.yaml -o pi4-connectors.svg
+```
+
+In Python, pass `cables=[CableConnection("usb3_1", "USB camera")]` to `Diagram`
+using `CableConnection` from `pinviz`. Board cables are currently supported in
+schematic layout on the Pi 4 and Pi 5.
 
 ### Themes
 

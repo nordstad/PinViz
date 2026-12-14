@@ -6,11 +6,12 @@ from pathlib import Path
 import drawsvg as draw
 
 from .board_renderer import BoardRenderer, BoardStyle
+from .cable_renderer import draw_cable
 from .component_renderer import ComponentRenderer
 from .constants import TABLE_LAYOUT
 from .layout import LayoutConfig, LayoutEngine
 from .logging_config import get_logger
-from .model import Board, Device, Diagram, LayoutMode, PinRole
+from .model import Board, ConnectorEdge, Device, Diagram, LayoutMode, PinRole, Point
 from .render_constants import RENDER_CONSTANTS, _parse_font_size, _parse_numeric_value
 from .theme import get_color_scheme
 from .wire_renderer import WireRenderer
@@ -113,6 +114,7 @@ class SVGRenderer:
         )
 
         if diagram.layout_mode == LayoutMode.BREADBOARD:
+            diagram.connected_ports()
             # Lazy: breadboard.py imports this module for inline_svg_elements.
             from .breadboard import BreadboardRenderer
 
@@ -141,7 +143,32 @@ class SVGRenderer:
         canvas_width = layout_result.canvas_width
         canvas_height = layout_result.canvas_height
         routed_wires = layout_result.routed_wires
-        board_margin_top = layout_result.board_margin_top
+        routed_cables = layout_result.routed_cables
+        board_position = layout_result.board_position
+        bottom_cables = any(cable.port.edge == ConnectorEdge.BOTTOM for cable in routed_cables)
+        cable_bottom = max((cable.card.y + cable.height for cable in routed_cables), default=0)
+
+        specs = [d for d in diagram.devices if d.description] if diagram.show_legend else []
+        if specs:
+            table_y = self._specs_table_y(diagram, board_position.y, cable_bottom)
+            if routed_cables:
+                # The table is a footer for the whole diagram, including the cable area.
+                table_x = self.layout_config.board_margin_left
+                table_width = canvas_width - self.layout_config.canvas_padding - table_x
+                canvas_height = max(
+                    canvas_height,
+                    table_y
+                    + self.specs_table_height(specs, table_width)
+                    + self.layout_config.canvas_padding,
+                )
+                if canvas_height > self.layout_config.max_canvas_height:
+                    raise ValueError(
+                        f"Diagram with specifications needs {canvas_height:.0f} px of height, "
+                        f"exceeding the {self.layout_config.max_canvas_height:.0f} px canvas limit"
+                    )
+            else:
+                table_x = board_position.x
+                table_width = max(d.position.x + d.width for d in diagram.devices) - table_x
 
         # Create SVG drawing
         dwg = draw.Drawing(canvas_width, canvas_height)
@@ -172,20 +199,19 @@ class SVGRenderer:
         self._draw_board(
             dwg,
             diagram.board,
-            board_margin_top,
+            board_position,
             diagram.show_board_name,
             color_scheme,
             component_renderer,
+            label_above=bottom_cables,
         )
 
         # Draw GPIO pin numbers on the header
-        x = self.layout_config.board_margin_left
-        y = board_margin_top
         self.draw_gpio_pin_numbers(
             dwg,
             diagram.board,
-            x,
-            y,
+            board_position.x,
+            board_position.y,
             color_scheme,
             connected_pins={c.board_pin for c in diagram.connections if c.board_pin is not None},
         )
@@ -221,9 +247,12 @@ class SVGRenderer:
         for device in diagram.devices:
             component_renderer.draw_device_pins(dwg, device)
 
+        for cable in routed_cables:
+            draw_cable(dwg, cable, color_scheme)
+
         # Draw device specifications table if legend is enabled
-        if diagram.show_legend:
-            self._draw_device_specs_table(dwg, diagram, board_margin_top, color_scheme)
+        if specs:
+            self.draw_specs_table(dwg, specs, table_x, table_y, table_width, color_scheme)
 
         # Save
         log.debug("saving_svg", output_path=str(output_path))
@@ -234,10 +263,12 @@ class SVGRenderer:
         self,
         dwg: draw.Drawing,
         board: Board,
-        board_margin_top: float,
+        board_position: Point,
         show_board_name: bool,
         color_scheme,
         component_renderer,
+        *,
+        label_above: bool = False,
     ) -> None:
         """
         Draw the Raspberry Pi board with GPIO pins.
@@ -248,13 +279,12 @@ class SVGRenderer:
         Args:
             dwg: The SVG drawing object
             board: The board to render
-            board_margin_top: Top margin for the board
+            board_position: Board origin on the canvas
             show_board_name: Whether to display the board name label
             color_scheme: Theme color scheme
             component_renderer: Component renderer for fallback
         """
-        x = self.layout_config.board_margin_left
-        y = board_margin_top
+        x, y = board_position.x, board_position.y
 
         # NEW: Use standardized BoardRenderer if layout is defined
         if board.layout is not None:
@@ -356,12 +386,13 @@ class SVGRenderer:
 
         # Draw board label
         if show_board_name:
+            label_offset = RENDER_CONSTANTS.BOARD_LABEL_Y_OFFSET
             dwg.append(
                 draw.Text(
                     board.name,
                     RENDER_CONSTANTS.BOARD_LABEL_FONT_SIZE,
                     x + board_width / 2,
-                    y + board_height + RENDER_CONSTANTS.BOARD_LABEL_Y_OFFSET,
+                    y - 10 if label_above else y + board_height + label_offset,
                     text_anchor="middle",
                     font_family="Arial, sans-serif",
                     font_weight="bold",
@@ -721,45 +752,13 @@ class SVGRenderer:
 
         return lines if lines else [text]
 
-    def _draw_device_specs_table(
-        self, dwg: draw.Drawing, diagram: Diagram, board_margin_top: float, color_scheme
-    ) -> None:
-        """
-        Draw a device specifications table below the diagram.
-
-        Only draws if at least one device has a description.
-        Positioned below the bottommost element (device or board) with proper spacing.
-
-        Args:
-            dwg: The SVG drawing object
-            diagram: The diagram containing devices
-            board_margin_top: Top margin of the board
-            color_scheme: Theme color scheme
-        """
-        # Filter devices that have descriptions
-        devices_with_specs = [d for d in diagram.devices if d.description]
-        if not devices_with_specs:
-            return
-
-        # Table positioning - below the bottommost element
-        table_x = self.layout_config.board_margin_left
-
-        # Find the bottommost element (devices or board)
-        board_bottom = board_margin_top + diagram.board.height
-        device_bottom = (
-            max(d.position.y + d.height for d in diagram.devices) if diagram.devices else 0
+    def _specs_table_y(self, diagram: Diagram, board_top: float, cable_bottom: float) -> float:
+        board_bottom = board_top + diagram.board.height
+        device_bottom = max((d.position.y + d.height for d in diagram.devices), default=0)
+        return (
+            max(board_bottom, device_bottom, cable_bottom)
+            + self.layout_config.specs_table_top_margin
         )
-        max_bottom = max(board_bottom, device_bottom)
-
-        # Position table below the bottommost element + margin
-        table_y = max_bottom + self.layout_config.specs_table_top_margin
-
-        # Calculate table width to align with rightmost device
-        # Find the rightmost device edge
-        max_device_x = max(d.position.x + d.width for d in diagram.devices)
-        table_width = max_device_x - table_x
-
-        self.draw_specs_table(dwg, devices_with_specs, table_x, table_y, table_width, color_scheme)
 
     def specs_table_height(self, devices_with_specs: list[Device], table_width: float) -> float:
         """Height of the specifications table for these devices at this width."""

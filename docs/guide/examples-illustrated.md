@@ -54,6 +54,41 @@ side-by-side review. The browser checker writes uncropped PNGs and a
 `report.json` with geometry-check results. Review the images as well as the
 report before updating screenshots.
 
+## Board cables and BirdBox
+
+### Pi 4 workbench
+
+USB, CSI, HDMI, and Ethernet cables share the diagram with a GPIO light sensor.
+
+![Pi 4 workbench showing four cable types alongside GPIO wiring](../assets/board-connectors/01-pi4-board-connectors.png)
+
+### Pi 5 with illustrated cameras
+
+The USB and CSI cables plug into named sockets on illustrated cameras. The
+monitor and network switch use labeled boxes.
+
+![Pi 5 with USB and CSI cables attached to illustrated camera sockets](../assets/board-connectors/02-pi5-illustrated-cables.png)
+
+### BirdBox
+
+The waterproof DS18B20 probe and DFR0055 terminal adapter are shown as one
+assembly, alongside the InnoMaker USB camera.
+
+![BirdBox with an illustrated waterproof probe and a USB camera](../assets/board-connectors/03-birdbox-probe-and-camera.png)
+
+The weather variant adds an illustrated BME280 breakout on the I²C header.
+
+![BirdBox weather variant with the BME280 above the DS18B20 probe](../assets/board-connectors/04-birdbox-weather-variant.png)
+
+To render these four diagrams from a source checkout:
+
+```bash
+uv run pinviz render examples/pi4_connectors.yaml -o pi4-connectors.svg
+uv run pinviz render examples/illustrated_cables.yaml -o illustrated-cables.svg
+uv run pinviz render examples/birdbox.yaml -o birdbox.svg
+uv run pinviz render examples/birdbox_variants/weather.yaml -o birdbox-weather.svg
+```
+
 ## Add your own illustrated device
 
 Follow the [step-by-step authoring walkthrough](../features/illustrated-devices.md#walkthrough-add-your-own-illustrated-device)

@@ -29,6 +29,7 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 - 📝 **Declarative Configuration**: Define diagrams using YAML or JSON files
 - 🎨 **Automatic Wire Routing**: Smart wire routing with configurable styles (orthogonal, curved, mixed)
 - 🎯 **Color-Coded Wires**: Automatic color assignment based on pin function (I2C, SPI, power, ground, etc.)
+- 🔌 **Board Cables**: Show USB, CSI, HDMI, and Ethernet ports on Pi 4 and Pi 5 schematics
 - ⚡ **Inline Components**: Add resistors, capacitors, and diodes directly on wires
 - 🔌 **Built-in Templates**: Pre-configured boards (Raspberry Pi, ESP32, ESP8266) and common devices
 - 🐍 **Python API**: Create diagrams programmatically with Python code
@@ -56,6 +57,18 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 </table>
 
 **[→ See more examples](https://nordstad.github.io/PinViz/guide/examples/)**
+
+### Board cables and illustrated devices
+
+Pi 4 and Pi 5 diagrams can show board cables alongside GPIO wiring. A cable
+can also plug into a named socket on an illustrated device.
+
+| Pi 4 workbench | Pi 5 with illustrated cameras |
+|----------------|--------------------------------|
+| [![Pi 4 with HDMI, CSI, USB, Ethernet and a GPIO sensor](docs/assets/board-connectors/01-pi4-board-connectors.png)](docs/assets/board-connectors/01-pi4-board-connectors.png) | [![Pi 5 with USB and CSI cables attached to illustrated camera sockets](docs/assets/board-connectors/02-pi5-illustrated-cables.png)](docs/assets/board-connectors/02-pi5-illustrated-cables.png) |
+
+See the [screenshot gallery](docs/guide/examples-illustrated.md#board-cables-and-birdbox)
+for the BirdBox examples and the commands to reproduce these diagrams.
 
 ## Installation
 

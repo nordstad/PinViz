@@ -13,6 +13,7 @@ from pinviz.cli import app
 from pinviz.config_loader import ConfigLoader
 from pinviz.device_library import DeviceLibrary, export_package, preview_package
 from pinviz.device_package import DevicePackage
+from pinviz.layout import LayoutEngine
 from pinviz.mcp import package_tools
 from pinviz.mcp.adapters import McpDeviceAdapter
 from pinviz.model import Point
@@ -103,6 +104,86 @@ def test_explicit_file_reference_resolves_relative_to_diagram(library, package, 
     diagram = ConfigLoader().load_from_file(folder / "diagram.json")
     assert diagram.devices[0].illustration is not None
     assert diagram.devices[0].get_pin_by_name("STEP").position == Point(10, 130)
+
+
+def test_illustrated_cables_end_at_socket_anchors(tmp_path):
+    diagram = ConfigLoader().load_from_file(ROOT / "examples/illustrated_cables.yaml")
+    layout = LayoutEngine().layout_diagram(diagram)
+    cables = {cable.connection.board_port: cable for cable in layout.routed_cables}
+    usb = cables["usb3_1"]
+    csi = cables["cam_disp0"]
+    assert usb.artwork.rotation == 0
+    assert usb.end == Point(usb.card.x + usb.artwork.origin.x + 50, usb.card.y)
+    assert csi.artwork.rotation == 270
+    assert csi.end == Point(csi.card.x + csi.artwork.origin.x + 60, csi.card.y + 32)
+    assert cables["hdmi0"].artwork is None
+
+    output = tmp_path / "cables.svg"
+    SVGRenderer().render(diagram, output)
+    svg = ET.parse(output)
+    for socket in ("usb", "ribbon"):
+        cable = svg.find(f".//{{*}}g[@data-device-port='{socket}']")
+        assert cable.find(".//{*}g[@data-pinviz-role='device-body']") is not None
+    assert svg.find(".//{*}g[@data-board-port='hdmi0']/{{*}}g") is None
+
+
+def test_mcp_can_author_preview_and_render_cable_only_package(library, tmp_path):
+    package = DeviceLibrary.read(ROOT / "examples/device_packages/usb_camera_demo.json")
+    data = package.model_dump(mode="json")
+    schema = json.loads(package_tools.get_device_package_schema())
+    assert "connectors" in schema["$defs"]["Illustration"]["properties"]
+    validation = json.loads(package_tools.validate_device_package(data))
+    assert validation["cable_ready"]
+    assert not validation["schematic_ready"]
+    save = json.loads(package_tools.save_device_package(data, project_dir=str(tmp_path)))
+    assert save["status"] == "saved"
+
+    preview = tmp_path / "preview.svg"
+    result = json.loads(package_tools.preview_device_package(data, str(preview)))
+    assert result["status"] == "preview"
+    assert "1. usb (usb)" in preview.read_text()
+    assert "DRAFT" not in preview.read_text()
+
+    config = {
+        "board": "rpi4",
+        "cables": [
+            {
+                "board_port": "usb3_2",
+                "device": package.name,
+                "package": package.id,
+                "device_port": "usb",
+            }
+        ],
+    }
+    output = tmp_path / "cable.svg"
+    rendered = json.loads(package_tools.render_package_diagram(config, str(output), str(tmp_path)))
+    assert rendered["status"] == "rendered"
+    assert 'data-device-port="usb"' in output.read_text()
+
+    config["cables"][0]["board_port"] = "hdmi0"
+    error = json.loads(package_tools.render_package_diagram(config, str(output), str(tmp_path)))
+    assert error["status"] == "error"
+    assert "uses hdmi, but device port 'usb' uses usb" in error["error"]
+
+
+def test_connector_anchor_must_be_on_artwork_edge():
+    package = DeviceLibrary.read(ROOT / "examples/device_packages/usb_camera_demo.json")
+    data = package.model_dump(mode="json")
+    data["illustration"]["connectors"]["usb"]["position"]["y"] = 1
+    with pytest.raises(ValueError, match="must be on the top edge"):
+        DevicePackage.model_validate(data)
+
+
+def test_cable_package_can_be_exported_without_gpio_pin_metadata(tmp_path):
+    package = DeviceLibrary.read(ROOT / "examples/device_packages/usb_camera_demo.json")
+    package.references = ["Local example artwork"]
+    package.attribution = "PinViz contributors"
+    package.license = "MIT"
+    output = export_package(package, tmp_path)
+    review = json.loads((output / "review.json").read_text())
+    assert review["readiness"]["cable_ready"]
+    assert not review["readiness"]["schematic_ready"]
+    assert (output / "preview.svg").exists()
 
 
 def test_subdirectory_resolves_enclosing_project_library(library, package, tmp_path):

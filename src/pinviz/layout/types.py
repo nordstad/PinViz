@@ -1,8 +1,9 @@
 """Layout data types and configuration."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from ..model import Connection, Device, Point
+from ..device_package import Illustration
+from ..model import BoardConnector, CableConnection, Connection, Device, Point
 
 
 @dataclass
@@ -170,6 +171,28 @@ class RoutedWire:
 
 
 @dataclass
+class CableArtwork:
+    illustration: Illustration
+    origin: Point
+    rotation: int
+
+
+@dataclass
+class RoutedCable:
+    """A connector cable and its peripheral card in canvas coordinates."""
+
+    connection: CableConnection
+    port: BoardConnector
+    start: Point
+    end: Point
+    card: Point
+    width: float
+    height: float
+    bend_start_y: float
+    artwork: CableArtwork | None = None
+
+
+@dataclass
 class LayoutResult:
     """
     Complete layout information for a diagram.
@@ -199,6 +222,7 @@ class LayoutResult:
     device_positions: dict[str, Point]
     routed_wires: list[RoutedWire]
     board_margin_top: float
+    routed_cables: list[RoutedCable] = field(default_factory=list)
 
 
 @dataclass

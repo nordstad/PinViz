@@ -1,0 +1,19 @@
+title: "Pi 4 Workbench"
+board: rpi4
+show_legend: true
+
+devices:
+  - type: bh1750
+    name: BH1750 Light Sensor
+
+connections:
+  - {board_pin: 1, device: BH1750 Light Sensor, device_pin: VCC}
+  - {board_pin: 6, device: BH1750 Light Sensor, device_pin: GND}
+  - {board_pin: 5, device: BH1750 Light Sensor, device_pin: SCL}
+  - {board_pin: 3, device: BH1750 Light Sensor, device_pin: SDA}
+
+cables:
+  - {board_port: hdmi0, device: Monitor}
+  - {board_port: csi, device: CSI Camera Module}
+  - {board_port: ethernet, device: Network Switch}
+  - {board_port: usb3_1, device: InnoMaker USB UVC Camera}

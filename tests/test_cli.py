@@ -1,5 +1,6 @@
 """Tests for CLI commands using Typer CliRunner."""
 
+import json
 from unittest.mock import Mock, patch
 
 from typer.testing import CliRunner
@@ -235,6 +236,42 @@ def test_list_command_displays_boards():
     assert result.exit_code == 0
     assert "Available Boards" in result.stdout
     assert "raspberry_pi_5" in result.stdout
+    assert "Schematic cable ports (board_port)" in result.stdout
+    assert "cam_disp0" in result.stdout
+
+
+def test_list_json_reports_schematic_cable_ports():
+    result = runner.invoke(app, ["list", "--json"])
+    assert result.exit_code == 0
+    ports = {board["name"]: board["ports"] for board in json.loads(result.stdout)["boards"]}
+    assert {"csi", "usb3_1", "hdmi0", "ethernet"} <= set(ports["raspberry_pi_4"])
+    assert {"cam_disp0", "usb3_1", "hdmi0", "ethernet"} <= set(ports["raspberry_pi_5"])
+    assert ports["raspberry_pi_pico"] == []
+
+
+def test_listed_ports_can_be_copied_into_a_diagram(tmp_path):
+    listing = runner.invoke(app, ["list", "--json"])
+    assert listing.exit_code == 0
+
+    for board in json.loads(listing.stdout)["boards"]:
+        if not board["ports"]:
+            continue
+
+        config = tmp_path / f"{board['name']}.json"
+        config.write_text(
+            json.dumps(
+                {
+                    "board": board["name"],
+                    "cables": [
+                        {"board_port": port, "device": f"Peripheral {port}"}
+                        for port in board["ports"]
+                    ],
+                }
+            )
+        )
+        result = runner.invoke(app, ["validate", str(config), "--strict", "--json"])
+        assert result.exit_code == 0, result.stdout
+        assert json.loads(result.stdout)["status"] == "success"
 
 
 def test_list_command_displays_devices():

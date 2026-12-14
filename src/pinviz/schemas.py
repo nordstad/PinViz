@@ -33,6 +33,7 @@ from pydantic import (
 )
 
 from .color_utils import resolve_color
+from .model import ConnectorEdge, ConnectorKind
 
 if TYPE_CHECKING:
     from .model import Connection
@@ -674,6 +675,23 @@ class ConnectionSchema(BaseModel):
             )
 
 
+class CableConnectionSchema(BaseModel):
+    """A cable from a board socket to a peripheral."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    board_port: Annotated[str, Field(min_length=1)]
+    device: Annotated[str, Field(min_length=1, max_length=100)]
+    package: Annotated[str, Field(min_length=1)] | None = None
+    device_port: Annotated[str, Field(min_length=1)] | None = None
+
+    @model_validator(mode="after")
+    def validate_package_port(self):
+        if (self.package is None) != (self.device_port is None):
+            raise ValueError("An illustrated cable requires both package and device_port")
+        return self
+
+
 class DiagramConfigSchema(BaseModel):
     """Schema for complete diagram configuration.
 
@@ -698,6 +716,7 @@ class DiagramConfigSchema(BaseModel):
     connections: Annotated[list[ConnectionSchema], Field(description="List of connections")] = (
         Field(default_factory=list)
     )
+    cables: list[CableConnectionSchema] = Field(default_factory=list)
     show_legend: bool = False
     show_gpio_diagram: bool = False
     show_title: bool = True
@@ -936,6 +955,18 @@ class BoardLayoutConfigSchema(BaseModel):
         return self
 
 
+class BoardConnectorConfigSchema(BaseModel):
+    """Connector anchor in board artwork coordinates."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    label: Annotated[str, Field(min_length=1)]
+    kind: ConnectorKind
+    edge: ConnectorEdge
+    position: PointSchema
+    housing_center_x: float | None = None
+
+
 class BoardConfigSchema(BaseModel):
     """Schema for complete board configuration file.
 
@@ -1010,6 +1041,7 @@ class BoardConfigSchema(BaseModel):
         list[BoardPinConfigSchema],
         Field(min_length=1, description="List of GPIO header pins"),
     ]
+    connectors: dict[str, BoardConnectorConfigSchema] = Field(default_factory=dict)
 
     model_config = ConfigDict(extra="forbid")
 

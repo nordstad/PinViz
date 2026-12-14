@@ -1,7 +1,10 @@
 """Main layout engine orchestrator."""
 
+from dataclasses import replace
+
 from ..logging_config import get_logger
-from ..model import Diagram, Point
+from ..model import ConnectorEdge, Diagram, Point
+from .cables import SIDE_CLEARANCE, cable_peripheral, route_cables
 from .positioning import DevicePositioner
 from .routing import WireRouter
 from .sizing import CanvasSizer
@@ -47,8 +50,8 @@ class LayoutEngine:
         Raises:
             ValueError: If diagram exceeds hard complexity limits (max_connections, max_devices)
         """
-        connection_count = len(diagram.connections)
-        device_count = len(diagram.devices)
+        connection_count = len(diagram.connections) + len(diagram.cables)
+        device_count = len(diagram.devices) + len(diagram.cables)
 
         # Check hard limits first (errors)
         if (
@@ -123,29 +126,64 @@ class LayoutEngine:
         # Check complexity and log warnings/errors
         self._check_complexity(diagram)
 
+        ports = diagram.connected_ports()
+        peripherals = {
+            cable.board_port: cable_peripheral(cable, ports[cable.board_port])
+            for cable in diagram.cables
+        }
+        left_widths = [
+            peripheral.width
+            for port_id, peripheral in peripherals.items()
+            if ports[port_id].edge == ConnectorEdge.LEFT
+        ]
+        config = self.config
+        if left_widths:
+            shift = max(left_widths) + SIDE_CLEARANCE
+            config = replace(
+                config,
+                board_margin_left=config.board_margin_left + shift,
+                device_area_left=config.device_area_left + shift,
+            )
+
         # Calculate actual board margin based on whether title is shown
         board_margin_top = self.config.get_board_margin_top(diagram.show_title)
 
         # Position devices across multiple tiers based on connection depth
         # NOTE: This still mutates diagram.devices[].position for backward compatibility
-        positioner = DevicePositioner(self.config, board_margin_top)
+        positioner = DevicePositioner(config, board_margin_top)
         positioner.position_devices(diagram)
 
         # Route all wires
-        router = WireRouter(self.config, self.config.board_margin_left, board_margin_top)
+        router = WireRouter(config, config.board_margin_left, board_margin_top)
         routed_wires = router.route_wires(diagram)
 
+        board_position = Point(config.board_margin_left, board_margin_top)
+        routed_cables = []
+        if ports:
+            gpio_bottom = max(
+                board_margin_top + diagram.board.height,
+                max((device.position.y + device.height for device in diagram.devices), default=0),
+                max((point.y for wire in routed_wires for point in wire.path_points), default=0),
+            )
+            routed_cables = route_cables(
+                diagram.cables,
+                ports,
+                peripherals,
+                board_position,
+                gpio_bottom,
+                self.config.board_margin_left,
+            )
+
         # Calculate canvas size
-        sizer = CanvasSizer(self.config, board_margin_top)
-        canvas_width, canvas_height = sizer.calculate_canvas_size(diagram, routed_wires)
+        sizer = CanvasSizer(config, board_margin_top)
+        canvas_width, canvas_height = sizer.calculate_canvas_size(
+            diagram, routed_wires, routed_cables
+        )
 
         # Collect device positions into immutable mapping
         device_positions = {
             device.name: Point(device.position.x, device.position.y) for device in diagram.devices
         }
-
-        # Calculate board position
-        board_position = Point(self.config.board_margin_left, board_margin_top)
 
         # Validate layout and log warnings
         validation_issues = self.validate_layout(diagram, canvas_width, canvas_height)
@@ -165,6 +203,7 @@ class LayoutEngine:
             device_positions=device_positions,
             routed_wires=routed_wires,
             board_margin_top=board_margin_top,
+            routed_cables=routed_cables,
         )
 
     def _validate_wire_clearance(

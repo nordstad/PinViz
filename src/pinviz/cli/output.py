@@ -2,7 +2,7 @@
 
 from typing import Any, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -180,6 +180,7 @@ class BoardInfo(BaseModel):
 
     name: str
     aliases: list[str]
+    ports: list[str] = Field(default_factory=list)
 
 
 class ListOutputJson(BaseModel):

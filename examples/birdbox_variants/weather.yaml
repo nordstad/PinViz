@@ -1,0 +1,23 @@
+title: "BirdBox — Weather"
+board: rpi5
+appearance: illustrated
+show_legend: true
+
+devices:
+  - package: dfrobot_ds18b20_kit0021
+    name: DS18B20 Probe Kit
+  - package: adafruit_bme280_2652
+    name: BME280 Weather Sensor
+
+connections:
+  - {board_pin: 17, device: DS18B20 Probe Kit, device_pin: VCC, color: "#F26650"}
+  - {board_pin: 7, device: DS18B20 Probe Kit, device_pin: DATA, color: "#FFD600"}
+  - {board_pin: 6, device: DS18B20 Probe Kit, device_pin: GND, color: "#333333"}
+  # On this BME280 breakout, SCK and SDI are SCL and SDA in I2C mode.
+  - {board_pin: 1, device: BME280 Weather Sensor, device_pin: VIN}
+  - {board_pin: 9, device: BME280 Weather Sensor, device_pin: GND}
+  - {board_pin: 5, device: BME280 Weather Sensor, device_pin: SCK}
+  - {board_pin: 3, device: BME280 Weather Sensor, device_pin: SDI}
+
+cables:
+  - {board_port: usb3_1, device: InnoMaker USB UVC Camera}

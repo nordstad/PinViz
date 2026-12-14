@@ -1,0 +1,17 @@
+title: "BirdBox Wiring Diagram"
+board: rpi5
+appearance: illustrated
+show_legend: true
+
+devices:
+  - package: dfrobot_ds18b20_kit0021
+    name: DS18B20 Probe Kit
+
+connections:
+  # DFR0055 adapter: enable the pull-up jumper and use the Pi's 3.3 V rail.
+  - {board_pin: 17, device: DS18B20 Probe Kit, device_pin: VCC, color: "#F26650"}
+  - {board_pin: 7, device: DS18B20 Probe Kit, device_pin: DATA, color: "#FFD600"}
+  - {board_pin: 6, device: DS18B20 Probe Kit, device_pin: GND, color: "#333333"}
+
+cables:
+  - {board_port: usb3_1, device: InnoMaker USB UVC Camera}

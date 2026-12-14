@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "id": "csi_camera_demo",
+  "name": "CSI Camera Module",
+  "variant": "Generic illustration for the cable example",
+  "description": "Example artwork, not a specific camera model.",
+  "illustration": {
+    "width": 64,
+    "height": 60,
+    "elements": [
+      {"kind": "rect", "x": 1, "y": 1, "width": 62, "height": 53, "radius": 3, "fill": "#327A46"},
+      {"kind": "circle", "x": 9, "y": 9, "radius": 3, "fill": "#BFA05A"},
+      {"kind": "circle", "x": 55, "y": 9, "radius": 3, "fill": "#BFA05A"},
+      {"kind": "circle", "x": 9, "y": 44, "radius": 3, "fill": "#BFA05A"},
+      {"kind": "circle", "x": 55, "y": 44, "radius": 3, "fill": "#BFA05A"},
+      {"kind": "rect", "x": 17, "y": 11, "width": 30, "height": 30, "radius": 3, "fill": "#242729"},
+      {"kind": "circle", "x": 32, "y": 26, "radius": 10, "fill": "#40576F"},
+      {"kind": "rect", "x": 18, "y": 47, "width": 28, "height": 13, "radius": 2, "fill": "#B6A88D"},
+      {"kind": "rect", "x": 20, "y": 56, "width": 24, "height": 3, "fill": "#484442"}
+    ],
+    "connectors": {
+      "ribbon": {"kind": "csi", "edge": "bottom", "position": {"x": 32, "y": 60}}
+    }
+  }
+}
