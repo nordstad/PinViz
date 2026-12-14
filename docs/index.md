@@ -77,6 +77,9 @@ Using `uv` (recommended):
 uv tool install pinviz
 ```
 
+This installs both `pinviz` and `pinviz-mcp`. See the [installation guide](getting-started/installation.md)
+for how to verify and upgrade them.
+
 Using `pip`:
 
 ```bash

@@ -14,7 +14,9 @@ Model Context Protocol (MCP) is a standard that allows AI assistants like Claude
 ## Features
 
 ### 🤖 Natural Language Processing
+
 Generate diagrams from simple prompts like:
+
 - "Connect a BME280 sensor and BH1750 light sensor to my Raspberry Pi"
 - "Wire an OLED display and a temperature sensor"
 - "I need a weather station with BME280, BH1750, and a DHT22"
@@ -40,23 +42,31 @@ Generate diagrams from simple prompts like:
 
 ## Quick Start
 
-Get started with the MCP server in minutes:
+Install the `pinviz` package with uv. It provides both the `pinviz` CLI and
+the `pinviz-mcp` server command:
 
 ```bash
-# Install PinViz (using uv recommended, or pip)
 uv tool install pinviz
-# OR: pip install pinviz
-
-# Configure Claude Desktop automatically
-claude mcp add pinviz pinviz-mcp
-
-# Restart Claude Desktop and start creating diagrams!
+pinviz --version
 ```
 
-Then in Claude Desktop, simply ask:
-> "Connect a BME280 sensor to my Raspberry Pi 5"
+Use `uv tool upgrade pinviz` to update both commands. `pinviz --version`
+reports their shared package version. `pinviz-mcp` starts the server and
+waits for a client, even if passed `--version` or `--help`.
 
-For manual configuration or other MCP clients, see the [Installation Guide](installation.md).
+In **Claude Code**, register the installed server:
+
+```bash
+claude mcp add --transport stdio pinviz -- pinviz-mcp
+```
+
+The [Installation Guide](installation.md) also covers
+[Claude Desktop](installation.md#claude-desktop), [Codex](installation.md#codex),
+[OpenCode](installation.md#opencode), and
+[GitHub Copilot](installation.md#github-copilot-vs-code). It includes a
+[copy-paste setup prompt](installation.md#set-up-with-a-coding-agent) for
+coding agents. Once connected, ask your client: “Connect a BME280 sensor to
+my Raspberry Pi 5.”
 
 ## Documentation
 
