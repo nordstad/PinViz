@@ -49,7 +49,12 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 <table>
 <tr>
 <td width="20%"><a href="images/bh1750.svg"><img src="images/bh1750.svg" alt="BH1750 I²C sensor wiring diagram"></a><br><sub>I²C sensor</sub></td>
-<td width="20%"><a href="images/smart_sensor_station.svg"><img src="images/smart_sensor_station.svg" alt="Smart sensor station wiring diagram"></a><br><sub>Multi-device</sub></td>
+<td width="20%">
+  <a href="docs/assets/illustrated-devices/05-smart-sensor-station.png">
+    <img src="docs/assets/illustrated-devices/05-smart-sensor-station.png"
+         alt="Smart sensor station with illustrated BME280 and BH1750 boards">
+  </a><br><sub>Multi-device</sub>
+</td>
 <td width="20%"><a href="images/components/relay_with_diode.svg"><img src="images/components/relay_with_diode.svg" alt="Relay with flyback diode wiring diagram"></a><br><sub>Inline components</sub></td>
 <td width="20%"><a href="images/esp32_s3_can_transceiver.svg"><img src="images/esp32_s3_can_transceiver.svg" alt="ESP32-S3 CAN transceiver wiring diagram"></a><br><sub>ESP32 CAN</sub></td>
 <td width="20%"><a href="docs/assets/breadboard/stepstick.svg"><img src="docs/assets/breadboard/stepstick.svg" alt="TMC2209 breadboard layout"></a><br><sub>Breadboard layout</sub></td>

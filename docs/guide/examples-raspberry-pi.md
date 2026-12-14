@@ -22,11 +22,11 @@ Examples for Raspberry Pi 5 and Raspberry Pi 4 boards.
 
     Three LEDs · inline resistors
 
--   [![Smart sensor station wiring diagram](https://raw.githubusercontent.com/nordstad/PinViz/main/images/smart_sensor_station.svg){ loading=lazy }](#multi-device-setup)
+-   [![Smart sensor station with illustrated BME280 and BH1750 boards](../assets/illustrated-devices/05-smart-sensor-station.png){ loading=lazy }](#illustrated-smart-sensor-station)
 
-    ### [Multi-device setup](#multi-device-setup)
+    ### [Multi-device setup](#illustrated-smart-sensor-station)
 
-    Shared bus · custom wire colours
+    Shared bus · illustrated sensors
 
 -   [![Dark-mode BH1750 wiring diagram](https://raw.githubusercontent.com/nordstad/PinViz/main/images/bh1750_dark.svg){ loading=lazy }](#bh1750-sensor-dark-mode)
 
@@ -312,6 +312,23 @@ pinviz render examples/bh1750_ir_led.yaml -o multi_device.svg
 ![BH1750 + IR LED Ring](https://raw.githubusercontent.com/nordstad/PinViz/main/images/bh1750_ir_led.svg)
 
 **Key Features:** Two different device types, I2C bus + GPIO-controlled device, custom color palette for wire differentiation.
+
+### Illustrated smart sensor station
+
+The illustrated BME280 and BH1750 share the Raspberry Pi 5’s I²C bus. The
+PIR motion detector and status LED use GPIO, with a 220 Ω series resistor
+on the LED.
+
+![Smart sensor station with illustrated BME280 and BH1750 boards, a PIR detector, and a status LED](../assets/illustrated-devices/05-smart-sensor-station.png)
+
+Render from the repository root:
+
+```bash
+uv run pinviz render examples/smart_sensor_station_illustrated.yaml -o smart-sensor-station.svg
+```
+
+PinViz reports the shared SDA and SCL pins because both sensors use the same
+I²C bus.
 
 ---
 
