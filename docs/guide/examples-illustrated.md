@@ -62,12 +62,12 @@ USB, CSI, HDMI, and Ethernet cables share the diagram with a GPIO light sensor.
 
 ![Pi 4 workbench showing four cable types alongside GPIO wiring](../assets/board-connectors/01-pi4-board-connectors.png)
 
-### Pi 5 with illustrated cameras
+### Pi 5 workbench
 
-The USB and CSI cables plug into named sockets on illustrated cameras. The
-monitor and network switch use labeled boxes.
+An InnoMaker USB camera, a CSI camera, a monitor, and a network switch connect
+alongside the BH1750, IR LED ring, and DS18B20 GPIO devices.
 
-![Pi 5 with USB and CSI cables attached to illustrated camera sockets](../assets/board-connectors/02-pi5-illustrated-cables.png)
+![Pi 5 workbench showing four cable types and three GPIO devices](../assets/board-connectors/02-pi5-workbench.png)
 
 ### BirdBox
 
@@ -84,7 +84,7 @@ To render these four diagrams from a source checkout:
 
 ```bash
 uv run pinviz render examples/pi4_connectors.yaml -o pi4-connectors.svg
-uv run pinviz render examples/illustrated_cables.yaml -o illustrated-cables.svg
+uv run pinviz render examples/pi5_connectors.yaml -o pi5-connectors.svg
 uv run pinviz render examples/birdbox.yaml -o birdbox.svg
 uv run pinviz render examples/birdbox_variants/weather.yaml -o birdbox-weather.svg
 ```

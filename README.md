@@ -63,9 +63,9 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 Pi 4 and Pi 5 diagrams can show board cables alongside GPIO wiring. A cable
 can also plug into a named socket on an illustrated device.
 
-| Pi 4 workbench | Pi 5 with illustrated cameras |
-|----------------|--------------------------------|
-| [![Pi 4 with HDMI, CSI, USB, Ethernet and a GPIO sensor](docs/assets/board-connectors/01-pi4-board-connectors.png)](docs/assets/board-connectors/01-pi4-board-connectors.png) | [![Pi 5 with USB and CSI cables attached to illustrated camera sockets](docs/assets/board-connectors/02-pi5-illustrated-cables.png)](docs/assets/board-connectors/02-pi5-illustrated-cables.png) |
+| BirdBox | Pi 4 workbench |
+|---------|----------------|
+| [![BirdBox with an illustrated waterproof probe and the InnoMaker USB camera](docs/assets/board-connectors/03-birdbox-probe-and-camera.png)](docs/assets/board-connectors/03-birdbox-probe-and-camera.png) | [![Pi 4 with HDMI, CSI, USB, Ethernet and a GPIO sensor](docs/assets/board-connectors/01-pi4-board-connectors.png)](docs/assets/board-connectors/01-pi4-board-connectors.png) |
 
 See the [screenshot gallery](docs/guide/examples-illustrated.md#board-cables-and-birdbox)
 for the BirdBox examples and the commands to reproduce these diagrams.
