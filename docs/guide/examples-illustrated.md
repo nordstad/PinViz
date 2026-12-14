@@ -1,11 +1,7 @@
-# Illustrated devices and the new wiring-guide design
+# Illustrated diagram examples
 
-These full-image screenshots show subdued unused GPIO pins, thinner wires,
-lighter generic-device labels and compact example layouts. The connection keys
-are generated from the same electrical models as the wires.
-
-The compact spacing and connection keys belong to these example scripts;
-they are not new global renderer defaults.
+These screenshots come from diagrams rendered by PinViz. Follow the source
+links for the examples, or expand the details to reproduce the images.
 
 ## Light sensor
 
@@ -33,26 +29,28 @@ Only driver signal connections are shown; this is not a complete motor circuit.
 
 ![Mixed illustrated and generic drivers with a status LED](../assets/illustrated-devices/04-mixed-devices.png)
 
-## Reproduce the screenshots
+Source for all four wiring guides: [`wiring_guide_review_python.py`][wiring-python].
 
-From a source checkout:
+??? example "How the wiring-guide images were made"
 
-```bash
-uv sync --dev --group visual
-uv run --group visual playwright install chromium
-uv run python examples/wiring_guide_review_python.py
-uv run --group visual python scripts/check_svg_visuals.py \
-  out/wiring-guide-review/01-light-sensor.svg \
-  out/wiring-guide-review/02-shared-i2c.svg \
-  out/wiring-guide-review/03-pico-led.svg \
-  out/wiring-guide-review/04-mixed-devices.svg \
-  --output-dir docs/assets/illustrated-devices
-```
+    From the repository root, render the four SVGs with the Python example.
+    It adds the connection keys and compact spacing shown above.
 
-The script also creates `out/wiring-guide-review/index.html` for a local
-side-by-side review. The browser checker writes uncropped PNGs and a
-`report.json` with geometry-check results. Review the images as well as the
-report before updating screenshots.
+    ```bash
+    uv run python examples/wiring_guide_review_python.py
+    ```
+
+    Open `out/wiring-guide-review/index.html` to view the diagrams together.
+    To capture the same PNGs, install Chromium once and run:
+
+    ```bash
+    uv run --group visual playwright install chromium
+    uv run --group visual python scripts/check_svg_visuals.py \
+      out/wiring-guide-review/*.svg --output-dir out/wiring-guide-screenshots
+    ```
+
+    The screenshots and a browser layout report are saved to
+    `out/wiring-guide-screenshots/`.
 
 ## Board cables and BirdBox
 
@@ -62,12 +60,16 @@ USB, CSI, HDMI, and Ethernet cables share the diagram with a GPIO light sensor.
 
 ![Pi 4 workbench showing four cable types alongside GPIO wiring](../assets/board-connectors/01-pi4-board-connectors.png)
 
+Source: [`pi4_connectors.yaml`][pi4-yaml].
+
 ### Pi 5 workbench
 
 An InnoMaker USB camera, a CSI camera, a monitor, and a network switch connect
 alongside the BH1750, IR LED ring, and DS18B20 GPIO devices.
 
 ![Pi 5 workbench showing four cable types and three GPIO devices](../assets/board-connectors/02-pi5-workbench.png)
+
+Source: [`pi5_connectors.yaml`][pi5-yaml].
 
 ### BirdBox
 
@@ -76,21 +78,48 @@ assembly, alongside the InnoMaker USB camera.
 
 ![BirdBox with an illustrated waterproof probe and a USB camera](../assets/board-connectors/03-birdbox-probe-and-camera.png)
 
+Source: [`birdbox.yaml`][birdbox-yaml].
+
+### BirdBox weather variant
+
 The weather variant adds an illustrated BME280 breakout on the I²C header.
 
 ![BirdBox weather variant with the BME280 above the DS18B20 probe](../assets/board-connectors/04-birdbox-weather-variant.png)
 
-To render these four diagrams from a source checkout:
+Source: [`birdbox_variants/weather.yaml`][weather-yaml].
 
-```bash
-uv run pinviz render examples/pi4_connectors.yaml -o pi4-connectors.svg
-uv run pinviz render examples/pi5_connectors.yaml -o pi5-connectors.svg
-uv run pinviz render examples/birdbox.yaml -o birdbox.svg
-uv run pinviz render examples/birdbox_variants/weather.yaml -o birdbox-weather.svg
-```
+??? example "How the workbench and BirdBox images were made"
+
+    From the repository root, run `pinviz render` on any of these YAML
+    examples. Open the resulting SVG in your browser.
+
+    ```bash
+    uv run pinviz render examples/pi4_connectors.yaml -o out/pi4-connectors.svg
+    uv run pinviz render examples/pi5_connectors.yaml -o out/pi5-connectors.svg
+    uv run pinviz render examples/birdbox.yaml -o out/birdbox.svg
+    uv run pinviz render examples/birdbox_variants/weather.yaml -o out/birdbox-weather.svg
+    ```
+
+    BirdBox uses `appearance: illustrated` and the built-in
+    `dfrobot_ds18b20_kit0021` package. Edit the YAML to try a different device.
+
+    To save a PNG like the BirdBox image above, install Chromium once and run:
+
+    ```bash
+    uv run --group visual playwright install chromium
+    uv run --group visual python scripts/check_svg_visuals.py out/birdbox.svg
+    ```
+
+    The PNG is saved as `out/visual-check/birdbox.png`.
 
 ## Add your own illustrated device
 
 Follow the [step-by-step authoring walkthrough](../features/illustrated-devices.md#walkthrough-add-your-own-illustrated-device)
 to turn a photo into a reusable package, verify its pins and artwork, save it
 locally, and optionally contribute it to the shared library.
+
+[wiring-python]: https://github.com/nordstad/PinViz/blob/main/examples/wiring_guide_review_python.py
+[pi4-yaml]: https://github.com/nordstad/PinViz/blob/main/examples/pi4_connectors.yaml
+[pi5-yaml]: https://github.com/nordstad/PinViz/blob/main/examples/pi5_connectors.yaml
+[birdbox-yaml]: https://github.com/nordstad/PinViz/blob/main/examples/birdbox.yaml
+[weather-yaml]: https://github.com/nordstad/PinViz/blob/main/examples/birdbox_variants/weather.yaml

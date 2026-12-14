@@ -1,48 +1,38 @@
 # User Guide
 
-Everything you need to use PinViz day-to-day. Choose a path based on what you want to do.
+New to PinViz? [Render your first diagram](../getting-started/quickstart.md),
+then use this guide to build on it.
 
-## I want to...
+## Create diagrams
 
-**Generate a diagram from a config file**
-→ [CLI Usage](cli.md) — `pinviz render`, output options, themes, complexity limits
+- [CLI usage](cli.md) — render from a config file and choose output options.
+- [YAML configuration](yaml-config.md) — define boards, devices, and connections.
+- [Python API](python-api.md) — build diagrams in Python code.
 
-**Write or edit a YAML configuration**
-→ [YAML Configuration](yaml-config.md) — full field reference, devices, connections, inline components
+## Wiring and validation
 
-**Use PinViz from Python code**
-→ [Python API](python-api.md) — programmatic diagram creation
+- [Validation](../validation.md) — check for pin conflicts and voltage mismatches.
+- [Smart pin assignment](../features/smart-pin-assignment.md) — assign pins by role.
+- [Device-to-device wiring](../multi-level-connections.md) — connect devices to
+  each other as well as to the board.
 
-**Change diagram colours or use dark mode**
-→ [Themes](themes.md) — light/dark themes, wire colour overrides
+## Appearance and layouts
 
-**Check my wiring for mistakes before building**
-→ [Validation](../validation.md) — pin conflicts, voltage mismatches, I2C address collisions
+- [Themes](themes.md) — choose light or dark mode and override wire colors.
+- [Breadboard layout](../features/breadboard-layout.md) — show component placement
+  on a solderless breadboard.
 
-**Connect devices to other devices (not just the board)**
-→ [Multi-Level Connections](../multi-level-connections.md) — device-to-device wiring, power chains
+## Illustrated devices
 
-**Avoid connecting multiple wires to the same GND/power pin**
-→ [Smart Pin Assignment](../features/smart-pin-assignment.md) — `board_pin_role`, automatic distribution
+- [Quick start](../features/illustrated-devices.md) — use an illustration or
+  make one from a photo.
+- [Device catalog](curated-device-library.md) — find an exact hardware variant.
+- [Advanced](../features/illustrated-devices-advanced.md) — author JSON packages,
+  add connector anchors, or contribute artwork.
 
-**See complete working examples**
-→ [All examples](examples.md) — browse diagrams by board, layout, and feature
+## Examples and troubleshooting
 
-**Fix an error I'm seeing**
-→ [Troubleshooting](../troubleshooting.md) — common errors and solutions
-
----
-
-## Reference Pages
-
-| Page | Contents |
-|---|---|
-| [CLI Usage](cli.md) | All commands and options |
-| [YAML Configuration](yaml-config.md) | All config file fields |
-| [Python API](python-api.md) | Programmatic API |
-| [Themes](themes.md) | Colour themes |
-| [Validation](../validation.md) | Validation checks and safety |
-| [Multi-Level Connections](../multi-level-connections.md) | Device-to-device wiring |
-| [Smart Pin Assignment](../features/smart-pin-assignment.md) | Automatic pin distribution |
-| [All examples](examples.md) | Browseable diagram gallery and full working examples |
-| [Troubleshooting](../troubleshooting.md) | Error reference |
+- [All examples](examples.md) — browse runnable examples by board and feature.
+- [Illustrated examples](examples-illustrated.md) — see diagrams and how they
+  were made.
+- [Troubleshooting](../troubleshooting.md) — resolve common errors.
