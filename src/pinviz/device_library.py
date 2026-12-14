@@ -115,24 +115,47 @@ def preview_package(package: DevicePackage, output: str | Path) -> Path:
     device = package.to_device("illustrated", preview=True)
     device.position = Point(40, 60)
     width = max(device.width + 80, 520)
-    blockers = package.readiness()["blockers"]
+    readiness = package.readiness()
+    blockers = readiness["blockers"]
+    connectors = package.illustration.connectors if package.illustration else {}
+    if connectors and not package.pins:
+        blockers = {
+            area: messages
+            for area, messages in blockers.items()
+            if area in ("appearance", "connector")
+        }
     notes = [
         line
         for area, messages in blockers.items()
         for message in messages
         for line in textwrap.wrap(f"{area}: {message}", width=85)
     ]
-    height = device.height + 110 + 16 * len(notes)
+    height = device.height + 110 + 16 * (len(notes) + len(connectors))
     canvas = draw.Drawing(width, height)
     canvas.append(draw.Rectangle(0, 0, width, height, fill="#FFFFFF"))
     ComponentRenderer(get_color_scheme(Theme.LIGHT)).draw_device(canvas, device)
+    for i, (name, connector) in enumerate(connectors.items(), start=1):
+        x = device.position.x + connector.position.x
+        y = device.position.y + connector.position.y
+        canvas.append(draw.Circle(x, y, 7, fill="#1762A9", stroke="#FFFFFF"))
+        canvas.append(draw.Text(str(i), 9, x, y + 3, text_anchor="middle", fill="#FFFFFF"))
+        canvas.append(
+            draw.Text(
+                f"{i}. {name} ({connector.kind})",
+                11,
+                20,
+                device.height + 74 + i * 16,
+                fill="#333333",
+                font_family="Arial, sans-serif",
+            )
+        )
     for i, note in enumerate(notes):
         canvas.append(
             draw.Text(
                 f"DRAFT — {note}",
                 10,
                 20,
-                device.height + 90 + i * 16,
+                device.height + 90 + (i + len(connectors)) * 16,
                 fill="#9B3F14",
                 font_family="Arial, sans-serif",
             )
@@ -146,9 +169,12 @@ def preview_package(package: DevicePackage, output: str | Path) -> Path:
 def export_package(package: DevicePackage, directory: str | Path) -> Path:
     """Prepare a reviewable contribution folder; never commit or open a PR."""
     readiness = package.readiness()
-    if not readiness["schematic_ready"]:
+    cable_only = not package.pins and package.illustration and package.illustration.connectors
+    if cable_only and not readiness["cable_ready"]:
+        raise ValueError("Resolve connector and artwork blockers before exporting")
+    if not cable_only and not readiness["schematic_ready"]:
         raise ValueError("Resolve electrical blockers before exporting a library contribution")
-    if package.illustration and not readiness["illustrated_ready"]:
+    if not cable_only and package.illustration and not readiness["illustrated_ready"]:
         raise ValueError("Resolve illustration blockers before exporting")
     if package.footprint and not readiness["breadboard_ready"]:
         raise ValueError("Resolve footprint blockers before exporting")

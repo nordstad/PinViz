@@ -1,0 +1,47 @@
+title: "Smart Sensor Station"
+board: raspberry_pi_5
+appearance: illustrated
+
+devices:
+  - package: adafruit_bme280_2652
+    name: BME280 Weather Sensor
+  - package: adafruit_bh1750_4681
+    name: BH1750 Light Sensor
+  - name: PIR Motion Detector
+    width: 90
+    height: 54
+    color: "#64D8C3"
+    pins:
+      - {name: VCC, role: 5V}
+      - {name: OUT, role: GPIO, side: left}
+      - {name: GND, role: GND}
+  - name: Green Status LED
+    width: 64
+    height: 40
+    color: "#64C67C"
+    pins:
+      - {name: "+", role: GPIO}
+      - {name: "-", role: GND}
+
+connections:
+  # Connect the two I2C breakouts to the same SDA and SCL nets.
+  - {board_pin: 1, device: BME280 Weather Sensor, device_pin: VIN}
+  - {board_pin: 6, device: BME280 Weather Sensor, device_pin: GND}
+  - {board_pin: 3, device: BME280 Weather Sensor, device_pin: SDI}
+  - {board_pin: 5, device: BME280 Weather Sensor, device_pin: SCK}
+  - {board_pin: 17, device: BH1750 Light Sensor, device_pin: VIN}
+  - {board_pin: 14, device: BH1750 Light Sensor, device_pin: GND}
+  - {board_pin: 3, device: BH1750 Light Sensor, device_pin: SDA}
+  - {board_pin: 5, device: BH1750 Light Sensor, device_pin: SCL}
+
+  - {board_pin: 2, device: PIR Motion Detector, device_pin: VCC}
+  - {board_pin: 9, device: PIR Motion Detector, device_pin: GND}
+  - {board_pin: 7, device: PIR Motion Detector, device_pin: OUT}
+
+  - board_pin: 11
+    device: Green Status LED
+    device_pin: "+"
+    color: "#3A984D"
+    components:
+      - {type: resistor, value: "220Ω"}
+  - {board_pin: 20, device: Green Status LED, device_pin: "-"}

@@ -13,6 +13,16 @@
     "start_y": 16.2,
     "row_spacing": 12.0
   },
+  "connectors": {
+    "hdmi0": {"label": "HDMI 0", "kind": "hdmi", "edge": "left", "position": {"x": 5.5, "y": 83}},
+    "hdmi1": {"label": "HDMI 1", "kind": "hdmi", "edge": "left", "position": {"x": 5.5, "y": 131}},
+    "csi": {"label": "Camera · CSI", "kind": "csi", "edge": "left", "position": {"x": 10, "y": 158.5}},
+    "ethernet": {"label": "Ethernet", "kind": "ethernet", "edge": "bottom", "position": {"x": 167.5, "y": 305}},
+    "usb3_1": {"label": "USB 3 · 1", "kind": "usb", "edge": "bottom", "position": {"x": 90, "y": 305}, "housing_center_x": 102.5},
+    "usb3_2": {"label": "USB 3 · 2", "kind": "usb", "edge": "bottom", "position": {"x": 115, "y": 305}, "housing_center_x": 102.5},
+    "usb2_1": {"label": "USB 2 · 1", "kind": "usb", "edge": "bottom", "position": {"x": 30.5, "y": 305}, "housing_center_x": 43},
+    "usb2_2": {"label": "USB 2 · 2", "kind": "usb", "edge": "bottom", "position": {"x": 55.5, "y": 305}, "housing_center_x": 43}
+  },
   "pins": [
     {
       "physical_pin": 1,

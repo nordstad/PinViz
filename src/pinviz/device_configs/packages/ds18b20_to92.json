@@ -1,0 +1,35 @@
+{
+  "format_version": 1,
+  "id": "ds18b20_to92",
+  "name": "DS18B20 TO-92",
+  "category": "sensors",
+  "manufacturer": "Analog Devices",
+  "variant": "DS18B20+, three-lead TO-92, flat face shown with leads pointing left",
+  "description": "Bare 1-Wire sensor in the TO-92 package. Use an external pull-up from DQ to VDD; for Raspberry Pi wiring, use a 3.3 V pull-up.",
+  "datasheet_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf",
+  "references": ["https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"],
+  "attribution": "Original PinViz vector illustration based on the Analog Devices package drawing.",
+  "license": "MIT",
+  "electrical_confirmed": true,
+  "voltage": "3.0–5.5 V external supply; illustration shows three-wire operation",
+  "protocols": ["1-Wire"],
+  "pins": [
+    {"name": "GND", "role": "GND", "confirmed": true},
+    {"name": "DQ", "role": "GPIO", "confirmed": true},
+    {"name": "VDD", "role": "3V3", "confirmed": true}
+  ],
+  "illustration": {
+    "width": 100,
+    "height": 66,
+    "elements": [
+      {"kind": "rect", "x": 4, "y": 17, "width": 34, "height": 4, "fill": "#BDC4C6"},
+      {"kind": "rect", "x": 4, "y": 31, "width": 34, "height": 4, "fill": "#BDC4C6"},
+      {"kind": "rect", "x": 4, "y": 45, "width": 34, "height": 4, "fill": "#BDC4C6"},
+      {"kind": "rect", "x": 34, "y": 5, "width": 62, "height": 56, "radius": 8, "fill": "#293032"},
+      {"kind": "rect", "x": 34, "y": 10, "width": 53, "height": 46, "radius": 3, "fill": "#40494B"},
+      {"kind": "text", "x": 74, "y": 36, "text": "18B20", "size": 8, "fill": "#E3E7E5"}
+    ],
+    "anchors": {"GND": {"x": 4, "y": 19}, "DQ": {"x": 4, "y": 33}, "VDD": {"x": 4, "y": 47}},
+    "label_positions": {"GND": {"x": 46, "y": 22}, "DQ": {"x": 46, "y": 36}, "VDD": {"x": 46, "y": 50}}
+  }
+}

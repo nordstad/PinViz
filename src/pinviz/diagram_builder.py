@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Self
 
 from .board_selection import AliasBoardSelectionStrategy, BoardSelectionStrategy
-from .model import Board, Connection, Device, Diagram, LayoutMode
+from .model import Board, CableConnection, Connection, Device, Diagram, LayoutMode
 from .theme import Theme
 
 
@@ -34,6 +34,7 @@ class DiagramBuilder:
         self._board: Board | None = None
         self._devices: list[Device] = []
         self._connections: list[Connection] = []
+        self._cables: list[CableConnection] = []
         self._options = DiagramOptions()
 
     def with_title(self, title: str) -> Self:
@@ -60,6 +61,10 @@ class DiagramBuilder:
         self._options = options
         return self
 
+    def with_cables(self, cables: list[CableConnection]) -> Self:
+        self._cables = list(cables)
+        return self
+
     def build(self) -> Diagram:
         if self._board is None:
             raise ValueError("DiagramBuilder requires a board before build()")
@@ -75,6 +80,8 @@ class DiagramBuilder:
             show_board_name=self._options.show_board_name,
             theme=self._options.theme,
             layout_mode=self._options.layout,
+            cables=list(self._cables),
         )
+        diagram.connected_ports()
         self._reset()
         return diagram

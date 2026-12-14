@@ -32,6 +32,9 @@ def page():
     [
         "illustrated_devices.yaml",
         "illustrated_breadboard.yaml",
+        "illustrated_cables.yaml",
+        "pi4_connectors.yaml",
+        "birdbox.yaml",
         "bh1750.yaml",
         "pico_minimal.yaml",
         "multi_level_branching.yaml",

@@ -22,8 +22,8 @@ def list_command(
     """
     List available board and device templates.
 
-    Shows all available board models, device templates (organized by category),
-    and built-in examples.
+    Shows all available board models and schematic cable ports, device templates
+    (organized by category), and built-in examples.
 
     [bold]Examples:[/bold]
 
@@ -42,6 +42,7 @@ def list_command(
         BoardInfo(
             name=board["name"],
             aliases=board["aliases"],
+            ports=board["ports"],
         )
         for board in available_boards
     ]
@@ -89,6 +90,8 @@ def list_command(
         for board in boards:
             aliases_str = ", ".join(board.aliases) if board.aliases else "none"
             ctx.console.print(f"  • {board.name} (aliases: [dim]{aliases_str}[/dim])")
+            ports_str = ", ".join(board.ports) if board.ports else "none"
+            ctx.console.print(f"    Schematic cable ports (board_port): [dim]{ports_str}[/dim]")
         ctx.console.print()
 
         ctx.console.print("[bold cyan]Available Device Templates:[/bold cyan]")

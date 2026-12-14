@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .board_renderer import BoardLayout
-from .model import Board, HeaderPin, PinRole, Point
+from .model import Board, BoardConnector, HeaderPin, PinRole, Point
 from .schemas import BoardConfigSchema, validate_board_config
 
 
@@ -237,11 +237,24 @@ def load_board_from_config(config_name: str) -> Board:
     # Sort pins by physical pin number for consistency
     pins.sort(key=lambda p: p.number)
 
+    svg_scale = config.svg_scale if config.render_mode == "svg_asset" else 1.0
+    connectors = {
+        port_id: BoardConnector(
+            label=port.label,
+            kind=port.kind,
+            edge=port.edge,
+            position=Point(port.position.x * svg_scale, port.position.y * svg_scale),
+            housing_center_x=(
+                port.housing_center_x * svg_scale if port.housing_center_x is not None else None
+            ),
+        )
+        for port_id, port in config.connectors.items()
+    }
+
     # Check render mode: svg_asset mode skips BoardLayout so the legacy SVG
     # embedding path is used (board.layout == None triggers SVG asset rendering).
     render_mode = getattr(config, "render_mode", "programmatic")
     if render_mode == "svg_asset":
-        svg_scale = getattr(config, "svg_scale", 1.0)
         # Scale pin positions to match SVG scaling
         if svg_scale != 1.0:
             for pin in pins:
@@ -257,6 +270,7 @@ def load_board_from_config(config_name: str) -> Board:
             layout=None,
             svg_scale=svg_scale,
             show_pin_names=getattr(config, "show_pin_names", False),
+            connectors=connectors,
         )
 
     # Build BoardLayout from config dimensions for programmatic rendering.
@@ -299,6 +313,7 @@ def load_board_from_config(config_name: str) -> Board:
         header_offset=Point(config.header_offset.x, config.header_offset.y),
         layout=board_layout,
         show_pin_names=getattr(config, "show_pin_names", False),
+        connectors=connectors,
     )
 
 
@@ -537,13 +552,14 @@ def get_available_boards() -> list[dict[str, str | list[str]]]:
     Get a list of all available board configurations.
 
     Scans the board_configs directory and returns metadata for each board
-    including its canonical name and aliases.
+    including its canonical name, aliases, and schematic cable ports.
 
     Returns:
         List of dictionaries with board information:
         - name: Canonical board configuration name (e.g., "raspberry_pi_5")
         - display_name: Human-readable board name (e.g., "Raspberry Pi 5")
         - aliases: List of alternative names for the board
+        - ports: List of port IDs accepted as ``board_port``
 
     Examples:
         >>> boards_info = get_available_boards()
@@ -583,14 +599,17 @@ def get_available_boards() -> list[dict[str, str | list[str]]]:
                 with open(config_file) as f:
                     config_dict = json.load(f)
                 display_name = config_dict.get("name", board_name)
+                ports = list(config_dict.get("connectors", {}))
             except (json.JSONDecodeError, OSError):
                 display_name = board_name
+                ports = []
 
             boards_list.append(
                 {
                     "name": board_name,
                     "display_name": display_name,
                     "aliases": board_aliases.get(board_name, []),
+                    "ports": ports,
                 }
             )
 

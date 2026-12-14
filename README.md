@@ -29,6 +29,7 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 - 📝 **Declarative Configuration**: Define diagrams using YAML or JSON files
 - 🎨 **Automatic Wire Routing**: Smart wire routing with configurable styles (orthogonal, curved, mixed)
 - 🎯 **Color-Coded Wires**: Automatic color assignment based on pin function (I2C, SPI, power, ground, etc.)
+- 🔌 **Board Cables**: Show USB, CSI, HDMI, and Ethernet ports on Pi 4 and Pi 5 schematics
 - ⚡ **Inline Components**: Add resistors, capacitors, and diodes directly on wires
 - 🔌 **Built-in Templates**: Pre-configured boards (Raspberry Pi, ESP32, ESP8266) and common devices
 - 🐍 **Python API**: Create diagrams programmatically with Python code
@@ -48,7 +49,12 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 <table>
 <tr>
 <td width="20%"><a href="images/bh1750.svg"><img src="images/bh1750.svg" alt="BH1750 I²C sensor wiring diagram"></a><br><sub>I²C sensor</sub></td>
-<td width="20%"><a href="images/smart_sensor_station.svg"><img src="images/smart_sensor_station.svg" alt="Smart sensor station wiring diagram"></a><br><sub>Multi-device</sub></td>
+<td width="20%">
+  <a href="docs/assets/illustrated-devices/05-smart-sensor-station.png">
+    <img src="docs/assets/illustrated-devices/05-smart-sensor-station.png"
+         alt="Smart sensor station with illustrated BME280 and BH1750 boards">
+  </a><br><sub>Multi-device</sub>
+</td>
 <td width="20%"><a href="images/components/relay_with_diode.svg"><img src="images/components/relay_with_diode.svg" alt="Relay with flyback diode wiring diagram"></a><br><sub>Inline components</sub></td>
 <td width="20%"><a href="images/esp32_s3_can_transceiver.svg"><img src="images/esp32_s3_can_transceiver.svg" alt="ESP32-S3 CAN transceiver wiring diagram"></a><br><sub>ESP32 CAN</sub></td>
 <td width="20%"><a href="docs/assets/breadboard/stepstick.svg"><img src="docs/assets/breadboard/stepstick.svg" alt="TMC2209 breadboard layout"></a><br><sub>Breadboard layout</sub></td>
@@ -56,6 +62,18 @@ PinViz makes it easy to create clear, professional wiring diagrams for your micr
 </table>
 
 **[→ See more examples](https://nordstad.github.io/PinViz/guide/examples/)**
+
+### Board cables and illustrated devices
+
+Pi 4 and Pi 5 diagrams can show board cables alongside GPIO wiring. A cable
+can also plug into a named socket on an illustrated device.
+
+| BirdBox | Pi 4 workbench |
+|---------|----------------|
+| [![BirdBox with an illustrated waterproof probe and the InnoMaker USB camera](docs/assets/board-connectors/03-birdbox-probe-and-camera.png)](docs/assets/board-connectors/03-birdbox-probe-and-camera.png) | [![Pi 4 with HDMI, CSI, USB, Ethernet and a GPIO sensor](docs/assets/board-connectors/01-pi4-board-connectors.png)](docs/assets/board-connectors/01-pi4-board-connectors.png) |
+
+See the [screenshot gallery](docs/guide/examples-illustrated.md#board-cables-and-birdbox)
+for the BirdBox examples and the commands to reproduce these diagrams.
 
 ## Installation
 

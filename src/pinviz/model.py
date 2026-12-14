@@ -11,7 +11,7 @@ from .theme import Theme
 
 if TYPE_CHECKING:
     from .board_renderer import BoardLayout
-    from .device_package import DevicePackage, Illustration
+    from .device_package import DevicePackage, IllustratedConnector, Illustration
 
 
 class PinRole(StrEnum):
@@ -191,6 +191,54 @@ class HeaderPin:
     position: Point | None = None  # Position in board coordinate space
 
 
+class ConnectorKind(StrEnum):
+    """Cable families shown in schematic diagrams."""
+
+    USB = "usb"
+    CSI = "csi"
+    HDMI = "hdmi"
+    ETHERNET = "ethernet"
+
+
+class ConnectorEdge(StrEnum):
+    """Direction a cable exits the board artwork."""
+
+    LEFT = "left"
+    BOTTOM = "bottom"
+
+
+@dataclass(frozen=True)
+class BoardConnector:
+    """A named cable anchor, positioned relative to the rendered board."""
+
+    label: str
+    kind: ConnectorKind
+    edge: ConnectorEdge
+    position: Point
+    housing_center_x: float | None = None
+
+
+@dataclass(frozen=True)
+class CableConnection:
+    """A cable from a named board port to a labeled peripheral."""
+
+    board_port: str
+    device: str
+    package: DevicePackage | None = None
+    device_port: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.board_port.strip() or not self.device.strip():
+            raise ValueError("A cable requires a board port and a peripheral name")
+        if (self.package is None) != (self.device_port is None):
+            raise ValueError("An illustrated cable requires both package and device_port")
+
+    def resolve_device_port(self) -> IllustratedConnector | None:
+        if self.package is not None and self.device_port is not None:
+            return self.package.cable_connector(self.device_port)
+        return None
+
+
 @dataclass
 class Board:
     """
@@ -222,6 +270,7 @@ class Board:
     style_overrides: dict = field(default_factory=dict)  # Custom styling
     svg_scale: float = 1.0  # Scale factor for SVG asset rendering
     show_pin_names: bool = False  # Draw pin names (GPIO/rail) instead of physical index
+    connectors: dict[str, BoardConnector] = field(default_factory=dict)
 
     def get_pin_by_number(self, pin_number: int) -> HeaderPin | None:
         """
@@ -732,3 +781,30 @@ class Diagram:
     canvas_width: float = 800.0
     canvas_height: float = 600.0
     layout_mode: LayoutMode = LayoutMode.SCHEMATIC
+    cables: list[CableConnection] = field(default_factory=list)
+
+    def connected_ports(self) -> dict[str, BoardConnector]:
+        """Resolve cable endpoints and reject ports that cannot be used."""
+        if self.cables and self.layout_mode != LayoutMode.SCHEMATIC:
+            raise ValueError("Cables are only supported in schematic diagrams")
+
+        used_ports: dict[str, BoardConnector] = {}
+        for cable in self.cables:
+            port_id = cable.board_port
+            if port_id in used_ports:
+                raise ValueError(f"Board port '{port_id}' already has a cable")
+            if port_id not in self.board.connectors:
+                available = ", ".join(self.board.connectors) or "none"
+                raise ValueError(
+                    f"Unknown board port '{port_id}' on {self.board.name}. "
+                    f"Available ports: {available}"
+                )
+            port = self.board.connectors[port_id]
+            device_port = cable.resolve_device_port()
+            if device_port is not None and device_port.kind != port.kind:
+                raise ValueError(
+                    f"Board port '{port_id}' uses {port.kind}, but device port "
+                    f"'{cable.device_port}' uses {device_port.kind}"
+                )
+            used_ports[port_id] = port
+        return used_ports

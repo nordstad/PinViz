@@ -2,7 +2,7 @@
 
 from ..constants import TABLE_LAYOUT
 from ..model import Diagram
-from .types import LayoutConfig, RoutedWire
+from .types import LayoutConfig, RoutedCable, RoutedWire
 
 
 class CanvasSizer:
@@ -26,7 +26,10 @@ class CanvasSizer:
         self.board_margin_top = board_margin_top
 
     def calculate_canvas_size(
-        self, diagram: Diagram, routed_wires: list[RoutedWire]
+        self,
+        diagram: Diagram,
+        routed_wires: list[RoutedWire],
+        routed_cables: list[RoutedCable] | None = None,
     ) -> tuple[float, float]:
         """
         Calculate required canvas size to fit all components.
@@ -61,6 +64,10 @@ class CanvasSizer:
             for point in wire.path_points:
                 max_x = max(max_x, point.x)
                 max_y = max(max_y, point.y)
+
+        for cable in routed_cables or ():
+            max_x = max(max_x, cable.card.x + cable.width)
+            max_y = max(max_y, cable.card.y + cable.height)
 
         # Add uniform padding around all content
         canvas_width = max_x + self.config.canvas_padding

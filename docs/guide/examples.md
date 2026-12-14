@@ -22,11 +22,11 @@ the YAML configuration and command to generate it.
 
     Raspberry Pi 5 · BH1750 · I²C wiring
 
--   [![Smart sensor station wiring diagram](https://raw.githubusercontent.com/nordstad/PinViz/main/images/smart_sensor_station.svg){ loading=lazy }](examples-raspberry-pi.md#multi-device-setup)
+-   [![Smart sensor station with illustrated BME280 and BH1750 boards](../assets/illustrated-devices/05-smart-sensor-station.png){ loading=lazy }](examples-raspberry-pi.md#illustrated-smart-sensor-station)
 
-    ### [Multi-device sensor station](examples-raspberry-pi.md#multi-device-setup)
+    ### [Multi-device sensor station](examples-raspberry-pi.md#illustrated-smart-sensor-station)
 
-    Raspberry Pi 5 · shared buses · multiple devices
+    Raspberry Pi 5 · shared I²C bus · illustrated sensors
 
 -   [![Relay with diode wiring diagram](https://raw.githubusercontent.com/nordstad/PinViz/main/images/components/relay_with_diode.svg){ loading=lazy }](examples-components.md#relay-with-flyback-diode)
 

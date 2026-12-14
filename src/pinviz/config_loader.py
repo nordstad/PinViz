@@ -17,6 +17,7 @@ from .errors import format_config_error
 from .logging_config import get_logger
 from .model import (
     BreadboardPlacement,
+    CableConnection,
     Connection,
     Device,
     DevicePin,
@@ -26,7 +27,7 @@ from .model import (
     Point,
 )
 from .pin_assignment import PinAssigner
-from .schemas import ConnectionSchema, validate_config
+from .schemas import CableConnectionSchema, ConnectionSchema, validate_config
 from .theme import Theme
 from .utils import is_output_pin
 from .validation import DiagramValidator, ValidationIssue, ValidationLevel
@@ -281,6 +282,7 @@ class ConfigLoader:
             .with_board(board)
             .with_devices(diagram_devices)
             .with_connections(connections)
+            .with_cables([self._load_cable(cable) for cable in validated_config.cables])
             .with_options(options)
             .build()
         )
@@ -305,6 +307,16 @@ class ConfigLoader:
         )
 
         return diagram
+
+    def _load_cable(self, cable: CableConnectionSchema) -> CableConnection:
+        from .device_library import DeviceLibrary
+
+        package = (
+            DeviceLibrary(self._base_dir).load(cable.package, base_dir=self._base_dir)
+            if cable.package
+            else None
+        )
+        return CableConnection(cable.board_port, cable.device, package, cable.device_port)
 
     def _load_board_by_name(self, name: str):
         """

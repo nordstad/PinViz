@@ -10,7 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .model import Device, DevicePin, PinRole, Point
+from .model import ConnectorKind, Device, DevicePin, PinRole, Point
 
 Number = Annotated[float, Field(allow_inf_nan=False)]
 Positive = Annotated[float, Field(gt=0, allow_inf_nan=False)]
@@ -68,6 +68,14 @@ class Marking(PackageModel):
 Primitive = Annotated[Rectangle | Circle | Polygon | Marking, Field(discriminator="kind")]
 
 
+class IllustratedConnector(PackageModel):
+    """A named socket's cable entry point on the edge of the artwork."""
+
+    kind: ConnectorKind
+    edge: Literal["top", "right", "bottom", "left"]
+    position: Coordinate
+
+
 class Illustration(PackageModel):
     """Coordinates are local SVG units; pin labels are drawn separately."""
 
@@ -76,6 +84,7 @@ class Illustration(PackageModel):
     elements: Annotated[list[Primitive], Field(min_length=1, max_length=500)]
     anchors: dict[str, Coordinate] = Field(default_factory=dict)
     label_positions: dict[str, Coordinate] = Field(default_factory=dict)
+    connectors: dict[Identifier, IllustratedConnector] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def check_bounds(self) -> Illustration:
@@ -83,6 +92,13 @@ class Illustration(PackageModel):
         if len(set(anchors)) != len(anchors):
             raise ValueError("Distinct pins must have distinct illustration anchors")
         points = list(self.anchors.values()) + list(self.label_positions.values())
+        edges = {"top": 0, "right": self.width, "bottom": self.height, "left": 0}
+        for name, connector in self.connectors.items():
+            point = connector.position
+            coordinate = point.x if connector.edge in ("left", "right") else point.y
+            if coordinate != edges[connector.edge]:
+                raise ValueError(f"Connector '{name}' must be on the {connector.edge} edge")
+            points.append(point)
         for element in self.elements:
             if isinstance(element, Rectangle):
                 points.extend(
@@ -162,7 +178,7 @@ def footprint_column_offset(column: str) -> int:
 
 
 class Question(PackageModel):
-    area: Literal["appearance", "electrical", "footprint"]
+    area: Literal["appearance", "electrical", "footprint", "connector"]
     question: Annotated[str, Field(min_length=1)]
 
 
@@ -238,14 +254,32 @@ class DevicePackage(PackageModel):
                         footprint.append(f"Illustrated anchor for {name} does not match its seat")
         groups = {"electrical": electrical, "appearance": appearance, "footprint": footprint}
         for question in self.questions:
-            groups[question.area].append(question.question)
+            groups.setdefault(question.area, []).append(question.question)
         return {
             "preview_ready": self.illustration is not None,
             "schematic_ready": not electrical,
             "illustrated_ready": not electrical and not appearance,
             "breadboard_ready": not electrical and not footprint,
+            "cable_ready": bool(
+                self.illustration
+                and self.illustration.connectors
+                and not groups.get("connector")
+                and not any(q.area == "appearance" for q in self.questions)
+            ),
             "blockers": groups,
         }
+
+    def cable_connector(self, name: str) -> IllustratedConnector:
+        """Resolve an illustrated socket without applying GPIO pin readiness checks."""
+        if not self.illustration or name not in self.illustration.connectors:
+            ports = ", ".join(self.illustration.connectors) if self.illustration else ""
+            raise ValueError(
+                f"Unknown device port '{name}' on package '{self.id}'. "
+                f"Available ports: {ports or 'none'}"
+            )
+        if not self.readiness()["cable_ready"]:
+            raise ValueError(f"Resolve cable illustration questions for package '{self.id}'")
+        return self.illustration.connectors[name]
 
     def to_device(self, appearance: str = "generic", *, preview: bool = False) -> Device:
         if appearance not in ("generic", "illustrated"):

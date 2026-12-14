@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "id": "ds18b20u_usop8",
+  "name": "DS18B20U µSOP-8",
+  "category": "sensors",
+  "manufacturer": "Analog Devices",
+  "variant": "DS18B20U+, µSOP-8, top view, pin 1 upper left",
+  "description": "Bare 1-Wire sensor. Only active pins are selectable: DQ on pin 1, GND on pin 4, and VDD on pin 8. Use an external pull-up from DQ to VDD.",
+  "datasheet_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf",
+  "references": ["https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"],
+  "attribution": "Original PinViz vector illustration based on the Analog Devices package drawing.",
+  "license": "MIT",
+  "electrical_confirmed": true,
+  "voltage": "3.0–5.5 V external supply; use 3.3 V with Raspberry Pi GPIO",
+  "protocols": ["1-Wire"],
+  "pins": [
+    {"name": "DQ", "role": "GPIO", "confirmed": true},
+    {"name": "GND", "role": "GND", "confirmed": true},
+    {"name": "VDD", "role": "3V3", "confirmed": true}
+  ],
+  "illustration": {
+    "width": 90,
+    "height": 60,
+    "elements": [
+      {"kind": "rect", "x": 4, "y": 13, "width": 82, "height": 4, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 4, "y": 23, "width": 82, "height": 4, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 4, "y": 33, "width": 82, "height": 4, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 4, "y": 43, "width": 82, "height": 4, "fill": "#ADB7BA"},
+      {"kind": "rect", "x": 19, "y": 6, "width": 52, "height": 48, "radius": 3, "fill": "#252B2D"},
+      {"kind": "circle", "x": 25, "y": 11, "radius": 2, "fill": "#A1ACAF"},
+      {"kind": "text", "x": 45, "y": 33, "text": "18B20", "size": 8, "fill": "#E3E7E5"}
+    ],
+    "anchors": {"DQ": {"x": 4, "y": 15}, "GND": {"x": 4, "y": 45}, "VDD": {"x": 86, "y": 15}},
+    "label_positions": {"DQ": {"x": 34, "y": 18}, "GND": {"x": 33, "y": 48}, "VDD": {"x": 60, "y": 18}}
+  }
+}

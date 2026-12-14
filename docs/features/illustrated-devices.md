@@ -76,6 +76,41 @@ choose generic appearance.
 Breadboard placement additionally requires a confirmed, compatible footprint.
 Existing `type: bme280` and inline devices continue to work.
 
+## Illustrate a cable peripheral
+
+For USB, CSI, HDMI or Ethernet on a Pi 4 or Pi 5 schematic, give the package
+one or more named sockets in `illustration.connectors`. Each specifies a
+`kind`, the artwork `edge` it faces, and a `position` on that edge. For example,
+a top-facing USB plug at the middle of a 100-unit-wide illustration:
+
+```json
+{
+  "usb": {"kind": "usb", "edge": "top", "position": {"x": 50, "y": 0}}
+}
+```
+
+In the diagram, reference the package and its socket in `cables`:
+
+```yaml
+cables:
+  - board_port: usb3_1
+    device: USB Camera
+    package: ./device_packages/usb_camera_demo.json
+    device_port: usb
+```
+
+PinViz rotates the artwork to face the cable and draws the plug at the socket.
+The package can omit `pins` for cable-only hardware. Check `cable_ready` when
+validating it; `schematic_ready` still refers to GPIO pin wiring. A package
+preview labels the sockets so you can verify their positions. Cable entries
+without a package still appear as labeled boxes.
+
+Try both illustrated cameras alongside a GPIO device:
+
+```bash
+uv run pinviz render examples/illustrated_cables.yaml -o illustrated-cables.svg
+```
+
 ## Photo workflow with an AI assistant
 
 Device packages and MCP tools are provider-independent. Use an image-capable

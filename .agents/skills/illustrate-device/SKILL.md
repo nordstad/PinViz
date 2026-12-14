@@ -1,6 +1,6 @@
 ---
 name: illustrate-device
-description: Create reusable PinViz device illustrations from photos or product references, resolve uncertain pins, preview mixed diagrams, and prepare library contributions.
+description: Create reusable PinViz illustrations from photos or product references, including GPIO modules and cable peripherals, and preview mixed diagrams.
 ---
 
 # Illustrate a device
@@ -28,6 +28,22 @@ attachment or product page rather than pretending to have inspected it.
    pin names. Put readable labels in `label_positions`, especially for horizontal
    headers. Do not bake electrical pin labels into decorative `text` elements.
 
+## USB, CSI, HDMI and Ethernet peripherals
+
+- For a cabled peripheral, add named sockets to `illustration.connectors` with
+  their `kind`, `edge` and `position`. Place each anchor on the matching edge
+  at the center of the plug opening. Artwork can face any direction; schematic
+  rendering rotates it to face the cable. Leave `pins` empty for cable-only
+  hardware rather than inventing electrical pins.
+- Confirm connector types against the variant's documentation or a clear
+  reference. Use the `connector` question area for unresolved socket details.
+- Check `cable_ready` separately from `schematic_ready`, which applies to GPIO
+  pin wiring. Preview the package to see its numbered socket anchors.
+- In `render_package_diagram`, use a `cables` entry with `board_port`, `device`,
+  `package` and `device_port`. The `device_port` is the package's connector ID
+  and must match the board port's cable kind. Pi 4 and Pi 5 support this in
+  schematic diagrams. Use `pinviz list` to discover their `board_port` IDs.
+
 ## Handle uncertainty
 
 - Separate visible facts from hypotheses. A similar-looking board is not proof
@@ -37,7 +53,7 @@ attachment or product page rather than pretending to have inspected it.
 - Keep `electrical_confirmed: false` until specifications and pin identities
   are supported by documentation or explicitly confirmed by the user.
 - Record source links or local photo references in `references`. Keep unresolved
-  questions in `questions`, tagged appearance, electrical or footprint.
+  questions in `questions`, tagged appearance, electrical, footprint or connector.
 - Ask targeted questions: a close-up of one header, the product URL, a top-down
   view or measured pin spacing. Do not make the user redo usable information.
 - Call `validate_device_package`. Explain the independent readiness results.

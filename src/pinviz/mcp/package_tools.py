@@ -12,6 +12,8 @@ def get_device_package_schema() -> str:
 
     Never mark pins/specifications confirmed based on an unreadable image. Save
     unresolved questions in the package, preview drafts, and ask for evidence.
+    For cable peripherals, use illustration.connectors for named USB, CSI, HDMI
+    or Ethernet sockets. A cable-only package does not need GPIO pins.
     """
     return json.dumps(DevicePackage.model_json_schema())
 
@@ -41,7 +43,7 @@ def get_device_package(reference: str, project_dir: str | None = None) -> str:
 
 
 def validate_device_package(package_data: dict) -> str:
-    """Validate a draft and report separate electrical, appearance and footprint blockers.
+    """Validate a draft and report readiness for pin wiring, cable artwork, and breadboards.
 
     Passing structural validation does not independently verify the author's pinout.
     """
@@ -114,6 +116,8 @@ def render_package_diagram(config: dict, output_path: str, project_dir: str | No
     `layout` independently selects schematic or breadboard. Draft electrical
     definitions cannot be wired. Use this instead of natural-language generation
     for exact variants, custom packages, mixed appearances and physical footprints.
+    For an illustrated cable on Pi 4 or Pi 5, put `board_port`, `device`, `package`
+    and `device_port` in a `cables` entry. `device_port` names an illustration connector.
     """
     from ..config_loader import ConfigLoader
     from ..render_svg import SVGRenderer

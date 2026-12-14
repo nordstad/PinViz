@@ -17,9 +17,13 @@ from . import boards, devices  # noqa: E402
 from .config_loader import load_diagram  # noqa: E402
 from .model import (  # noqa: E402
     Board,
+    BoardConnector,
+    CableConnection,
     Component,
     ComponentType,
     Connection,
+    ConnectorEdge,
+    ConnectorKind,
     Device,
     DevicePin,
     Diagram,
@@ -43,6 +47,10 @@ except Exception:
 __all__ = [
     # Core models
     "Board",
+    "BoardConnector",
+    "CableConnection",
+    "ConnectorEdge",
+    "ConnectorKind",
     "HeaderPin",
     "Device",
     "DevicePin",
